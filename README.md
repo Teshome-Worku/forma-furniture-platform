@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# FORMA — Furniture & Interior Visualization Platform
 
-## Getting Started
+**A new way to experience furniture and interior spaces.**
 
-First, run the development server:
+FORMA is an ambitious furniture commerce and interior visualization platform designed to bring the furniture shopping experience closer to reality.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+The idea goes beyond browsing product images. FORMA aims to let customers explore furniture, interact with realistic 3D models, customize materials and finishes, and visualize how furniture could look in their own spaces.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Vision
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+We are building a digital furniture experience that brings together:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Furniture Commerce** — Discover, explore, and shop furniture through an intuitive online store.
+- **Interactive 3D Showroom** — Rotate, zoom, inspect, and customize furniture in an interactive 3D environment.
+- **Interior Visualization** — Experiment with furniture placement and explore how different pieces fit into interior spaces.
+- **Smart Shopping Experience** — Make more informed furniture decisions through product specifications, dimensions, and visual exploration.
 
-## Learn More
+## Technology
 
-To learn more about Next.js, take a look at the following resources:
+The planned technology stack includes:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Next.js
+- TypeScript
+- Tailwind CSS
+- Supabase
+- Three.js / React Three Fiber
+- GLB / glTF 3D models
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Project Status
 
-## Deploy on Vercel
+**Currently in development.**
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+FORMA is being developed incrementally, starting with its application foundation and storefront before expanding into interactive 3D experiences and interior visualization.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Project Goal
+
+To create a polished, production-oriented platform that combines modern e-commerce with immersive 3D experiences and practical interior visualization.
+
+---
+
+*FORMA — Experience furniture beyond the image.*

@@ -1,0 +1,20 @@
+@import "tailwindcss";
+@import "@forma/brand/tokens.css";
+@source "../../../../packages/ui/src";
+
+@theme inline {
+  --color-warm-ivory: var(--forma-warm-ivory);
+  --color-charcoal: var(--forma-charcoal);
+  --color-walnut: var(--forma-walnut);
+  --color-sand: var(--forma-sand);
+  --color-olive: var(--forma-olive);
+  --color-terracotta: var(--forma-terracotta);
+  --font-heading: var(--font-cormorant);
+  --font-sans: var(--font-manrope);
+}
+
+body {
+  background: var(--forma-warm-ivory);
+  color: var(--forma-charcoal);
+  font-family: var(--font-manrope), sans-serif;
+}

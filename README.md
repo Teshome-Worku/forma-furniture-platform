@@ -15,6 +15,46 @@ We are building a digital furniture experience that brings together:
 - **Interior Visualization** — Experiment with furniture placement and explore how different pieces fit into interior spaces.
 - **Smart Shopping Experience** — Make more informed furniture decisions through product specifications, dimensions, and visual exploration.
 
+## Repository structure
+
+This repository uses npm workspaces and contains two independent Next.js applications. Deploy each Vercel project from its own root directory (`apps/storefront` or `apps/admin`).
+
+```text
+apps/
+  storefront/   Customer facing application (forma.kenandev.tech)
+  admin/        Administration application (admin.kenandev.tech)
+packages/
+  brand/        FORMA colors, typography, and CSS tokens
+  ui/           Shared React UI components
+  types/        Shared TypeScript types
+```
+
+Both apps have their own `package.json`, Next.js config, TypeScript config, and App Router entry points. Shared workspace packages are imported by package name and transpiled by Next.js.
+
+## Development
+
+Install dependencies once from the repository root:
+
+```bash
+npm install
+```
+
+Run either application independently:
+
+```bash
+npm run dev:storefront
+npm run dev:admin
+```
+
+Build either application independently:
+
+```bash
+npm run build:storefront
+npm run build:admin
+```
+
+The default `npm run dev` starts the storefront. The two applications are deployable separately and can share the same Supabase project when backend work is introduced.
+
 ## Technology
 
 The planned technology stack includes:
@@ -22,7 +62,7 @@ The planned technology stack includes:
 - Next.js
 - TypeScript
 - Tailwind CSS
-- Supabase
+- Supabase (planned; not yet integrated)
 - Three.js / React Three Fiber
 - GLB / glTF 3D models
 
@@ -30,7 +70,7 @@ The planned technology stack includes:
 
 **Currently in development.**
 
-FORMA is being developed incrementally, starting with its application foundation and storefront before expanding into interactive 3D experiences and interior visualization.
+FORMA is being developed incrementally, starting with its separate storefront and administration application foundations before expanding into commerce, backend integration, interactive 3D experiences, and interior visualization.
 
 ## Project Goal
 

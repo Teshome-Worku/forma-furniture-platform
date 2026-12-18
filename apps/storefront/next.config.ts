@@ -1,10 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   experimental: {
     agentFeedback: true,
   },
+  transpilePackages: ["@forma/brand", "@forma/ui", "@forma/types"],
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

@@ -1,0 +1,260 @@
+.section {
+  width: 100%;
+  max-width: 1800px;
+  margin-inline: auto;
+  padding: clamp(4.75rem, 9vw, 9rem) clamp(1.25rem, 6.2vw, 7rem) clamp(5rem, 10vw, 10rem);
+  background: var(--forma-surface-primary);
+  color: var(--forma-text-primary);
+}
+
+.intro {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin: 0 0 clamp(2.75rem, 5vw, 5rem) 7.5%;
+}
+
+.heading {
+  max-width: 12ch;
+  margin: 0;
+  font-family: var(--forma-font-editorial);
+  font-size: clamp(2.8rem, 5vw, 5.25rem);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+
+.description {
+  max-width: 19rem;
+  margin: 0 1.5% 0 0;
+  color: var(--forma-text-secondary);
+  font-family: var(--forma-font-ui);
+  font-size: clamp(0.9rem, 1.1vw, 1rem);
+  line-height: 1.7;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(0.85rem, 2vw, 2rem);
+  row-gap: clamp(3.25rem, 7vw, 7rem);
+  align-items: start;
+}
+
+.collection {
+  min-width: 0;
+}
+
+.collection1 {
+  grid-column: 1 / span 7;
+  grid-row: 1;
+}
+
+.collection2 {
+  grid-column: 8 / span 5;
+  grid-row: 1;
+  margin-top: clamp(3.5rem, 8vw, 8rem);
+}
+
+.collection3 {
+  grid-column: 2 / span 5;
+  grid-row: 2;
+}
+
+.collection4 {
+  grid-column: 7 / span 6;
+  grid-row: 2;
+  margin-top: clamp(1.5rem, 4vw, 4rem);
+}
+
+.figure {
+  margin: 0;
+}
+
+.imageFrame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.24;
+  overflow: hidden;
+  background: var(--forma-surface-muted);
+}
+
+.collection2 .imageFrame {
+  aspect-ratio: 0.86;
+}
+
+.collection3 .imageFrame {
+  aspect-ratio: 1.02;
+}
+
+.collection4 .imageFrame {
+  aspect-ratio: 1.17;
+}
+
+.image {
+  object-fit: cover;
+  transition: transform 750ms cubic-bezier(0.2, 0.65, 0.3, 1);
+}
+
+.collection1 .image {
+  object-position: center 57%;
+}
+
+.collection2 .image {
+  object-position: center;
+}
+
+.collection3 .image {
+  object-position: center 55%;
+}
+
+.collection4 .image {
+  object-position: center 58%;
+}
+
+.figure:hover .image {
+  transform: scale(1.025);
+}
+
+.caption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 0.9rem;
+}
+
+.caption h3 {
+  margin: 0;
+  font-family: var(--forma-font-editorial);
+  font-size: clamp(1.45rem, 2.2vw, 2.2rem);
+  font-weight: 500;
+  line-height: 1.15;
+  transition: color 250ms ease;
+}
+
+.caption span {
+  color: var(--forma-color-walnut);
+  font-family: var(--forma-font-ui);
+  font-size: 0.9rem;
+  opacity: 0;
+  transform: translate(-0.2rem, 0.2rem);
+  transition: opacity 250ms ease, transform 250ms ease;
+}
+
+.figure:hover .caption h3 {
+  color: var(--forma-color-walnut);
+}
+
+.figure:hover .caption span {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+@media (max-width: 900px) {
+  .section {
+    padding-inline: clamp(1.25rem, 4.5vw, 3rem);
+  }
+
+  .intro {
+    margin-left: 3%;
+  }
+
+  .collection1 {
+    grid-column: 1 / span 7;
+  }
+
+  .collection2 {
+    grid-column: 8 / span 5;
+    margin-top: 3.5rem;
+  }
+
+  .collection3 {
+    grid-column: 1 / span 6;
+  }
+
+  .collection4 {
+    grid-column: 7 / span 6;
+    margin-top: 2rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .section {
+    padding: 4rem 1.125rem 5rem;
+  }
+
+  .intro {
+    display: block;
+    margin: 0 0 2.25rem 0.25rem;
+  }
+
+  .heading {
+    max-width: 10ch;
+    font-size: clamp(2.75rem, 12vw, 4rem);
+  }
+
+  .description {
+    max-width: 19rem;
+    margin: 0.85rem 0 0;
+    font-size: 0.9rem;
+  }
+
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 2.65rem;
+  }
+
+  .collection1,
+  .collection2,
+  .collection3,
+  .collection4 {
+    grid-column: 1;
+    grid-row: auto;
+    margin: 0;
+  }
+
+  .collection1,
+  .collection3 {
+    width: 94%;
+  }
+
+  .collection2,
+  .collection4 {
+    width: 88%;
+    justify-self: end;
+  }
+
+  .imageFrame,
+  .collection2 .imageFrame,
+  .collection3 .imageFrame,
+  .collection4 .imageFrame {
+    aspect-ratio: 1.12;
+  }
+
+  .collection2 .imageFrame {
+    aspect-ratio: 0.98;
+  }
+
+  .caption {
+    padding-top: 0.7rem;
+  }
+
+  .caption h3 {
+    font-size: 1.65rem;
+  }
+
+  .caption span {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .image,
+  .caption h3,
+  .caption span {
+    transition: none;
+  }
+}

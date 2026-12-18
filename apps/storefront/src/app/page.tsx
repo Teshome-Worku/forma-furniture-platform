@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { FeaturedCollections } from "@/components/featured-collections";
 import styles from "./home-hero.module.css";
 
 export default function Home() {
@@ -39,6 +40,7 @@ export default function Home() {
           </div>
         </div>
       </section>
+      <FeaturedCollections />
     </main>
   );
 }

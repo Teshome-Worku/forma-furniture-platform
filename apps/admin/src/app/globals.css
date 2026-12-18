@@ -3,18 +3,17 @@
 @source "../../../../packages/ui/src";
 
 @theme inline {
-  --color-warm-ivory: var(--forma-warm-ivory);
-  --color-charcoal: var(--forma-charcoal);
-  --color-walnut: var(--forma-walnut);
-  --color-sand: var(--forma-sand);
-  --color-olive: var(--forma-olive);
-  --color-terracotta: var(--forma-terracotta);
-  --font-heading: var(--font-cormorant);
-  --font-sans: var(--font-manrope);
-}
-
-body {
-  background: var(--forma-warm-ivory);
-  color: var(--forma-charcoal);
-  font-family: var(--font-manrope), sans-serif;
+  --color-warm-ivory: var(--forma-color-warm-ivory);
+  --color-charcoal: var(--forma-color-charcoal);
+  --color-walnut: var(--forma-color-walnut);
+  --color-sand: var(--forma-color-sand);
+  --color-olive: var(--forma-color-olive);
+  --color-terracotta: var(--forma-color-terracotta);
+  --color-background: var(--forma-surface-primary);
+  --color-foreground: var(--forma-text-primary);
+  --color-text-secondary: var(--forma-text-secondary);
+  --color-surface-muted: var(--forma-surface-muted);
+  --color-border-subtle: var(--forma-border-subtle);
+  --font-heading: var(--forma-font-editorial);
+  --font-sans: var(--forma-font-ui);
 }

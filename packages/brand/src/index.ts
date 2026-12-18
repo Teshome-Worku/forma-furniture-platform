@@ -1,15 +1,15 @@
 export const brandColors = {
-  warmIvory: "#F5F2EC",
-  charcoal: "#292723",
-  walnut: "#765B46",
-  sand: "#DCD3C5",
-  olive: "#85866B",
-  terracotta: "#B87558",
+  warmIvory: "var(--forma-color-warm-ivory)",
+  charcoal: "var(--forma-color-charcoal)",
+  walnut: "var(--forma-color-walnut)",
+  sand: "var(--forma-color-sand)",
+  olive: "var(--forma-color-olive)",
+  terracotta: "var(--forma-color-terracotta)",
 } as const;
 
 export const brandTypography = {
-  heading: "Cormorant Garamond",
-  body: "Manrope",
+  heading: "var(--forma-font-editorial)",
+  body: "var(--forma-font-ui)",
 } as const;
 
 export type BrandColor = keyof typeof brandColors;

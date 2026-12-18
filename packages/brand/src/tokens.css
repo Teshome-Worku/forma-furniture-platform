@@ -1,9 +1,64 @@
 :root {
-  --forma-warm-ivory: #F5F2EC;
-  --forma-charcoal: #292723;
-  --forma-walnut: #765B46;
-  --forma-sand: #DCD3C5;
-  --forma-olive: #85866B;
-  --forma-terracotta: #B87558;
+  --forma-color-warm-ivory: #F5F2EC;
+  --forma-color-charcoal: #292723;
+  --forma-color-walnut: #765B46;
+  --forma-color-sand: #DCD3C5;
+  --forma-color-olive: #85866B;
+  --forma-color-terracotta: #B87558;
+
+  --forma-text-primary: var(--forma-color-charcoal);
+  --forma-text-secondary: var(--forma-color-walnut);
+  --forma-surface-primary: var(--forma-color-warm-ivory);
+  --forma-surface-muted: var(--forma-color-sand);
+  --forma-border-subtle: var(--forma-color-sand);
+  --forma-font-editorial: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --forma-font-ui: var(--font-manrope), Arial, Helvetica, sans-serif;
+}
+
+html {
+  box-sizing: border-box;
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: var(--forma-surface-primary);
+  color: var(--forma-text-primary);
+  font-family: var(--forma-font-ui);
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--forma-font-editorial);
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+::selection {
+  background: var(--forma-color-sand);
+  color: var(--forma-color-charcoal);
 }
 

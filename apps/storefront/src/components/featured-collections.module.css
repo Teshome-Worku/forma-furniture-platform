@@ -85,6 +85,17 @@
   grid-row: 2;
 }
 
+.cardLink {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.cardLink:focus-visible {
+  outline: 2px solid var(--forma-color-walnut);
+  outline-offset: 6px;
+}
+
 .figure {
   margin: 0;
 }
@@ -106,6 +117,7 @@
 
 .image {
   object-fit: cover;
+  transition: transform 700ms cubic-bezier(0.2, 0.65, 0.3, 1);
 }
 
 .item1 .image {
@@ -124,7 +136,16 @@
   object-position: center 56%;
 }
 
+.cardLink:hover .image,
+.cardLink:focus-visible .image {
+  transform: scale(1.025);
+}
+
 .caption {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
   padding-top: 0.9rem;
 }
 
@@ -140,6 +161,7 @@
   font-weight: 500;
   letter-spacing: -0.015em;
   line-height: 1.12;
+  transition: color 220ms ease;
 }
 
 .subtitle {
@@ -148,6 +170,41 @@
   font-family: var(--forma-font-ui);
   font-size: 0.84rem;
   line-height: 1.5;
+}
+
+.arrow {
+  display: inline-flex;
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: 0 0 auto;
+  margin-top: 0.2rem;
+  align-items: center;
+  justify-content: center;
+  color: var(--forma-color-charcoal);
+  opacity: 0.65;
+  transform: translate(0, 0);
+  transition: color 220ms ease, opacity 220ms ease, transform 220ms ease;
+}
+
+.arrow svg {
+  width: 1rem;
+  height: 1rem;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.35;
+}
+
+.cardLink:hover .title,
+.cardLink:focus-visible .title {
+  color: var(--forma-color-walnut);
+}
+
+.cardLink:hover .arrow,
+.cardLink:focus-visible .arrow {
+  color: var(--forma-color-walnut);
+  opacity: 1;
+  transform: translate(2px, -2px);
 }
 
 /* Desktop: locked equal row height for exact horizontal baseline alignment */
@@ -251,5 +308,24 @@
 
   .title {
     font-size: 1.55rem;
+  }
+
+  .arrow {
+    opacity: 0.85;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .image,
+  .title,
+  .arrow {
+    transition: none;
+  }
+
+  .cardLink:hover .image,
+  .cardLink:focus-visible .image,
+  .cardLink:hover .arrow,
+  .cardLink:focus-visible .arrow {
+    transform: none;
   }
 }

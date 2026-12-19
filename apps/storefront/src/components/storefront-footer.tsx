@@ -18,8 +18,8 @@ const footerColumns: FooterColumn[] = [
   {
     heading: "Explore",
     links: [
-      { label: "Shop", href: "/#featured-furniture-title" },
-      { label: "Collections", href: "/#collections-title" },
+      { label: "Shop", href: "/shop" },
+      { label: "Collections", href: "/collections" },
       { label: "3D Experience", href: "/#three-d-experience-title" },
     ],
   },

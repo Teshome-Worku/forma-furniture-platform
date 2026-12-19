@@ -54,40 +54,47 @@
   line-height: 1.65;
 }
 
-.viewAllGroup {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 0.35rem;
-  flex: 0 0 auto;
-}
-
-.viewAllPlaceholder {
+.viewAll {
   display: inline-flex;
+  flex: 0 0 auto;
   align-items: center;
-  padding: 0 0 0.3rem;
-  border: 0;
-  border-bottom: 1px solid var(--forma-border-subtle);
-  background: transparent;
-  color: var(--forma-text-secondary);
+  gap: 0.55rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--forma-color-charcoal) 28%, transparent);
+  color: var(--forma-color-charcoal);
   font-family: var(--forma-font-ui);
   font-size: 0.68rem;
   font-weight: 600;
   letter-spacing: 0.12em;
   line-height: 1.2;
+  text-decoration: none;
   text-transform: uppercase;
   white-space: nowrap;
-  cursor: default;
+  transition: color 200ms ease, border-color 200ms ease;
 }
 
-.statusNote {
-  margin: 0;
-  color: var(--forma-text-secondary);
-  font-family: var(--forma-font-ui);
-  font-size: 0.76rem;
-  line-height: 1.4;
+.viewAll svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.35;
+  transition: transform 200ms ease;
 }
 
+.viewAll:hover,
+.viewAll:focus-visible {
+  border-color: var(--forma-color-walnut);
+  color: var(--forma-color-walnut);
+}
+
+.viewAll:hover svg,
+.viewAll:focus-visible svg {
+  transform: translateX(3px);
+}
+
+.viewAll:focus-visible,
 .cardLink:focus-visible {
   outline: 2px solid var(--forma-color-walnut);
   outline-offset: 6px;
@@ -138,15 +145,30 @@
   padding-top: 1rem;
 }
 
-.category {
+.metaRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.category,
+.availability {
   margin: 0;
-  color: var(--forma-text-secondary);
   font-family: var(--forma-font-ui);
   font-size: 0.64rem;
   font-weight: 600;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.15em;
   line-height: 1.4;
   text-transform: uppercase;
+}
+
+.category {
+  color: var(--forma-text-secondary);
+}
+
+.availability {
+  color: var(--forma-color-charcoal);
 }
 
 .name {
@@ -233,8 +255,7 @@
     font-size: 0.9rem;
   }
 
-  .viewAllGroup {
-    align-items: flex-start;
+  .viewAll {
     margin-top: 1.25rem;
   }
 
@@ -263,12 +284,16 @@
 
 @media (prefers-reduced-motion: reduce) {
   .image,
-  .name {
+  .name,
+  .viewAll,
+  .viewAll svg {
     transition: none;
   }
 
   .cardLink:hover .image,
-  .cardLink:focus-visible .image {
+  .cardLink:focus-visible .image,
+  .viewAll:hover svg,
+  .viewAll:focus-visible svg {
     transform: none;
   }
 }

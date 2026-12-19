@@ -3,8 +3,8 @@ import { FormaWordmark } from "@forma/ui";
 import styles from "./storefront-header.module.css";
 
 const navigation = [
-  { label: "Shop", href: "/#featured-furniture-title" },
-  { label: "Collections", href: "/#collections-title" },
+  { label: "Shop", href: "/shop" },
+  { label: "Collections", href: "/collections" },
   { label: "3D Experience", href: "/#three-d-experience-title" },
   { label: "About", href: "/#brand-story-title" },
 ];

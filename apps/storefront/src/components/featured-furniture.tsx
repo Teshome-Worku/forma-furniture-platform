@@ -10,6 +10,14 @@ type FeaturedFurnitureProps = {
   items?: FeaturedFurnitureItem[];
 };
 
+function ArrowRightIcon() {
+  return (
+    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      <path d="M3.5 10h12m-5-5 5 5-5 5" />
+    </svg>
+  );
+}
+
 export function FeaturedFurniture({
   items = featuredFurnitureItems,
 }: FeaturedFurnitureProps) {
@@ -27,57 +35,39 @@ export function FeaturedFurniture({
             </p>
           </div>
 
-          <div className={styles.viewAllGroup}>
-            <button
-              className={styles.viewAllPlaceholder}
-              type="button"
-              disabled
-              aria-describedby="catalog-status"
-            >
-              View all furniture
-            </button>
-            <p className={styles.statusNote} id="catalog-status">
-              Full catalog coming soon.
-            </p>
-          </div>
+          <Link className={styles.viewAll} href="/shop">
+            View all furniture
+            <ArrowRightIcon />
+          </Link>
         </header>
 
         <div className={styles.grid}>
-          {items.map((item) => {
-            const cardContent = (
-              <figure className={styles.figure}>
-                <div className={styles.imageFrame}>
-                  <Image
-                    className={styles.image}
-                    src={item.image}
-                    alt={item.alt}
-                    fill
-                    sizes="(max-width: 640px) 92vw, (max-width: 1023px) 46vw, 22vw"
-                  />
-                </div>
-                <figcaption className={styles.caption}>
-                  <p className={styles.category}>{item.category}</p>
-                  <h3 className={styles.name}>{item.name}</h3>
-                  <p className={styles.material}>{item.materialNote}</p>
-                  {item.demoPrice ? (
-                    <p className={styles.price}>{item.demoPrice}</p>
-                  ) : null}
-                </figcaption>
-              </figure>
-            );
-
-            return (
-              <article className={styles.item} key={item.id}>
-                {item.href ? (
-                  <Link className={styles.cardLink} href={item.href}>
-                    {cardContent}
-                  </Link>
-                ) : (
-                  cardContent
-                )}
-              </article>
-            );
-          })}
+          {items.map((item) => (
+            <article className={styles.item} key={item.id}>
+              <Link className={styles.cardLink} href={item.href}>
+                <figure className={styles.figure}>
+                  <div className={styles.imageFrame}>
+                    <Image
+                      className={styles.image}
+                      src={item.image}
+                      alt={item.alt}
+                      fill
+                      sizes="(max-width: 640px) 92vw, (max-width: 1023px) 46vw, 22vw"
+                    />
+                  </div>
+                  <figcaption className={styles.caption}>
+                    <div className={styles.metaRow}>
+                      <p className={styles.category}>{item.category}</p>
+                      <p className={styles.availability}>{item.availability}</p>
+                    </div>
+                    <h3 className={styles.name}>{item.name}</h3>
+                    <p className={styles.material}>{item.materialNote}</p>
+                    <p className={styles.price}>{item.formattedPrice}</p>
+                  </figcaption>
+                </figure>
+              </Link>
+            </article>
+          ))}
         </div>
       </div>
     </section>

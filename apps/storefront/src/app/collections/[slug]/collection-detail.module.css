@@ -1,0 +1,129 @@
+.page {
+  width: 100%;
+  max-width: 1800px;
+  margin-inline: auto;
+  padding: clamp(2rem, 4vw, 3.25rem) clamp(1.25rem, 6.2vw, 7rem) clamp(5rem, 8.5vw, 7.5rem);
+  background: var(--forma-surface-primary);
+  color: var(--forma-text-primary);
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+  color: var(--forma-text-secondary);
+  font-family: var(--forma-font-ui);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.breadcrumbLink {
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color 180ms ease, border-color 180ms ease;
+}
+
+.breadcrumbLink:hover {
+  color: var(--forma-color-charcoal);
+  border-color: var(--forma-color-charcoal);
+}
+
+.breadcrumbLink:focus-visible {
+  outline: 2px solid var(--forma-color-walnut);
+  outline-offset: 3px;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(1.5rem, 3.5vw, 4rem);
+  row-gap: 2rem;
+  align-items: center;
+  padding-bottom: clamp(2.75rem, 5vw, 4.5rem);
+}
+
+.copy {
+  grid-column: 1 / span 5;
+  min-width: 0;
+  max-width: 31rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.85rem;
+  color: var(--forma-text-secondary);
+  font-family: var(--forma-font-ui);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.heading {
+  margin: 0;
+  color: var(--forma-color-charcoal);
+  font-family: var(--forma-font-editorial);
+  font-size: clamp(2.65rem, 4.8vw, 4.35rem);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 0.96;
+}
+
+.subtitle {
+  margin: 0.85rem 0 0;
+  color: var(--forma-color-charcoal);
+  font-family: var(--forma-font-ui);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.intro {
+  margin: 1rem 0 0;
+  color: var(--forma-text-secondary);
+  font-family: var(--forma-font-ui);
+  font-size: 0.94rem;
+  line-height: 1.7;
+}
+
+.imageFrame {
+  grid-column: 6 / span 7;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--forma-surface-muted);
+}
+
+.image {
+  object-fit: cover;
+  object-position: center 55%;
+}
+
+.catalog {
+  padding-top: clamp(2rem, 3.5vw, 3rem);
+  border-top: 1px solid color-mix(in srgb, var(--forma-border-subtle) 80%, transparent);
+}
+
+@media (max-width: 959px) {
+  .page {
+    padding-inline: clamp(1.25rem, 4.5vw, 3rem);
+  }
+
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .copy,
+  .imageFrame {
+    grid-column: 1;
+    max-width: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .page {
+    padding: 1.75rem 1.25rem 4rem;
+  }
+}

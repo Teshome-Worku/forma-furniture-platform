@@ -1,0 +1,591 @@
+"use client";
+
+import { useEffect, useId, useMemo, useState } from "react";
+import type {
+  CatalogSortOption,
+  PriceRangeKey,
+  Product,
+  ProductAvailability,
+  ProductCategory,
+} from "@/types/catalog";
+import { ProductCard } from "./product-card";
+import styles from "./catalog-browser.module.css";
+
+type CatalogBrowserProps = {
+  products: Product[];
+  contextLabel?: string;
+};
+
+const PRICE_RANGES: { key: PriceRangeKey; label: string; min: number; max: number }[] = [
+  { key: "all", label: "All prices", min: 0, max: Number.POSITIVE_INFINITY },
+  { key: "under-35000", label: "Under 35,000 ETB", min: 0, max: 34999 },
+  { key: "35000-80000", label: "35,000 – 80,000 ETB", min: 35000, max: 80000 },
+  { key: "80000-140000", label: "80,000 – 140,000 ETB", min: 80001, max: 140000 },
+  { key: "over-140000", label: "Over 140,000 ETB", min: 140001, max: Number.POSITIVE_INFINITY },
+];
+
+const AVAILABILITY_OPTIONS: ProductAvailability[] = [
+  "In Stock",
+  "On Request",
+  "Sold Out",
+];
+
+const SORT_OPTIONS: { value: CatalogSortOption; label: string }[] = [
+  { value: "featured", label: "Featured" },
+  { value: "newest", label: "Newest" },
+  { value: "price-asc", label: "Price: Low to High" },
+  { value: "price-desc", label: "Price: High to Low" },
+  { value: "name-asc", label: "Name: A–Z" },
+];
+
+function toggleValue<T extends string>(list: T[], value: T): T[] {
+  return list.includes(value)
+    ? list.filter((item) => item !== value)
+    : [...list, value];
+}
+
+function matchesPriceRange(price: number, key: PriceRangeKey): boolean {
+  const range = PRICE_RANGES.find((item) => item.key === key);
+  if (!range || range.key === "all") return true;
+  return price >= range.min && price <= range.max;
+}
+
+export function CatalogBrowser({
+  products,
+  contextLabel = "furniture",
+}: CatalogBrowserProps) {
+  const searchInputId = useId();
+  const sortSelectId = useId();
+
+  const [searchQuery, setSearchQuery] = useState("");
+  const [sortBy, setSortBy] = useState<CatalogSortOption>("featured");
+  const [selectedCategories, setSelectedCategories] = useState<ProductCategory[]>([]);
+  const [selectedAvailability, setSelectedAvailability] = useState<ProductAvailability[]>([]);
+  const [selectedMaterials, setSelectedMaterials] = useState<string[]>([]);
+  const [selectedColors, setSelectedColors] = useState<string[]>([]);
+  const [priceRange, setPriceRange] = useState<PriceRangeKey>("all");
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
+
+  const availableCategories = useMemo(() => {
+    const map = new Map<ProductCategory, number>();
+    for (const product of products) {
+      map.set(product.category, (map.get(product.category) ?? 0) + 1);
+    }
+    return Array.from(map.entries());
+  }, [products]);
+
+  const availableMaterials = useMemo(() => {
+    const map = new Map<string, number>();
+    for (const product of products) {
+      map.set(product.material, (map.get(product.material) ?? 0) + 1);
+    }
+    return Array.from(map.entries()).sort((a, b) => a[0].localeCompare(b[0]));
+  }, [products]);
+
+  const availableColors = useMemo(() => {
+    const map = new Map<string, number>();
+    for (const product of products) {
+      map.set(product.color, (map.get(product.color) ?? 0) + 1);
+    }
+    return Array.from(map.entries()).sort((a, b) => a[0].localeCompare(b[0]));
+  }, [products]);
+
+  const availabilityCounts = useMemo(() => {
+    const map = new Map<ProductAvailability, number>();
+    for (const status of AVAILABILITY_OPTIONS) {
+      map.set(status, 0);
+    }
+    for (const product of products) {
+      map.set(product.availability, (map.get(product.availability) ?? 0) + 1);
+    }
+    return map;
+  }, [products]);
+
+  const filteredProducts = useMemo(() => {
+    const query = searchQuery.trim().toLowerCase();
+
+    const filtered = products.filter((product) => {
+      if (
+        selectedCategories.length > 0 &&
+        !selectedCategories.includes(product.category)
+      ) {
+        return false;
+      }
+
+      if (
+        selectedAvailability.length > 0 &&
+        !selectedAvailability.includes(product.availability)
+      ) {
+        return false;
+      }
+
+      if (!matchesPriceRange(product.price, priceRange)) {
+        return false;
+      }
+
+      if (
+        selectedMaterials.length > 0 &&
+        !selectedMaterials.includes(product.material)
+      ) {
+        return false;
+      }
+
+      if (
+        selectedColors.length > 0 &&
+        !selectedColors.includes(product.color)
+      ) {
+        return false;
+      }
+
+      if (query) {
+        const haystack = [
+          product.name,
+          product.category,
+          product.material,
+          product.color,
+          product.shortDescription,
+          product.sku,
+        ]
+          .join(" ")
+          .toLowerCase();
+        if (!haystack.includes(query)) {
+          return false;
+        }
+      }
+
+      return true;
+    });
+
+    const sorted = [...filtered];
+    sorted.sort((a, b) => {
+      switch (sortBy) {
+        case "newest":
+          return b.releasedOrder - a.releasedOrder;
+        case "price-asc":
+          return a.price - b.price;
+        case "price-desc":
+          return b.price - a.price;
+        case "name-asc":
+          return a.name.localeCompare(b.name);
+        case "featured":
+        default: {
+          if (a.featured !== b.featured) {
+            return a.featured ? -1 : 1;
+          }
+          return a.releasedOrder - b.releasedOrder;
+        }
+      }
+    });
+
+    return sorted;
+  }, [
+    products,
+    searchQuery,
+    sortBy,
+    selectedCategories,
+    selectedAvailability,
+    priceRange,
+    selectedMaterials,
+    selectedColors,
+  ]);
+
+  const activeFilterCount =
+    selectedCategories.length +
+    selectedAvailability.length +
+    selectedMaterials.length +
+    selectedColors.length +
+    (priceRange !== "all" ? 1 : 0) +
+    (searchQuery.trim() ? 1 : 0);
+
+  function clearAllFilters() {
+    setSearchQuery("");
+    setSelectedCategories([]);
+    setSelectedAvailability([]);
+    setSelectedMaterials([]);
+    setSelectedColors([]);
+    setPriceRange("all");
+  }
+
+  useEffect(() => {
+    if (!mobileFiltersOpen) return;
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setMobileFiltersOpen(false);
+      }
+    }
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [mobileFiltersOpen]);
+
+  const filterPanels = (
+    <div className={styles.filterGroups}>
+      {availableCategories.length > 1 ? (
+        <details className={styles.filterGroup} open>
+          <summary className={styles.filterSummary}>Category</summary>
+          <ul className={styles.filterList}>
+            {availableCategories.map(([category, count]) => {
+              const checked = selectedCategories.includes(category);
+              return (
+                <li key={category}>
+                  <label className={styles.filterOption}>
+                    <input
+                      type="checkbox"
+                      checked={checked}
+                      onChange={() =>
+                        setSelectedCategories((prev) =>
+                          toggleValue(prev, category),
+                        )
+                      }
+                    />
+                    <span className={styles.optionLabel}>{category}</span>
+                    <span className={styles.optionCount}>{count}</span>
+                  </label>
+                </li>
+              );
+            })}
+          </ul>
+        </details>
+      ) : null}
+
+      <details className={styles.filterGroup} open>
+        <summary className={styles.filterSummary}>Availability</summary>
+        <ul className={styles.filterList}>
+          {AVAILABILITY_OPTIONS.map((status) => {
+            const count = availabilityCounts.get(status) ?? 0;
+            if (count === 0) return null;
+            const checked = selectedAvailability.includes(status);
+            return (
+              <li key={status}>
+                <label className={styles.filterOption}>
+                  <input
+                    type="checkbox"
+                    checked={checked}
+                    onChange={() =>
+                      setSelectedAvailability((prev) =>
+                        toggleValue(prev, status),
+                      )
+                    }
+                  />
+                  <span className={styles.optionLabel}>{status}</span>
+                  <span className={styles.optionCount}>{count}</span>
+                </label>
+              </li>
+            );
+          })}
+        </ul>
+      </details>
+
+      <details className={styles.filterGroup} open>
+        <summary className={styles.filterSummary}>Price range</summary>
+        <ul className={styles.filterList}>
+          {PRICE_RANGES.map((range) => (
+            <li key={range.key}>
+              <label className={styles.filterOption}>
+                <input
+                  type="radio"
+                  name={`price-range-${contextLabel}`}
+                  checked={priceRange === range.key}
+                  onChange={() => setPriceRange(range.key)}
+                />
+                <span className={styles.optionLabel}>{range.label}</span>
+              </label>
+            </li>
+          ))}
+        </ul>
+      </details>
+
+      {availableMaterials.length > 1 ? (
+        <details className={styles.filterGroup}>
+          <summary className={styles.filterSummary}>Material</summary>
+          <ul className={styles.filterList}>
+            {availableMaterials.map(([material, count]) => {
+              const checked = selectedMaterials.includes(material);
+              return (
+                <li key={material}>
+                  <label className={styles.filterOption}>
+                    <input
+                      type="checkbox"
+                      checked={checked}
+                      onChange={() =>
+                        setSelectedMaterials((prev) =>
+                          toggleValue(prev, material),
+                        )
+                      }
+                    />
+                    <span className={styles.optionLabel}>{material}</span>
+                    <span className={styles.optionCount}>{count}</span>
+                  </label>
+                </li>
+              );
+            })}
+          </ul>
+        </details>
+      ) : null}
+
+      {availableColors.length > 1 ? (
+        <details className={styles.filterGroup}>
+          <summary className={styles.filterSummary}>Finish &amp; color</summary>
+          <ul className={styles.filterList}>
+            {availableColors.map(([color, count]) => {
+              const checked = selectedColors.includes(color);
+              return (
+                <li key={color}>
+                  <label className={styles.filterOption}>
+                    <input
+                      type="checkbox"
+                      checked={checked}
+                      onChange={() =>
+                        setSelectedColors((prev) => toggleValue(prev, color))
+                      }
+                    />
+                    <span className={styles.optionLabel}>{color}</span>
+                    <span className={styles.optionCount}>{count}</span>
+                  </label>
+                </li>
+              );
+            })}
+          </ul>
+        </details>
+      ) : null}
+    </div>
+  );
+
+  return (
+    <div className={styles.browser}>
+      <div className={styles.toolbar}>
+        <div className={styles.toolbarLeft}>
+          <p className={styles.resultCount} aria-live="polite">
+            Showing {filteredProducts.length} of {products.length} pieces
+          </p>
+        </div>
+
+        <div className={styles.toolbarControls}>
+          <div className={styles.searchField}>
+            <label className={styles.visuallyHidden} htmlFor={searchInputId}>
+              Search {contextLabel}
+            </label>
+            <input
+              id={searchInputId}
+              className={styles.searchInput}
+              type="search"
+              placeholder="Search pieces or materials..."
+              value={searchQuery}
+              onChange={(event) => setSearchQuery(event.target.value)}
+            />
+          </div>
+
+          <button
+            type="button"
+            className={styles.mobileFilterButton}
+            onClick={() => setMobileFiltersOpen(true)}
+            aria-expanded={mobileFiltersOpen}
+          >
+            Filters{activeFilterCount > 0 ? ` (${activeFilterCount})` : ""}
+          </button>
+
+          <div className={styles.sortField}>
+            <label className={styles.sortLabel} htmlFor={sortSelectId}>
+              Sort
+            </label>
+            <select
+              id={sortSelectId}
+              className={styles.sortSelect}
+              value={sortBy}
+              onChange={(event) =>
+                setSortBy(event.target.value as CatalogSortOption)
+              }
+            >
+              {SORT_OPTIONS.map((option) => (
+                <option key={option.value} value={option.value}>
+                  {option.label}
+                </option>
+              ))}
+            </select>
+          </div>
+        </div>
+      </div>
+
+      {activeFilterCount > 0 ? (
+        <div className={styles.activeFilters} aria-label="Active filters">
+          {searchQuery.trim() ? (
+            <button
+              type="button"
+              className={styles.filterChip}
+              onClick={() => setSearchQuery("")}
+            >
+              Search: &ldquo;{searchQuery.trim()}&rdquo; ×
+            </button>
+          ) : null}
+
+          {selectedCategories.map((category) => (
+            <button
+              key={category}
+              type="button"
+              className={styles.filterChip}
+              onClick={() =>
+                setSelectedCategories((prev) => toggleValue(prev, category))
+              }
+            >
+              {category} ×
+            </button>
+          ))}
+
+          {selectedAvailability.map((status) => (
+            <button
+              key={status}
+              type="button"
+              className={styles.filterChip}
+              onClick={() =>
+                setSelectedAvailability((prev) => toggleValue(prev, status))
+              }
+            >
+              {status} ×
+            </button>
+          ))}
+
+          {priceRange !== "all" ? (
+            <button
+              type="button"
+              className={styles.filterChip}
+              onClick={() => setPriceRange("all")}
+            >
+              {PRICE_RANGES.find((r) => r.key === priceRange)?.label} ×
+            </button>
+          ) : null}
+
+          {selectedMaterials.map((material) => (
+            <button
+              key={material}
+              type="button"
+              className={styles.filterChip}
+              onClick={() =>
+                setSelectedMaterials((prev) => toggleValue(prev, material))
+              }
+            >
+              {material} ×
+            </button>
+          ))}
+
+          {selectedColors.map((color) => (
+            <button
+              key={color}
+              type="button"
+              className={styles.filterChip}
+              onClick={() =>
+                setSelectedColors((prev) => toggleValue(prev, color))
+              }
+            >
+              {color} ×
+            </button>
+          ))}
+
+          <button
+            type="button"
+            className={styles.clearAllButton}
+            onClick={clearAllFilters}
+          >
+            Clear all
+          </button>
+        </div>
+      ) : null}
+
+      <div className={styles.layout}>
+        <aside className={styles.sidebar} aria-label="Filter catalog">
+          <div className={styles.sidebarHeader}>
+            <h2 className={styles.sidebarTitle}>Refine</h2>
+            {activeFilterCount > 0 ? (
+              <button
+                type="button"
+                className={styles.clearAllButton}
+                onClick={clearAllFilters}
+              >
+                Clear all
+              </button>
+            ) : null}
+          </div>
+          {filterPanels}
+        </aside>
+
+        <div className={styles.resultsArea}>
+          {filteredProducts.length > 0 ? (
+            <div className={styles.grid}>
+              {filteredProducts.map((product) => (
+                <ProductCard
+                  key={product.id}
+                  product={product}
+                  sizes="(max-width: 520px) 92vw, (max-width: 1023px) 46vw, 24vw"
+                />
+              ))}
+            </div>
+          ) : (
+            <div className={styles.emptyState}>
+              <h2 className={styles.emptyHeading}>
+                No pieces match your current selection.
+              </h2>
+              <p className={styles.emptyText}>
+                Adjust or clear your active filters to explore the full range of
+                FORMA furniture and objects.
+              </p>
+              <button
+                type="button"
+                className={styles.emptyAction}
+                onClick={clearAllFilters}
+              >
+                Clear all filters
+              </button>
+            </div>
+          )}
+        </div>
+      </div>
+
+      {mobileFiltersOpen ? (
+        <div
+          className={styles.drawerBackdrop}
+          onClick={() => setMobileFiltersOpen(false)}
+          role="presentation"
+        >
+          <div
+            className={styles.drawer}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Filter catalog"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className={styles.drawerHeader}>
+              <h2 className={styles.sidebarTitle}>Refine</h2>
+              <button
+                type="button"
+                className={styles.drawerClose}
+                onClick={() => setMobileFiltersOpen(false)}
+                aria-label="Close filters"
+              >
+                Close ×
+              </button>
+            </div>
+
+            <div className={styles.drawerBody}>{filterPanels}</div>
+
+            <div className={styles.drawerFooter}>
+              <button
+                type="button"
+                className={styles.clearAllButton}
+                onClick={clearAllFilters}
+              >
+                Clear all
+              </button>
+              <button
+                type="button"
+                className={styles.applyButton}
+                onClick={() => setMobileFiltersOpen(false)}
+              >
+                View {filteredProducts.length} pieces
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : null}
+    </div>
+  );
+}

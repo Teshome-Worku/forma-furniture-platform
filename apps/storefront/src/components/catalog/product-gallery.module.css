@@ -1,0 +1,60 @@
+.gallery {
+  display: grid;
+  gap: 1rem;
+}
+
+.mainFrame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: var(--forma-surface-muted);
+}
+
+.mainImage {
+  object-fit: cover;
+  object-position: center;
+}
+
+.thumbnails {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.thumbnailButton {
+  position: relative;
+  width: 4.75rem;
+  aspect-ratio: 3 / 4;
+  padding: 0;
+  border: 1px solid transparent;
+  background: var(--forma-surface-muted);
+  overflow: hidden;
+  cursor: pointer;
+  opacity: 0.65;
+  transition: opacity 180ms ease, border-color 180ms ease;
+}
+
+.thumbnailButton:hover {
+  opacity: 0.92;
+}
+
+.thumbnailActive {
+  border-color: var(--forma-color-charcoal);
+  opacity: 1;
+}
+
+.thumbnailButton:focus-visible {
+  outline: 2px solid var(--forma-color-walnut);
+  outline-offset: 3px;
+}
+
+.thumbnailImage {
+  object-fit: cover;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thumbnailButton {
+    transition: none;
+  }
+}

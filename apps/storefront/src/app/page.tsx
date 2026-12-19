@@ -31,7 +31,7 @@ export default function Home() {
             Furniture and objects thoughtfully selected to make every space feel more like your own.
           </p>
           <div className={styles.actions}>
-            <Link className={styles.primaryAction} href="/#featured-furniture-title">
+            <Link className={styles.primaryAction} href="/shop">
               Explore furniture
             </Link>
             <Link className={styles.secondaryAction} href="/#three-d-experience-title">

@@ -2,43 +2,61 @@
   width: 100%;
   max-width: 1800px;
   margin-inline: auto;
-  padding: clamp(4.75rem, 9vw, 9rem) clamp(1.25rem, 6.2vw, 7rem) clamp(5rem, 10vw, 10rem);
+  padding: 0 clamp(1.25rem, 6.2vw, 7rem) clamp(4.25rem, 7.5vw, 6.75rem);
   background: var(--forma-surface-primary);
   color: var(--forma-text-primary);
 }
 
+.inner {
+  padding-top: clamp(3.5rem, 6vw, 5.75rem);
+  border-top: 1px solid color-mix(in srgb, var(--forma-border-subtle) 80%, transparent);
+}
+
 .intro {
   display: flex;
-  align-items: end;
+  align-items: flex-end;
   justify-content: space-between;
-  gap: 2rem;
-  margin: 0 0 clamp(2.75rem, 5vw, 5rem) 7.5%;
+  gap: 1.5rem 2.5rem;
+  margin: 0 0 clamp(2rem, 3.5vw, 3.25rem);
+}
+
+.eyebrow {
+  margin: 0 0 0.75rem;
+  color: var(--forma-text-secondary);
+  font-family: var(--forma-font-ui);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  line-height: 1.4;
+  text-transform: uppercase;
 }
 
 .heading {
-  max-width: 12ch;
+  max-width: 14ch;
   margin: 0;
+  color: var(--forma-color-charcoal);
   font-family: var(--forma-font-editorial);
-  font-size: clamp(2.8rem, 5vw, 5.25rem);
+  font-size: clamp(2.5rem, 4.4vw, 4.25rem);
   font-weight: 400;
-  line-height: 0.98;
   letter-spacing: -0.035em;
+  line-height: 0.98;
 }
 
 .description {
-  max-width: 19rem;
-  margin: 0 1.5% 0 0;
+  max-width: 21rem;
+  margin: 0;
   color: var(--forma-text-secondary);
   font-family: var(--forma-font-ui);
-  font-size: clamp(0.9rem, 1.1vw, 1rem);
-  line-height: 1.7;
+  font-size: clamp(0.9rem, 1.05vw, 0.98rem);
+  line-height: 1.65;
+  text-align: right;
 }
 
 .grid {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: clamp(0.85rem, 2vw, 2rem);
-  row-gap: clamp(3.25rem, 7vw, 7rem);
+  column-gap: clamp(1.125rem, 2vw, 2rem);
+  row-gap: clamp(2.5rem, 4.2vw, 3.75rem);
   align-items: start;
 }
 
@@ -46,26 +64,36 @@
   min-width: 0;
 }
 
-.collection1 {
+/* Mirrored 7/5 + 5/7 architectural layout */
+.item1 {
   grid-column: 1 / span 7;
   grid-row: 1;
 }
 
-.collection2 {
+.item2 {
   grid-column: 8 / span 5;
   grid-row: 1;
-  margin-top: clamp(3.5rem, 8vw, 8rem);
 }
 
-.collection3 {
-  grid-column: 2 / span 5;
+.item3 {
+  grid-column: 1 / span 5;
   grid-row: 2;
 }
 
-.collection4 {
-  grid-column: 7 / span 6;
+.item4 {
+  grid-column: 6 / span 7;
   grid-row: 2;
-  margin-top: clamp(1.5rem, 4vw, 4rem);
+}
+
+.cardLink {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.cardLink:focus-visible {
+  outline: 2px solid var(--forma-color-walnut);
+  outline-offset: 6px;
 }
 
 .figure {
@@ -75,186 +103,229 @@
 .imageFrame {
   position: relative;
   width: 100%;
-  aspect-ratio: 1.24;
   overflow: hidden;
   background: var(--forma-surface-muted);
 }
 
-.collection2 .imageFrame {
-  aspect-ratio: 0.86;
+.landscapeFrame {
+  aspect-ratio: 3 / 2;
 }
 
-.collection3 .imageFrame {
-  aspect-ratio: 1.02;
-}
-
-.collection4 .imageFrame {
-  aspect-ratio: 1.17;
+.portraitFrame {
+  aspect-ratio: 16 / 15;
 }
 
 .image {
   object-fit: cover;
-  transition: transform 750ms cubic-bezier(0.2, 0.65, 0.3, 1);
+  transition: transform 700ms cubic-bezier(0.2, 0.65, 0.3, 1);
 }
 
-.collection1 .image {
-  object-position: center 57%;
+.item1 .image {
+  object-position: center 56%;
 }
 
-.collection2 .image {
-  object-position: center;
+.item2 .image {
+  object-position: center 84%;
 }
 
-.collection3 .image {
-  object-position: center 55%;
+.item3 .image {
+  object-position: center 62%;
 }
 
-.collection4 .image {
-  object-position: center 58%;
+.item4 .image {
+  object-position: center 56%;
 }
 
-.figure:hover .image {
+.cardLink:hover .image,
+.cardLink:focus-visible .image {
   transform: scale(1.025);
 }
 
 .caption {
   display: flex;
-  align-items: baseline;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 1rem;
   padding-top: 0.9rem;
 }
 
-.caption h3 {
+.captionText {
+  min-width: 0;
+}
+
+.title {
   margin: 0;
+  color: var(--forma-color-charcoal);
   font-family: var(--forma-font-editorial);
-  font-size: clamp(1.45rem, 2.2vw, 2.2rem);
+  font-size: clamp(1.45rem, 2vw, 1.95rem);
   font-weight: 500;
-  line-height: 1.15;
-  transition: color 250ms ease;
+  letter-spacing: -0.015em;
+  line-height: 1.12;
+  transition: color 220ms ease;
 }
 
-.caption span {
-  color: var(--forma-color-walnut);
+.subtitle {
+  margin: 0.25rem 0 0;
+  color: var(--forma-text-secondary);
   font-family: var(--forma-font-ui);
-  font-size: 0.9rem;
-  opacity: 0;
-  transform: translate(-0.2rem, 0.2rem);
-  transition: opacity 250ms ease, transform 250ms ease;
+  font-size: 0.84rem;
+  line-height: 1.5;
 }
 
-.figure:hover .caption h3 {
+.arrow {
+  display: inline-flex;
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: 0 0 auto;
+  margin-top: 0.2rem;
+  align-items: center;
+  justify-content: center;
+  color: var(--forma-color-charcoal);
+  opacity: 0.65;
+  transform: translate(0, 0);
+  transition: color 220ms ease, opacity 220ms ease, transform 220ms ease;
+}
+
+.arrow svg {
+  width: 1rem;
+  height: 1rem;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.35;
+}
+
+.cardLink:hover .title,
+.cardLink:focus-visible .title {
   color: var(--forma-color-walnut);
 }
 
-.figure:hover .caption span {
+.cardLink:hover .arrow,
+.cardLink:focus-visible .arrow {
+  color: var(--forma-color-walnut);
   opacity: 1;
-  transform: translate(0, 0);
+  transform: translate(2px, -2px);
 }
 
-@media (max-width: 900px) {
+/* Desktop: locked equal row height for exact horizontal baseline alignment */
+@media (min-width: 960px) {
+  .landscapeFrame,
+  .portraitFrame {
+    aspect-ratio: auto;
+    height: clamp(21rem, 32.5vw, 35rem);
+  }
+}
+
+/* Tablet: balanced 2-column grid */
+@media (max-width: 959px) {
   .section {
     padding-inline: clamp(1.25rem, 4.5vw, 3rem);
   }
 
-  .intro {
-    margin-left: 3%;
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1.5rem;
+    row-gap: 2.5rem;
   }
 
-  .collection1 {
-    grid-column: 1 / span 7;
+  .item1,
+  .item2,
+  .item3,
+  .item4 {
+    grid-column: auto;
+    grid-row: auto;
   }
 
-  .collection2 {
-    grid-column: 8 / span 5;
-    margin-top: 3.5rem;
+  .landscapeFrame,
+  .portraitFrame {
+    aspect-ratio: 5 / 4;
   }
 
-  .collection3 {
-    grid-column: 1 / span 6;
+  .item2 .image {
+    object-position: center 82%;
   }
 
-  .collection4 {
-    grid-column: 7 / span 6;
-    margin-top: 2rem;
+  .item3 .image {
+    object-position: center 62%;
   }
 }
 
+/* Mobile: calm single-column stack */
 @media (max-width: 640px) {
   .section {
-    padding: 4rem 1.125rem 5rem;
+    padding: 0 1.25rem 3.75rem;
+  }
+
+  .inner {
+    padding-top: 2.75rem;
   }
 
   .intro {
     display: block;
-    margin: 0 0 2.25rem 0.25rem;
+    margin-bottom: 1.85rem;
+  }
+
+  .eyebrow {
+    margin-bottom: 0.6rem;
   }
 
   .heading {
-    max-width: 10ch;
-    font-size: clamp(2.75rem, 12vw, 4rem);
+    max-width: 11ch;
+    font-size: clamp(2.35rem, 10.5vw, 3.1rem);
   }
 
   .description {
-    max-width: 19rem;
-    margin: 0.85rem 0 0;
+    max-width: 22rem;
+    margin-top: 0.75rem;
     font-size: 0.9rem;
+    text-align: left;
   }
 
   .grid {
     grid-template-columns: minmax(0, 1fr);
-    row-gap: 2.65rem;
+    row-gap: 2.25rem;
   }
 
-  .collection1,
-  .collection2,
-  .collection3,
-  .collection4 {
-    grid-column: 1;
-    grid-row: auto;
-    margin: 0;
+  .landscapeFrame {
+    aspect-ratio: 4 / 3;
   }
 
-  .collection1,
-  .collection3 {
-    width: 94%;
+  .portraitFrame {
+    aspect-ratio: 1 / 1;
   }
 
-  .collection2,
-  .collection4 {
-    width: 88%;
-    justify-self: end;
+  .item2 .image {
+    object-position: center 84%;
   }
 
-  .imageFrame,
-  .collection2 .imageFrame,
-  .collection3 .imageFrame,
-  .collection4 .imageFrame {
-    aspect-ratio: 1.12;
-  }
-
-  .collection2 .imageFrame {
-    aspect-ratio: 0.98;
+  .item3 .image {
+    object-position: center 62%;
   }
 
   .caption {
-    padding-top: 0.7rem;
+    padding-top: 0.75rem;
   }
 
-  .caption h3 {
-    font-size: 1.65rem;
+  .title {
+    font-size: 1.55rem;
   }
 
-  .caption span {
-    opacity: 1;
-    transform: none;
+  .arrow {
+    opacity: 0.85;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .image,
-  .caption h3,
-  .caption span {
+  .title,
+  .arrow {
     transition: none;
+  }
+
+  .cardLink:hover .image,
+  .cardLink:focus-visible .image,
+  .cardLink:hover .arrow,
+  .cardLink:focus-visible .arrow {
+    transform: none;
   }
 }

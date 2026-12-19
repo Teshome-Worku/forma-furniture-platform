@@ -1,0 +1,274 @@
+.section {
+  width: 100%;
+  max-width: 1800px;
+  margin-inline: auto;
+  padding: 0 clamp(1.25rem, 6.2vw, 7rem) clamp(4.75rem, 8.5vw, 7.5rem);
+  background: var(--forma-surface-primary);
+  color: var(--forma-text-primary);
+}
+
+.inner {
+  padding-top: clamp(3.5rem, 6vw, 5.75rem);
+  border-top: 1px solid color-mix(in srgb, var(--forma-border-subtle) 80%, transparent);
+}
+
+.intro {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem 2.5rem;
+  margin: 0 0 clamp(2.25rem, 4vw, 3.5rem);
+}
+
+.introCopy {
+  min-width: 0;
+}
+
+.eyebrow {
+  margin: 0 0 0.75rem;
+  color: var(--forma-text-secondary);
+  font-family: var(--forma-font-ui);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.heading {
+  margin: 0;
+  color: var(--forma-color-charcoal);
+  font-family: var(--forma-font-editorial);
+  font-size: clamp(2.5rem, 4.4vw, 4.25rem);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+}
+
+.description {
+  max-width: 28rem;
+  margin: 0.9rem 0 0;
+  color: var(--forma-text-secondary);
+  font-family: var(--forma-font-ui);
+  font-size: clamp(0.9rem, 1.05vw, 0.98rem);
+  line-height: 1.65;
+}
+
+.viewAll {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.55rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--forma-color-charcoal) 28%, transparent);
+  color: var(--forma-color-charcoal);
+  font-family: var(--forma-font-ui);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1.2;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: color 200ms ease, border-color 200ms ease;
+}
+
+.viewAll svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.35;
+  transition: transform 200ms ease;
+}
+
+.viewAll:hover,
+.viewAll:focus-visible {
+  border-color: var(--forma-color-walnut);
+  color: var(--forma-color-walnut);
+}
+
+.viewAll:hover svg,
+.viewAll:focus-visible svg {
+  transform: translateX(3px);
+}
+
+.viewAll:focus-visible,
+.cardLink:focus-visible {
+  outline: 2px solid var(--forma-color-walnut);
+  outline-offset: 6px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: clamp(1rem, 1.8vw, 1.75rem);
+  row-gap: clamp(2rem, 3.5vw, 3rem);
+  align-items: start;
+}
+
+.item {
+  min-width: 0;
+}
+
+.cardLink {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.figure {
+  margin: 0;
+}
+
+.imageFrame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: var(--forma-surface-muted);
+}
+
+.image {
+  object-fit: cover;
+  object-position: center;
+  transition: transform 700ms cubic-bezier(0.2, 0.65, 0.3, 1);
+}
+
+.cardLink:hover .image,
+.cardLink:focus-visible .image {
+  transform: scale(1.025);
+}
+
+.caption {
+  padding-top: 1rem;
+}
+
+.category {
+  margin: 0;
+  color: var(--forma-text-secondary);
+  font-family: var(--forma-font-ui);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.name {
+  margin: 0.35rem 0 0;
+  color: var(--forma-color-charcoal);
+  font-family: var(--forma-font-editorial);
+  font-size: clamp(1.35rem, 1.6vw, 1.65rem);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+  transition: color 220ms ease;
+}
+
+.material {
+  margin: 0.28rem 0 0;
+  color: color-mix(in srgb, var(--forma-text-secondary) 88%, transparent);
+  font-family: var(--forma-font-ui);
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.price {
+  margin: 0.45rem 0 0;
+  color: var(--forma-color-charcoal);
+  font-family: var(--forma-font-ui);
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.cardLink:hover .name,
+.cardLink:focus-visible .name {
+  color: var(--forma-color-walnut);
+}
+
+/* Tablet: balanced 2x2 showcase */
+@media (max-width: 1023px) {
+  .section {
+    padding-inline: clamp(1.25rem, 4.5vw, 3rem);
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1.5rem;
+    row-gap: 2.5rem;
+  }
+
+  .name {
+    font-size: 1.5rem;
+  }
+}
+
+/* Mobile: calm single-column editorial stack */
+@media (max-width: 640px) {
+  .section {
+    padding: 0 1.25rem 4rem;
+  }
+
+  .inner {
+    padding-top: 2.75rem;
+  }
+
+  .intro {
+    display: block;
+    margin-bottom: 2rem;
+  }
+
+  .eyebrow {
+    margin-bottom: 0.6rem;
+  }
+
+  .heading {
+    font-size: clamp(2.35rem, 10.5vw, 3.1rem);
+  }
+
+  .description {
+    max-width: 22rem;
+    margin-top: 0.75rem;
+    font-size: 0.9rem;
+  }
+
+  .viewAll {
+    margin-top: 1.25rem;
+  }
+
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 2.5rem;
+  }
+
+  .imageFrame {
+    aspect-ratio: 4 / 5;
+  }
+
+  .caption {
+    padding-top: 0.85rem;
+  }
+
+  .name {
+    font-size: 1.6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .image,
+  .name,
+  .viewAll,
+  .viewAll svg {
+    transition: none;
+  }
+
+  .cardLink:hover .image,
+  .cardLink:focus-visible .image,
+  .viewAll:hover svg,
+  .viewAll:focus-visible svg {
+    transform: none;
+  }
+}

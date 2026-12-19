@@ -1,0 +1,53 @@
+.showcase {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.modeTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.modeButton {
+  min-height: 2.5rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--forma-color-charcoal) 24%, transparent);
+  border-radius: 0;
+  background: transparent;
+  color: var(--forma-text-secondary);
+  font-family: var(--forma-font-ui);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 180ms ease, color 180ms ease, background-color 180ms ease;
+}
+
+.modeButton:hover {
+  border-color: var(--forma-color-walnut);
+  color: var(--forma-color-walnut);
+}
+
+.modeActive {
+  border-color: var(--forma-color-charcoal);
+  background: var(--forma-color-charcoal);
+  color: var(--forma-color-warm-ivory);
+}
+
+.modeActive:hover {
+  border-color: var(--forma-color-charcoal);
+  color: var(--forma-color-warm-ivory);
+}
+
+.modeButton:focus-visible {
+  outline: 2px solid var(--forma-color-walnut);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modeButton {
+    transition: none;
+  }
+}

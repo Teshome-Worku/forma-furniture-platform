@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ProductCard } from "@/components/catalog/product-card";
-import { ProductGallery } from "@/components/catalog/product-gallery";
+import { ProductMediaShowcase } from "@/components/catalog/product-media-showcase";
 import { ProductPurchaseControls } from "@/components/catalog/product-purchase-controls";
 import { getCollectionBySlug } from "@/data/collections";
 import {
@@ -81,7 +81,13 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
 
       <div className={styles.mainGrid}>
         <div className={styles.galleryColumn}>
-          <ProductGallery images={product.images} productName={product.name} />
+          <ProductMediaShowcase
+            images={product.images}
+            productName={product.name}
+            fallbackImage={product.image}
+            fallbackAlt={product.imageAlt}
+            model3D={product.model3D}
+          />
         </div>
 
         <div className={styles.detailsColumn}>
@@ -135,16 +141,16 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
 
           <div className={styles.viewerNotice}>
             <p className={styles.viewerEyebrow}>
-              {product.has3DModel
+              {product.model3D
                 ? "3D showroom available"
                 : "3D visualization"}
             </p>
             <p className={styles.viewerText}>
-              {product.has3DModel
-                ? "Inspect this lounge chair from every angle in our interactive 3D showroom."
+              {product.model3D
+                ? "Inspect this piece from every angle in interactive 3D above or open the dedicated showroom view."
                 : "Static studio photography is currently shown; interactive 3D inspection is not yet available for this piece."}
             </p>
-            {product.has3DModel ? (
+            {product.model3D ? (
               <Link className={styles.viewerLink} href="/3d-experience">
                 Open in 3D showroom
               </Link>

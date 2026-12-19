@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { WishlistButton } from "@/components/catalog/wishlist-button";
-import { ShowroomViewerLoader } from "@/components/showroom/showroom-viewer-loader";
+import { Product3DViewerLoader } from "@/components/showroom/product-3d-viewer-loader";
 import { formatCatalogPrice, getProductBySlug } from "@/data/products";
 import styles from "./three-d-showroom.module.css";
 
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 export default function ThreeDExperiencePage() {
   const product = getProductBySlug("sculpted-lounge-chair");
 
-  if (!product) {
+  if (!product || !product.model3D) {
     return null;
   }
 
@@ -36,11 +36,12 @@ export default function ThreeDExperiencePage() {
         aria-label="Interactive 3D furniture showroom"
       >
         <div className={styles.viewerColumn}>
-          <ShowroomViewerLoader
-            modelUrl="/models/sculpted-lounge-chair.glb"
+          <Product3DViewerLoader
+            config={product.model3D}
             productName={product.name}
             fallbackImage={product.image}
             fallbackAlt={product.imageAlt}
+            aspectVariant="showroom"
           />
         </div>
 

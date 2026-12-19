@@ -25,3 +25,9 @@ The four Featured Furniture studio product visuals below are bespoke, AI-generat
 The 3D Experience visual below is a bespoke, AI-generated editorial studio photograph created specifically for FORMA (consistent Earth & Material palette and natural daylight direction, owned by the project for storefront use):
 
 - `experience/beyond-the-image.jpg` — `1152×864` (4:3), elevated three-quarter studio view of a solid walnut and warm ivory bouclé lounge chair alongside a travertine plinth displaying walnut, ivory linen, olive wool, and honed travertine material samples.
+
+## Brand story
+
+The Brand Story visual below is a bespoke, AI-generated editorial craftsmanship photograph created specifically for FORMA (consistent Earth & Material palette and natural atelier daylight, owned by the project for storefront use):
+
+- `story/forma-philosophy.jpg` — `864×1152` (3:4), sculpted solid walnut joinery frame on a timber workbench beside a wooden hand plane, walnut shavings, folded oatmeal linen cloth, and brass marking gauge in soft morning light.

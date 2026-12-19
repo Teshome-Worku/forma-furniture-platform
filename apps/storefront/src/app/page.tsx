@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { BrandStory } from "@/components/brand-story";
 import { FeaturedCollections } from "@/components/featured-collections";
 import { FeaturedFurniture } from "@/components/featured-furniture";
 import { ThreeDExperience } from "@/components/three-d-experience";
@@ -45,6 +46,7 @@ export default function Home() {
       <FeaturedCollections />
       <FeaturedFurniture />
       <ThreeDExperience />
+      <BrandStory />
     </main>
   );
 }

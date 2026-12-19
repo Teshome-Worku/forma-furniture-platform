@@ -5,6 +5,7 @@ import {
   Suspense,
   useCallback,
   useEffect,
+  useMemo,
   useRef,
   useState,
   type ReactNode,
@@ -16,24 +17,23 @@ import {
   Lightformer,
   OrbitControls,
   useGLTF,
+  useProgress,
 } from "@react-three/drei";
 import * as THREE from "three";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
-import styles from "./showroom-viewer.module.css";
+import type { Product3DConfig, Vector3Tuple } from "@/types/catalog";
+import styles from "./product-3d-viewer.module.css";
 
-const DEFAULT_CAMERA_POSITION: [number, number, number] = [1.28, 0.78, 1.48];
-const DEFAULT_TARGET: [number, number, number] = [0, 0.34, 0];
-const MIN_DISTANCE = 1.05;
-const MAX_DISTANCE = 2.8;
-
-type FurnitureViewerCanvasProps = {
-  modelUrl: string;
+export type Product3DViewerProps = {
+  config: Product3DConfig;
   productName: string;
   fallbackImage: string;
   fallbackAlt: string;
+  aspectVariant?: "showroom" | "gallery";
 };
 
 type ViewerErrorBoundaryProps = {
+  resetKey: string;
   children: ReactNode;
   onError: () => void;
 };
@@ -52,6 +52,12 @@ class ViewerErrorBoundary extends Component<
     return { hasError: true };
   }
 
+  componentDidUpdate(prevProps: ViewerErrorBoundaryProps) {
+    if (prevProps.resetKey !== this.props.resetKey && this.state.hasError) {
+      this.setState({ hasError: false });
+    }
+  }
+
   componentDidCatch() {
     this.props.onError();
   }
@@ -64,26 +70,60 @@ class ViewerErrorBoundary extends Component<
   }
 }
 
-function ChairModel({
-  url,
+function LoadedProductModel({
+  modelUrl,
+  scale = 1,
+  position = [0, 0, 0],
+  rotation = [0, 0, 0],
   onReady,
 }: {
-  url: string;
+  modelUrl: string;
+  scale?: number | Vector3Tuple;
+  position?: Vector3Tuple;
+  rotation?: Vector3Tuple;
   onReady: () => void;
 }) {
-  const gltf = useGLTF(url);
+  const gltf = useGLTF(modelUrl);
 
-  useEffect(() => {
-    gltf.scene.traverse((child) => {
+  // Clone the cached scene so navigating between /3d-experience and /shop/[slug] never reparents the shared instance.
+  const clonedScene = useMemo(() => {
+    const clone = gltf.scene.clone(true);
+    clone.traverse((child) => {
       if (child instanceof THREE.Mesh) {
         child.castShadow = true;
         child.receiveShadow = true;
       }
     });
-    onReady();
-  }, [gltf, onReady]);
+    return clone;
+  }, [gltf.scene]);
 
-  return <primitive object={gltf.scene} position={[0, 0, 0]} />;
+  useEffect(() => {
+    onReady();
+  }, [clonedScene, onReady]);
+
+  return (
+    <primitive
+      object={clonedScene}
+      scale={scale}
+      position={position}
+      rotation={rotation}
+    />
+  );
+}
+
+function LoadingOverlay() {
+  const { progress } = useProgress();
+  const rounded = Math.round(progress);
+
+  return (
+    <div className={styles.loadingOverlay} aria-live="polite">
+      <span className={styles.loadingText}>
+        {rounded > 0 && rounded < 100
+          ? `Loading 3D studio model… ${rounded}%`
+          : "Loading 3D studio model…"}
+      </span>
+    </div>
+  );
 }
 
 function detectWebGLSupport(): boolean {
@@ -98,18 +138,29 @@ function detectWebGLSupport(): boolean {
   }
 }
 
-export function ShowroomViewer({
-  modelUrl,
+export function Product3DViewer({
+  config,
   productName,
   fallbackImage,
   fallbackAlt,
-}: FurnitureViewerCanvasProps) {
+  aspectVariant = "showroom",
+}: Product3DViewerProps) {
   const controlsRef = useRef<OrbitControlsImpl | null>(null);
   const [webglStatus, setWebglStatus] = useState<
     "checking" | "supported" | "unsupported"
   >("checking");
-  const [modelLoaded, setModelLoaded] = useState(false);
-  const [loadFailed, setLoadFailed] = useState(false);
+  const [loadedModelUrl, setLoadedModelUrl] = useState<string | null>(null);
+  const [failedModelUrl, setFailedModelUrl] = useState<string | null>(null);
+  const [retryToken, setRetryToken] = useState(0);
+
+  const cameraPosition = config.camera.position;
+  const cameraTarget = config.camera.target;
+  const cameraFov = config.camera.fov ?? 34;
+  const minDistance = config.camera.minDistance ?? 1.05;
+  const maxDistance = config.camera.maxDistance ?? 2.8;
+
+  const modelLoaded = loadedModelUrl === config.modelUrl;
+  const loadFailed = failedModelUrl === config.modelUrl;
 
   useEffect(() => {
     const supported = detectWebGLSupport();
@@ -118,46 +169,59 @@ export function ShowroomViewer({
   }, []);
 
   const handleReady = useCallback(() => {
-    setModelLoaded(true);
-  }, []);
+    setLoadedModelUrl(config.modelUrl);
+  }, [config.modelUrl]);
 
   const handleError = useCallback(() => {
-    setLoadFailed(true);
-  }, []);
+    setFailedModelUrl(config.modelUrl);
+  }, [config.modelUrl]);
 
   const handleResetView = useCallback(() => {
     const controls = controlsRef.current;
     if (!controls) return;
-    controls.object.position.set(...DEFAULT_CAMERA_POSITION);
-    controls.target.set(...DEFAULT_TARGET);
+    controls.object.position.set(...cameraPosition);
+    controls.target.set(...cameraTarget);
     controls.update();
-  }, []);
+  }, [cameraPosition, cameraTarget]);
 
-  const handleZoom = useCallback((factor: number) => {
-    const controls = controlsRef.current;
-    if (!controls) return;
+  const handleZoom = useCallback(
+    (factor: number) => {
+      const controls = controlsRef.current;
+      if (!controls) return;
 
-    const camera = controls.object;
-    const offset = new THREE.Vector3().subVectors(
-      camera.position,
-      controls.target,
-    );
-    const currentDist = offset.length();
-    const nextDist = THREE.MathUtils.clamp(
-      currentDist * factor,
-      MIN_DISTANCE,
-      MAX_DISTANCE,
-    );
+      const camera = controls.object;
+      const offset = new THREE.Vector3().subVectors(
+        camera.position,
+        controls.target,
+      );
+      const currentDist = offset.length();
+      const nextDist = THREE.MathUtils.clamp(
+        currentDist * factor,
+        minDistance,
+        maxDistance,
+      );
 
-    offset.setLength(nextDist);
-    camera.position.copy(controls.target).add(offset);
-    controls.update();
-  }, []);
+      offset.setLength(nextDist);
+      camera.position.copy(controls.target).add(offset);
+      controls.update();
+    },
+    [minDistance, maxDistance],
+  );
+
+  const frameClassName =
+    aspectVariant === "gallery"
+      ? `${styles.canvasFrame} ${styles.galleryFrame}`
+      : styles.canvasFrame;
+
+  const fallbackClassName =
+    aspectVariant === "gallery"
+      ? `${styles.fallbackContainer} ${styles.galleryFrame}`
+      : styles.fallbackContainer;
 
   if (webglStatus === "unsupported" || loadFailed) {
     return (
       <div
-        className={styles.fallbackContainer}
+        className={fallbackClassName}
         role="region"
         aria-label={`${productName} studio fallback`}
       >
@@ -183,8 +247,9 @@ export function ShowroomViewer({
               type="button"
               className={styles.controlButton}
               onClick={() => {
-                setLoadFailed(false);
-                setModelLoaded(false);
+                setFailedModelUrl(null);
+                setLoadedModelUrl(null);
+                setRetryToken((prev) => prev + 1);
               }}
             >
               Retry 3D view
@@ -201,15 +266,19 @@ export function ShowroomViewer({
       role="region"
       aria-label={`Interactive 3D viewer for ${productName}`}
     >
-      <div className={styles.canvasFrame}>
+      <div className={frameClassName}>
         {webglStatus === "supported" ? (
-          <ViewerErrorBoundary onError={handleError}>
+          <ViewerErrorBoundary
+            resetKey={`${config.modelUrl}-${retryToken}`}
+            onError={handleError}
+          >
             <Canvas
+              key={`${config.modelUrl}-${retryToken}`}
               shadows
               dpr={[1, 2]}
               camera={{
-                position: DEFAULT_CAMERA_POSITION,
-                fov: 34,
+                position: cameraPosition,
+                fov: cameraFov,
                 near: 0.1,
                 far: 30,
               }}
@@ -259,13 +328,19 @@ export function ShowroomViewer({
               </Environment>
 
               <Suspense fallback={null}>
-                <ChairModel url={modelUrl} onReady={handleReady} />
+                <LoadedProductModel
+                  modelUrl={config.modelUrl}
+                  scale={config.scale}
+                  position={config.position}
+                  rotation={config.rotation}
+                  onReady={handleReady}
+                />
               </Suspense>
 
               <ContactShadows
                 position={[0, 0.001, 0]}
                 opacity={0.34}
-                scale={2.4}
+                scale={2.6}
                 blur={2.2}
                 far={1.2}
                 color="#292723"
@@ -274,12 +349,12 @@ export function ShowroomViewer({
               <OrbitControls
                 ref={controlsRef}
                 makeDefault
-                target={DEFAULT_TARGET}
+                target={cameraTarget}
                 enablePan={false}
                 enableDamping
                 dampingFactor={0.07}
-                minDistance={MIN_DISTANCE}
-                maxDistance={MAX_DISTANCE}
+                minDistance={minDistance}
+                maxDistance={maxDistance}
                 minPolarAngle={0.22}
                 maxPolarAngle={Math.PI / 2 - 0.04}
               />
@@ -287,13 +362,7 @@ export function ShowroomViewer({
           </ViewerErrorBoundary>
         ) : null}
 
-        {!modelLoaded ? (
-          <div className={styles.loadingOverlay} aria-live="polite">
-            <span className={styles.loadingText}>
-              Loading 3D studio model…
-            </span>
-          </div>
-        ) : null}
+        {!modelLoaded ? <LoadingOverlay /> : null}
       </div>
 
       <div className={styles.toolbar}>
@@ -301,7 +370,11 @@ export function ShowroomViewer({
           Drag to rotate · Scroll or pinch to zoom
         </p>
 
-        <div className={styles.controls} role="group" aria-label="3D camera controls">
+        <div
+          className={styles.controls}
+          role="group"
+          aria-label="3D camera controls"
+        >
           <button
             type="button"
             className={styles.controlButton}

@@ -23,6 +23,33 @@ export type ProductColorOption = {
   swatchHex: string;
 };
 
+export type Vector3Tuple = [number, number, number];
+
+export type Product3DCameraConfig = {
+  position: Vector3Tuple;
+  target: Vector3Tuple;
+  fov?: number;
+  minDistance?: number;
+  maxDistance?: number;
+};
+
+export type Product3DVariant = {
+  id: string;
+  label: string;
+  gltfVariantName?: string;
+  swatchHex?: string;
+};
+
+export type Product3DConfig = {
+  modelUrl: string;
+  scale?: number | Vector3Tuple;
+  position?: Vector3Tuple;
+  rotation?: Vector3Tuple;
+  camera: Product3DCameraConfig;
+  variants?: Product3DVariant[];
+  arSupported: boolean;
+};
+
 export type Product = {
   id: string;
   slug: string;
@@ -50,6 +77,9 @@ export type Product = {
   sku: string;
   featured: boolean;
   newArrival: boolean;
+  /** Single source of truth for 3D model support; `has3DModel` is derived from this config. */
+  model3D?: Product3DConfig;
+  /** Derived convenience flag (`Boolean(model3D)`) to prevent conflicting sources of truth. */
   has3DModel: boolean;
   releasedOrder: number;
 };

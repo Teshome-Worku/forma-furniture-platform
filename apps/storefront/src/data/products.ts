@@ -1,3 +1,4 @@
+import { getProduct3DConfig } from "@/data/product-3d-models";
 import type { CollectionSlug, Product } from "@/types/catalog";
 
 /**
@@ -10,7 +11,9 @@ export function formatCatalogPrice(amount: number): string {
   return `${new Intl.NumberFormat("en-US").format(amount)} ${CATALOG_CURRENCY}`;
 }
 
-export const catalogProducts: Product[] = [
+type RawCatalogProduct = Omit<Product, "model3D" | "has3DModel">;
+
+const rawCatalogProducts: RawCatalogProduct[] = [
   {
     id: "prod-contemporary-sofa",
     slug: "contemporary-sofa",
@@ -48,7 +51,6 @@ export const catalogProducts: Product[] = [
     sku: "FRM-SF-001",
     featured: true,
     newArrival: false,
-    has3DModel: false,
     releasedOrder: 1,
   },
   {
@@ -87,7 +89,6 @@ export const catalogProducts: Product[] = [
     sku: "FRM-SF-002",
     featured: true,
     newArrival: true,
-    has3DModel: false,
     releasedOrder: 18,
   },
   {
@@ -127,7 +128,6 @@ export const catalogProducts: Product[] = [
     sku: "FRM-LC-003",
     featured: true,
     newArrival: false,
-    has3DModel: true,
     releasedOrder: 2,
   },
   {
@@ -163,7 +163,6 @@ export const catalogProducts: Product[] = [
     sku: "FRM-LC-004",
     featured: false,
     newArrival: true,
-    has3DModel: false,
     releasedOrder: 15,
   },
   {
@@ -195,7 +194,6 @@ export const catalogProducts: Product[] = [
     sku: "FRM-LC-005",
     featured: false,
     newArrival: false,
-    has3DModel: false,
     releasedOrder: 5,
   },
   {
@@ -234,7 +232,6 @@ export const catalogProducts: Product[] = [
     sku: "FRM-DC-006",
     featured: true,
     newArrival: false,
-    has3DModel: false,
     releasedOrder: 3,
   },
   {
@@ -269,7 +266,6 @@ export const catalogProducts: Product[] = [
     sku: "FRM-DC-007",
     featured: false,
     newArrival: true,
-    has3DModel: false,
     releasedOrder: 17,
   },
   {
@@ -304,7 +300,6 @@ export const catalogProducts: Product[] = [
     sku: "FRM-DC-008",
     featured: false,
     newArrival: false,
-    has3DModel: false,
     releasedOrder: 6,
   },
   {
@@ -340,7 +335,6 @@ export const catalogProducts: Product[] = [
     sku: "FRM-DC-009",
     featured: false,
     newArrival: false,
-    has3DModel: false,
     releasedOrder: 8,
   },
   {
@@ -376,7 +370,6 @@ export const catalogProducts: Product[] = [
     sku: "FRM-DT-010",
     featured: true,
     newArrival: true,
-    has3DModel: false,
     releasedOrder: 19,
   },
   {
@@ -408,7 +401,6 @@ export const catalogProducts: Product[] = [
     sku: "FRM-DT-011",
     featured: false,
     newArrival: true,
-    has3DModel: false,
     releasedOrder: 16,
   },
   {
@@ -444,7 +436,6 @@ export const catalogProducts: Product[] = [
     sku: "FRM-CT-012",
     featured: true,
     newArrival: false,
-    has3DModel: false,
     releasedOrder: 4,
   },
   {
@@ -477,7 +468,6 @@ export const catalogProducts: Product[] = [
     sku: "FRM-CT-013",
     featured: false,
     newArrival: false,
-    has3DModel: false,
     releasedOrder: 9,
   },
   {
@@ -509,7 +499,6 @@ export const catalogProducts: Product[] = [
     sku: "FRM-ST-014",
     featured: false,
     newArrival: true,
-    has3DModel: false,
     releasedOrder: 14,
   },
   {
@@ -541,7 +530,6 @@ export const catalogProducts: Product[] = [
     sku: "FRM-ST-015",
     featured: false,
     newArrival: false,
-    has3DModel: false,
     releasedOrder: 7,
   },
   {
@@ -580,7 +568,6 @@ export const catalogProducts: Product[] = [
     sku: "FRM-BD-016",
     featured: true,
     newArrival: false,
-    has3DModel: false,
     releasedOrder: 10,
   },
   {
@@ -615,7 +602,6 @@ export const catalogProducts: Product[] = [
     sku: "FRM-BF-017",
     featured: false,
     newArrival: false,
-    has3DModel: false,
     releasedOrder: 11,
   },
   {
@@ -651,7 +637,6 @@ export const catalogProducts: Product[] = [
     sku: "FRM-STG-018",
     featured: true,
     newArrival: false,
-    has3DModel: false,
     releasedOrder: 12,
   },
   {
@@ -683,7 +668,6 @@ export const catalogProducts: Product[] = [
     sku: "FRM-STG-019",
     featured: false,
     newArrival: true,
-    has3DModel: false,
     releasedOrder: 20,
   },
   {
@@ -723,10 +707,18 @@ export const catalogProducts: Product[] = [
     sku: "FRM-OB-020",
     featured: false,
     newArrival: false,
-    has3DModel: false,
     releasedOrder: 13,
   },
 ];
+
+export const catalogProducts: Product[] = rawCatalogProducts.map((product) => {
+  const model3D = getProduct3DConfig(product.slug);
+  return {
+    ...product,
+    model3D,
+    has3DModel: Boolean(model3D),
+  };
+});
 
 export function getAllProducts(): Product[] {
   return catalogProducts;

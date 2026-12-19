@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Manrope } from "next/font/google";
+import { StorefrontStoreProvider } from "@/components/providers/storefront-store-provider";
 import { StorefrontFooter } from "@/components/storefront-footer";
 import { StorefrontHeader } from "@/components/storefront-header";
 import "./globals.css";
@@ -30,9 +31,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <a className="skip-link" href="#main-content">
           Skip to main content
         </a>
-        <StorefrontHeader />
-        {children}
-        <StorefrontFooter />
+        <StorefrontStoreProvider>
+          <StorefrontHeader />
+          {children}
+          <StorefrontFooter />
+        </StorefrontStoreProvider>
       </body>
     </html>
   );

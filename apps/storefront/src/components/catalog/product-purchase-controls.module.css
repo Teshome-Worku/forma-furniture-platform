@@ -1,0 +1,246 @@
+.wrapper {
+  margin-top: 1.65rem;
+}
+
+.optionBlock {
+  margin-bottom: 1.6rem;
+}
+
+.specLabel {
+  margin: 0;
+  color: var(--forma-text-secondary);
+  font-family: var(--forma-font-ui);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.selectedValue {
+  color: var(--forma-color-charcoal);
+  font-weight: 600;
+}
+
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 0.65rem;
+}
+
+.swatchButton {
+  display: grid;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  padding: 2px;
+  border: 1px solid var(--forma-border-subtle);
+  background: transparent;
+  cursor: pointer;
+}
+
+.swatchSelected {
+  border-color: var(--forma-color-charcoal);
+}
+
+.swatchFill {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.controlsArea {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.actionRow {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: stretch;
+}
+
+.quantityControl {
+  display: inline-grid;
+  grid-template-columns: 2.5rem 2.25rem 2.5rem;
+  align-items: center;
+  min-height: 3.1rem;
+  border: 1px solid color-mix(in srgb, var(--forma-color-charcoal) 32%, transparent);
+  background: transparent;
+}
+
+.qtyButton {
+  display: grid;
+  height: 100%;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: var(--forma-color-charcoal);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: color 160ms ease, background-color 160ms ease;
+}
+
+.qtyButton:not(:disabled):hover {
+  background: color-mix(in srgb, var(--forma-surface-muted) 40%, transparent);
+  color: var(--forma-color-walnut);
+}
+
+.qtyButton:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.qtyValue {
+  text-align: center;
+  color: var(--forma-color-charcoal);
+  font-family: var(--forma-font-ui);
+  font-size: 0.86rem;
+  font-weight: 500;
+}
+
+.addButton,
+.requestButton,
+.disabledButton {
+  display: inline-flex;
+  min-height: 3.1rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.8rem 1.45rem;
+  border: 1px solid var(--forma-color-charcoal);
+  font-family: var(--forma-font-ui);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.addButton {
+  background: var(--forma-color-charcoal);
+  color: var(--forma-color-warm-ivory);
+  cursor: pointer;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.addButton:hover {
+  border-color: var(--forma-color-walnut);
+  background: var(--forma-color-walnut);
+}
+
+.requestButton {
+  background: transparent;
+  color: var(--forma-color-charcoal);
+  cursor: pointer;
+  transition: border-color 180ms ease, color 180ms ease;
+}
+
+.requestButton:hover {
+  border-color: var(--forma-color-walnut);
+  color: var(--forma-color-walnut);
+}
+
+.disabledButton {
+  border-color: var(--forma-border-subtle);
+  background: transparent;
+  color: var(--forma-text-secondary);
+  cursor: default;
+}
+
+.secondaryRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.secondaryRow > * {
+  flex: 1 1 11rem;
+}
+
+.feedback {
+  margin: 0.15rem 0 0;
+  padding: 0.85rem 1rem;
+  border-left: 2px solid var(--forma-color-walnut);
+  background: color-mix(in srgb, var(--forma-surface-muted) 28%, var(--forma-surface-primary));
+  color: var(--forma-color-charcoal);
+  font-family: var(--forma-font-ui);
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+
+.feedbackLink {
+  color: var(--forma-color-walnut);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.statusNote {
+  margin: 0;
+  color: var(--forma-text-secondary);
+  font-family: var(--forma-font-ui);
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+
+.requestDisclosure {
+  padding: 0.85rem 1rem;
+  border-left: 2px solid var(--forma-color-walnut);
+  background: color-mix(in srgb, var(--forma-surface-muted) 28%, var(--forma-surface-primary));
+  color: var(--forma-color-charcoal);
+  font-family: var(--forma-font-ui);
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+
+.demoNotice {
+  margin-top: 1.4rem;
+  padding: 1rem 1.15rem;
+  border: 1px solid color-mix(in srgb, var(--forma-border-subtle) 85%, transparent);
+}
+
+.demoTitle {
+  margin: 0;
+  color: var(--forma-color-charcoal);
+  font-family: var(--forma-font-ui);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.demoText {
+  margin: 0.4rem 0 0;
+  color: var(--forma-text-secondary);
+  font-family: var(--forma-font-ui);
+  font-size: 0.8rem;
+  line-height: 1.55;
+}
+
+.swatchButton:focus-visible,
+.qtyButton:focus-visible,
+.addButton:focus-visible,
+.requestButton:focus-visible,
+.feedbackLink:focus-visible {
+  outline: 2px solid var(--forma-color-walnut);
+  outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+  .actionRow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .quantityControl {
+    width: fit-content;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qtyButton,
+  .addButton,
+  .requestButton {
+    transition: none;
+  }
+}

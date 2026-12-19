@@ -2,19 +2,32 @@
   min-width: 0;
 }
 
-.link {
+.figure {
+  margin: 0;
+}
+
+.mediaWrapper {
+  position: relative;
+}
+
+.imageLink,
+.captionLink {
   display: block;
   color: inherit;
   text-decoration: none;
 }
 
-.link:focus-visible {
+.imageLink:focus-visible,
+.captionLink:focus-visible {
   outline: 2px solid var(--forma-color-walnut);
   outline-offset: 6px;
 }
 
-.figure {
-  margin: 0;
+.wishlistSlot {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.7rem;
+  z-index: 2;
 }
 
 .imageFrame {
@@ -39,13 +52,13 @@
   transition: opacity 450ms ease, transform 700ms cubic-bezier(0.2, 0.65, 0.3, 1);
 }
 
-.link:hover .primaryImage,
-.link:focus-visible .primaryImage {
+.card:hover .primaryImage,
+.imageLink:focus-visible .primaryImage {
   transform: scale(1.025);
 }
 
-.link:hover .secondaryImage,
-.link:focus-visible .secondaryImage {
+.card:hover .secondaryImage,
+.imageLink:focus-visible .secondaryImage {
   opacity: 1;
   transform: scale(1.025);
 }
@@ -109,8 +122,8 @@
   transition: color 200ms ease;
 }
 
-.link:hover .name,
-.link:focus-visible .name {
+.card:hover .name,
+.captionLink:focus-visible .name {
   color: var(--forma-color-walnut);
 }
 
@@ -158,10 +171,10 @@
     transition: none;
   }
 
-  .link:hover .primaryImage,
-  .link:focus-visible .primaryImage,
-  .link:hover .secondaryImage,
-  .link:focus-visible .secondaryImage {
+  .card:hover .primaryImage,
+  .imageLink:focus-visible .primaryImage,
+  .card:hover .secondaryImage,
+  .imageLink:focus-visible .secondaryImage {
     transform: none;
   }
 }

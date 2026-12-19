@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ProductCard } from "@/components/catalog/product-card";
-import { ProductColorSelector } from "@/components/catalog/product-color-selector";
 import { ProductGallery } from "@/components/catalog/product-gallery";
+import { ProductPurchaseControls } from "@/components/catalog/product-purchase-controls";
 import { getCollectionBySlug } from "@/data/collections";
 import {
   formatCatalogPrice,
@@ -116,12 +116,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
 
           <p className={styles.description}>{product.fullDescription}</p>
 
-          {product.colorOptions.length > 0 ? (
-            <ProductColorSelector
-              options={product.colorOptions}
-              defaultColor={product.color}
-            />
-          ) : null}
+          <ProductPurchaseControls product={product} />
 
           <dl className={styles.specs}>
             <div className={styles.specItem}>
@@ -148,16 +143,6 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
               {product.has3DModel
                 ? "Interactive 360° material and angle inspection for this piece is scheduled for the upcoming FORMA 3D showroom release."
                 : "Static studio photography is currently shown; interactive 3D inspection is not yet available for this piece."}
-            </p>
-          </div>
-
-          <div className={styles.purchaseNotice}>
-            <p className={styles.purchaseTitle}>
-              Demonstration catalog preview
-            </p>
-            <p className={styles.purchaseText}>
-              Displayed prices (ETB) and availability statuses are demonstration
-              placeholders. Online bag and checkout are not yet active.
             </p>
           </div>
         </div>

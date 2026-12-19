@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { formatCatalogPrice } from "@/data/products";
 import type { Product } from "@/types/catalog";
+import { WishlistButton } from "./wishlist-button";
 import styles from "./product-card.module.css";
 
 type ProductCardProps = {
@@ -21,29 +22,45 @@ export function ProductCard({
     <article
       className={`${styles.card} ${isSoldOut ? styles.soldOutCard : ""}`}
     >
-      <Link className={styles.link} href={`/shop/${product.slug}`}>
-        <figure className={styles.figure}>
-          <div className={styles.imageFrame}>
-            <Image
-              className={`${styles.image} ${styles.primaryImage}`}
-              src={product.image}
-              alt={product.imageAlt}
-              fill
-              sizes={sizes}
-            />
-            {secondaryImage ? (
+      <figure className={styles.figure}>
+        <div className={styles.mediaWrapper}>
+          <Link
+            className={styles.imageLink}
+            href={`/shop/${product.slug}`}
+            aria-label={`View ${product.name}`}
+          >
+            <div className={styles.imageFrame}>
               <Image
-                className={`${styles.image} ${styles.secondaryImage}`}
-                src={secondaryImage.src}
-                alt=""
-                aria-hidden="true"
+                className={`${styles.image} ${styles.primaryImage}`}
+                src={product.image}
+                alt={product.imageAlt}
                 fill
                 sizes={sizes}
               />
-            ) : null}
-          </div>
+              {secondaryImage ? (
+                <Image
+                  className={`${styles.image} ${styles.secondaryImage}`}
+                  src={secondaryImage.src}
+                  alt=""
+                  aria-hidden="true"
+                  fill
+                  sizes={sizes}
+                />
+              ) : null}
+            </div>
+          </Link>
 
-          <figcaption className={styles.caption}>
+          <div className={styles.wishlistSlot}>
+            <WishlistButton
+              productId={product.id}
+              productName={product.name}
+              variant="icon"
+            />
+          </div>
+        </div>
+
+        <figcaption className={styles.caption}>
+          <Link className={styles.captionLink} href={`/shop/${product.slug}`}>
             <div className={styles.metaRow}>
               <p className={styles.category}>{product.category}</p>
               <p
@@ -67,14 +84,16 @@ export function ProductCard({
               </span>
               {product.originalPrice ? (
                 <span className={styles.originalPrice}>
-                  <span className={styles.visuallyHidden}>Original price: </span>
+                  <span className={styles.visuallyHidden}>
+                    Original price:{" "}
+                  </span>
                   {formatCatalogPrice(product.originalPrice)}
                 </span>
               ) : null}
             </div>
-          </figcaption>
-        </figure>
-      </Link>
+          </Link>
+        </figcaption>
+      </figure>
     </article>
   );
 }

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { FormaWordmark } from "@forma/ui";
+import { HeaderActions } from "./header-actions";
 import styles from "./storefront-header.module.css";
 
 const navigation = [
@@ -8,32 +9,6 @@ const navigation = [
   { label: "3D Experience", href: "/#three-d-experience-title" },
   { label: "About", href: "/#brand-story-title" },
 ];
-
-function SearchIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <circle cx="10.8" cy="10.8" r="6.3" />
-      <path d="m15.5 15.5 4.2 4.2" />
-    </svg>
-  );
-}
-
-function HeartIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path d="M20.2 8.8c0 4.2-8.2 10-8.2 10s-8.2-5.8-8.2-10a4.2 4.2 0 0 1 8.2-1.3 4.2 4.2 0 0 1 8.2 1.3Z" />
-    </svg>
-  );
-}
-
-function BagIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path d="M5.2 8.5h13.6l1 11H4.2l1-11Z" />
-      <path d="M9 9V6.8a3 3 0 0 1 6 0V9" />
-    </svg>
-  );
-}
 
 function MenuIcon({ close = false }: { close?: boolean }) {
   return close ? (
@@ -72,33 +47,7 @@ export function StorefrontHeader() {
         </nav>
 
         <div className={styles.actions}>
-          <button
-            className={styles.iconButton}
-            type="button"
-            disabled
-            aria-label="Search (coming soon)"
-            title="Search is not yet available"
-          >
-            <SearchIcon />
-          </button>
-          <button
-            className={styles.iconButton}
-            type="button"
-            disabled
-            aria-label="Wishlist (coming soon)"
-            title="Wishlist is not yet available"
-          >
-            <HeartIcon />
-          </button>
-          <button
-            className={styles.iconButton}
-            type="button"
-            disabled
-            aria-label="Shopping bag (coming soon)"
-            title="Shopping bag is not yet available"
-          >
-            <BagIcon />
-          </button>
+          <HeaderActions />
 
           <details className={styles.mobileMenu}>
             <summary className={styles.menuToggle}>

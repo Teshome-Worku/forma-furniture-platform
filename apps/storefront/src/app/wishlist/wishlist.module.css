@@ -1,0 +1,191 @@
+.page {
+  width: 100%;
+  max-width: 1800px;
+  margin-inline: auto;
+  padding: clamp(2.5rem, 5vw, 4.5rem) clamp(1.25rem, 6.2vw, 7rem) clamp(5rem, 8.5vw, 7.5rem);
+  background: var(--forma-surface-primary);
+  color: var(--forma-text-primary);
+}
+
+.header {
+  padding-bottom: clamp(1.75rem, 3vw, 2.5rem);
+  border-bottom: 1px solid color-mix(in srgb, var(--forma-border-subtle) 85%, transparent);
+}
+
+.eyebrow {
+  margin: 0 0 0.7rem;
+  color: var(--forma-text-secondary);
+  font-family: var(--forma-font-ui);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.headerRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+}
+
+.heading {
+  margin: 0;
+  color: var(--forma-color-charcoal);
+  font-family: var(--forma-font-editorial);
+  font-size: clamp(2.6rem, 4.5vw, 4rem);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+}
+
+.count {
+  margin: 0.55rem 0 0;
+  color: var(--forma-text-secondary);
+  font-family: var(--forma-font-ui);
+  font-size: 0.86rem;
+}
+
+.headerLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.75rem;
+}
+
+.textLink {
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--forma-color-charcoal) 32%, transparent);
+  color: var(--forma-color-charcoal);
+  font-family: var(--forma-font-ui);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.textLink:hover {
+  border-color: var(--forma-color-walnut);
+  color: var(--forma-color-walnut);
+}
+
+.stateBox,
+.emptyState {
+  padding: clamp(3.5rem, 6vw, 5.5rem) 0;
+}
+
+.stateText {
+  margin: 0;
+  color: var(--forma-text-secondary);
+  font-family: var(--forma-font-ui);
+  font-size: 0.92rem;
+}
+
+.emptyHeading {
+  margin: 0;
+  color: var(--forma-color-charcoal);
+  font-family: var(--forma-font-editorial);
+  font-size: clamp(1.85rem, 3vw, 2.5rem);
+  font-weight: 400;
+}
+
+.emptyText {
+  max-width: 30rem;
+  margin: 0.85rem 0 0;
+  color: var(--forma-text-secondary);
+  font-family: var(--forma-font-ui);
+  font-size: 0.92rem;
+  line-height: 1.7;
+}
+
+.emptyActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.75rem;
+  margin-top: 1.75rem;
+}
+
+.primaryAction,
+.secondaryAction {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.4rem;
+  font-family: var(--forma-font-ui);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.primaryAction {
+  background: var(--forma-color-charcoal);
+  color: var(--forma-color-warm-ivory);
+}
+
+.primaryAction:hover {
+  background: var(--forma-color-walnut);
+}
+
+.secondaryAction {
+  border: 1px solid color-mix(in srgb, var(--forma-color-charcoal) 32%, transparent);
+  color: var(--forma-color-charcoal);
+}
+
+.secondaryAction:hover {
+  border-color: var(--forma-color-walnut);
+  color: var(--forma-color-walnut);
+}
+
+.gridSection {
+  padding-top: clamp(2rem, 3.5vw, 3rem);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: clamp(1rem, 1.8vw, 1.85rem);
+  row-gap: clamp(2.25rem, 4vw, 3.25rem);
+}
+
+.textLink:focus-visible,
+.primaryAction:focus-visible,
+.secondaryAction:focus-visible {
+  outline: 2px solid var(--forma-color-walnut);
+  outline-offset: 4px;
+}
+
+@media (max-width: 1023px) {
+  .page {
+    padding-inline: clamp(1.25rem, 4.5vw, 3rem);
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1.35rem;
+    row-gap: 2.25rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .page {
+    padding: 2rem 1.25rem 4rem;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 0.9rem;
+    row-gap: 1.85rem;
+  }
+}
+
+@media (max-width: 440px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 2.25rem;
+  }
+}

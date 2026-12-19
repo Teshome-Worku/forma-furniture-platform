@@ -1,0 +1,94 @@
+"use client";
+
+import Link from "next/link";
+import { useStorefrontStore } from "@/components/providers/storefront-store-provider";
+import styles from "./storefront-header.module.css";
+
+function SearchIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="10.8" cy="10.8" r="6.3" />
+      <path d="m15.5 15.5 4.2 4.2" />
+    </svg>
+  );
+}
+
+function HeartIcon({ filled = false }: { filled?: boolean }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill={filled ? "currentColor" : "none"}
+      aria-hidden="true"
+    >
+      <path d="M20.2 8.8c0 4.2-8.2 10-8.2 10s-8.2-5.8-8.2-10a4.2 4.2 0 0 1 8.2-1.3 4.2 4.2 0 0 1 8.2 1.3Z" />
+    </svg>
+  );
+}
+
+function BagIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M5.2 8.5h13.6l1 11H4.2l1-11Z" />
+      <path d="M9 9V6.8a3 3 0 0 1 6 0V9" />
+    </svg>
+  );
+}
+
+export function HeaderActions() {
+  const { isHydrated, wishlistCount, bagItemCount } = useStorefrontStore();
+
+  const shownWishlistCount = isHydrated ? wishlistCount : 0;
+  const shownBagCount = isHydrated ? bagItemCount : 0;
+
+  return (
+    <>
+      <button
+        className={styles.iconButton}
+        type="button"
+        disabled
+        aria-label="Search (coming soon)"
+        title="Search is not yet available"
+      >
+        <SearchIcon />
+      </button>
+
+      <Link
+        href="/wishlist"
+        className={styles.iconButton}
+        aria-label={
+          shownWishlistCount > 0
+            ? `Wishlist, ${shownWishlistCount} saved ${
+                shownWishlistCount === 1 ? "piece" : "pieces"
+              }`
+            : "Wishlist"
+        }
+      >
+        <HeartIcon filled={shownWishlistCount > 0} />
+        {shownWishlistCount > 0 ? (
+          <span className={styles.badge} aria-hidden="true">
+            {shownWishlistCount > 99 ? "99+" : shownWishlistCount}
+          </span>
+        ) : null}
+      </Link>
+
+      <Link
+        href="/bag"
+        className={styles.iconButton}
+        aria-label={
+          shownBagCount > 0
+            ? `Shopping bag, ${shownBagCount} ${
+                shownBagCount === 1 ? "item" : "items"
+              }`
+            : "Shopping bag"
+        }
+      >
+        <BagIcon />
+        {shownBagCount > 0 ? (
+          <span className={styles.badge} aria-hidden="true">
+            {shownBagCount > 99 ? "99+" : shownBagCount}
+          </span>
+        ) : null}
+      </Link>
+    </>
+  );
+}

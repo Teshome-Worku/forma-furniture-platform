@@ -3,10 +3,10 @@ import { FormaWordmark } from "@forma/ui";
 import styles from "./storefront-header.module.css";
 
 const navigation = [
-  { label: "Shop", href: "/shop" },
-  { label: "Collections", href: "/collections" },
-  { label: "3D Experience", href: "/3d-experience" },
-  { label: "About", href: "/about" },
+  { label: "Shop", href: "/#featured-furniture-title" },
+  { label: "Collections", href: "/#collections-title" },
+  { label: "3D Experience", href: "/#three-d-experience-title" },
+  { label: "About", href: "/#brand-story-title" },
 ];
 
 function SearchIcon() {
@@ -72,13 +72,31 @@ export function StorefrontHeader() {
         </nav>
 
         <div className={styles.actions}>
-          <button className={styles.iconButton} type="button" aria-label="Search">
+          <button
+            className={styles.iconButton}
+            type="button"
+            disabled
+            aria-label="Search (coming soon)"
+            title="Search is not yet available"
+          >
             <SearchIcon />
           </button>
-          <button className={styles.iconButton} type="button" aria-label="Wishlist">
+          <button
+            className={styles.iconButton}
+            type="button"
+            disabled
+            aria-label="Wishlist (coming soon)"
+            title="Wishlist is not yet available"
+          >
             <HeartIcon />
           </button>
-          <button className={styles.iconButton} type="button" aria-label="Shopping bag">
+          <button
+            className={styles.iconButton}
+            type="button"
+            disabled
+            aria-label="Shopping bag (coming soon)"
+            title="Shopping bag is not yet available"
+          >
             <BagIcon />
           </button>
 

@@ -17,7 +17,7 @@ const collections: CollectionItem[] = [
   {
     name: "Living Room",
     subtitle: "Sofas, tables & calm lounging",
-    href: "/collections/living-room",
+    href: "/#featured-furniture-title",
     image: "/images/collections/living-room.jpg",
     alt: "Sunlit contemporary living room with a low ivory bouclé sofa, solid walnut coffee table, olive lounge chair, and tall black steel-framed windows.",
     sizes: "(max-width: 640px) 92vw, (max-width: 959px) 46vw, 52vw",
@@ -27,7 +27,7 @@ const collections: CollectionItem[] = [
   {
     name: "Sofas & Seating",
     subtitle: "Sculptural forms in linen & walnut",
-    href: "/collections/sofas-seating",
+    href: "/#featured-furniture-title",
     image: "/images/collections/seating.jpg",
     alt: "Curved ivory modular sofa paired with a walnut-framed lounge chair with muted terracotta cushions and a solid oak side table against a warm plaster wall.",
     sizes: "(max-width: 640px) 92vw, (max-width: 959px) 46vw, 37vw",
@@ -37,7 +37,7 @@ const collections: CollectionItem[] = [
   {
     name: "Dining",
     subtitle: "Solid timber tables & woven seating",
-    href: "/collections/dining",
+    href: "/#featured-furniture-title",
     image: "/images/collections/dining.jpg",
     alt: "Minimalist solid walnut dining table surrounded by six sculpted chairs with woven paper-cord seats under a soft linen pendant light.",
     sizes: "(max-width: 640px) 92vw, (max-width: 959px) 46vw, 37vw",
@@ -47,7 +47,7 @@ const collections: CollectionItem[] = [
   {
     name: "Bedroom",
     subtitle: "Quiet platforms & natural textiles",
-    href: "/collections/bedroom",
+    href: "/#featured-furniture-title",
     image: "/images/collections/bedroom.jpg",
     alt: "Serene contemporary bedroom centered on a low solid walnut platform bed with layered sand and ivory linen bedding, olive pillows, and matching timber nightstands.",
     sizes: "(max-width: 640px) 92vw, (max-width: 959px) 46vw, 52vw",
@@ -84,9 +84,13 @@ export function FeaturedCollections() {
           {collections.map((collection) => (
             <article
               className={`${styles.collection} ${styles[collection.slot]}`}
-              key={collection.href}
+              key={collection.name}
             >
-              <Link className={styles.cardLink} href={collection.href}>
+              <Link
+                className={styles.cardLink}
+                href={collection.href}
+                aria-label={`Browse ${collection.name} in selected pieces`}
+              >
                 <figure className={styles.figure}>
                   <div
                     className={`${styles.imageFrame} ${

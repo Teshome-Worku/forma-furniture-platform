@@ -17,3 +17,29 @@
   --font-heading: var(--forma-font-editorial);
   --font-sans: var(--forma-font-ui);
 }
+
+.skip-link {
+  position: fixed;
+  top: -100%;
+  left: 1.25rem;
+  z-index: 50;
+  padding: 0.75rem 1.25rem;
+  background: var(--forma-color-charcoal);
+  color: var(--forma-color-warm-ivory);
+  font-family: var(--forma-font-ui);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.skip-link:focus-visible {
+  top: 1rem;
+  outline: 2px solid var(--forma-color-walnut);
+  outline-offset: 3px;
+}
+
+main:focus {
+  outline: none;
+}

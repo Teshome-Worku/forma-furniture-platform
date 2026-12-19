@@ -8,12 +8,13 @@
 .headerInner {
   display: flex;
   width: 100%;
+  max-width: 1800px;
   height: 76px;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
   margin-inline: auto;
-  padding-inline: clamp(1.125rem, 4vw, 4.5rem);
+  padding-inline: clamp(1.25rem, 6.2vw, 7rem);
 }
 
 .wordmark {
@@ -95,10 +96,15 @@
   stroke-width: 1.45;
 }
 
-.iconButton:hover,
+.iconButton:not(:disabled):hover,
 .menuToggle:hover {
   background: color-mix(in srgb, var(--forma-color-sand) 55%, transparent);
   color: var(--forma-color-walnut);
+}
+
+.iconButton:disabled {
+  opacity: 0.45;
+  cursor: default;
 }
 
 .mobileMenu {
@@ -180,6 +186,18 @@
 
   .mobileMenu {
     display: none;
+  }
+}
+
+@media (max-width: 959px) {
+  .headerInner {
+    padding-inline: clamp(1.25rem, 4.5vw, 3rem);
+  }
+}
+
+@media (max-width: 640px) {
+  .headerInner {
+    padding-inline: 1.25rem;
   }
 }
 

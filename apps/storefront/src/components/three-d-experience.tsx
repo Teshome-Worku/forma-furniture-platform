@@ -28,7 +28,7 @@ export function ThreeDExperience() {
               furniture through an immersive digital experience.
             </p>
             <div className={styles.actions}>
-              <Link className={styles.cta} href="/3d-experience">
+              <Link className={styles.cta} href="/#three-d-experience-title">
                 Explore the 3D experience
                 <ArrowRightIcon />
               </Link>

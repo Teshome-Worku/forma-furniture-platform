@@ -27,7 +27,7 @@ export function BrandStory() {
               lasting character, comfort, and purpose to the way we live.
             </p>
             <div className={styles.actions}>
-              <Link className={styles.cta} href="/about">
+              <Link className={styles.cta} href="/#brand-story-title">
                 Discover our philosophy
                 <ArrowRightIcon />
               </Link>

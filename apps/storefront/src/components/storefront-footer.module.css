@@ -101,7 +101,7 @@
 }
 
 .placeholderLink {
-  color: color-mix(in srgb, var(--forma-color-charcoal) 62%, transparent);
+  color: var(--forma-text-secondary);
   cursor: default;
 }
 
@@ -131,11 +131,22 @@
   line-height: 1.65;
 }
 
+.newsletterFormWrapper {
+  margin-top: 1.35rem;
+}
+
 .newsletterForm {
   display: flex;
   align-items: stretch;
   gap: 0.75rem;
-  margin-top: 1.35rem;
+}
+
+.newsletterFeedback {
+  margin: 0.65rem 0 0;
+  color: var(--forma-text-secondary);
+  font-family: var(--forma-font-ui);
+  font-size: 0.8rem;
+  line-height: 1.5;
 }
 
 .newsletterInput {
@@ -154,7 +165,8 @@
 }
 
 .newsletterInput::placeholder {
-  color: color-mix(in srgb, var(--forma-text-secondary) 72%, transparent);
+  color: var(--forma-text-secondary);
+  opacity: 1;
 }
 
 .newsletterInput:focus-visible {

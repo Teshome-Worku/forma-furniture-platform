@@ -8,7 +8,7 @@ import styles from "./home-hero.module.css";
 
 export default function Home() {
   return (
-    <main>
+    <main id="main-content" tabIndex={-1}>
       <section className={styles.hero} aria-labelledby="hero-title">
         <div className={styles.imageFrame}>
           <Image
@@ -31,10 +31,10 @@ export default function Home() {
             Furniture and objects thoughtfully selected to make every space feel more like your own.
           </p>
           <div className={styles.actions}>
-            <Link className={styles.primaryAction} href="/shop">
+            <Link className={styles.primaryAction} href="/#featured-furniture-title">
               Explore furniture
             </Link>
-            <Link className={styles.secondaryAction} href="/3d-experience">
+            <Link className={styles.secondaryAction} href="/#three-d-experience-title">
               Experience 3D
               <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
                 <path d="M3.5 10h12m-5-5 5 5-5 5" />

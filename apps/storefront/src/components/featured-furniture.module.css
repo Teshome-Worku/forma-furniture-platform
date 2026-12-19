@@ -169,7 +169,7 @@
 
 .material {
   margin: 0.28rem 0 0;
-  color: color-mix(in srgb, var(--forma-text-secondary) 88%, transparent);
+  color: var(--forma-text-secondary);
   font-family: var(--forma-font-ui);
   font-size: 0.8rem;
   line-height: 1.45;

@@ -4,7 +4,7 @@ export type FeaturedFurnitureItem = {
   name: string;
   category: string;
   materialNote: string;
-  href: string;
+  href?: string;
   image: string;
   alt: string;
   /**
@@ -25,7 +25,7 @@ export const featuredFurnitureItems: FeaturedFurnitureItem[] = [
     name: "Contemporary Sofa",
     category: "Sofas",
     materialNote: "Ivory bouclé · Solid walnut base",
-    href: "/shop/contemporary-sofa",
+    href: "/#three-d-experience-title",
     image: "/images/products/contemporary-sofa.jpg",
     alt: "Contemporary low-profile three-seater sofa in warm ivory bouclé upholstery with rounded arms and dark walnut plinth legs.",
     demoPrice: null,
@@ -36,7 +36,7 @@ export const featuredFurnitureItems: FeaturedFurnitureItem[] = [
     name: "Sculpted Lounge Chair",
     category: "Lounge Chairs",
     materialNote: "Solid walnut · Olive wool-linen",
-    href: "/shop/sculpted-lounge-chair",
+    href: "/#three-d-experience-title",
     image: "/images/products/sculpted-lounge-chair.jpg",
     alt: "Sculpted solid walnut lounge chair with gently curved armrests and muted olive-green woven cushions.",
     demoPrice: null,
@@ -47,7 +47,7 @@ export const featuredFurnitureItems: FeaturedFurnitureItem[] = [
     name: "Walnut Coffee Table",
     category: "Tables",
     materialNote: "Solid American walnut · Matte oil",
-    href: "/shop/walnut-coffee-table",
+    href: "/#three-d-experience-title",
     image: "/images/products/walnut-coffee-table.jpg",
     alt: "Minimalist solid American walnut coffee table with a softly rounded beveled top and four sculptural slab legs.",
     demoPrice: null,
@@ -58,7 +58,7 @@ export const featuredFurnitureItems: FeaturedFurnitureItem[] = [
     name: "Minimal Dining Chair",
     category: "Dining Chairs",
     materialNote: "Solid walnut · Woven paper cord",
-    href: "/shop/minimal-dining-chair",
+    href: "/#three-d-experience-title",
     image: "/images/products/minimal-dining-chair.jpg",
     alt: "Minimal solid walnut dining chair with a curved steam-bent backrest, tapered legs, and a woven natural sand paper-cord seat.",
     demoPrice: null,

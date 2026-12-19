@@ -201,4 +201,10 @@
   .image {
     transition: none;
   }
+
+  .imageFrame:hover .image,
+  .primaryAction:hover,
+  .secondaryAction:hover svg {
+    transform: none;
+  }
 }

@@ -1,14 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
 import styles from "./brand-story.module.css";
-
-function ArrowRightIcon() {
-  return (
-    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-      <path d="M3.5 10h12m-5-5 5 5-5 5" />
-    </svg>
-  );
-}
 
 export function BrandStory() {
   return (
@@ -27,10 +18,17 @@ export function BrandStory() {
               lasting character, comfort, and purpose to the way we live.
             </p>
             <div className={styles.actions}>
-              <Link className={styles.cta} href="/#brand-story-title">
+              <button
+                className={styles.ctaPlaceholder}
+                type="button"
+                disabled
+                aria-describedby="brand-story-status"
+              >
                 Discover our philosophy
-                <ArrowRightIcon />
-              </Link>
+              </button>
+              <p className={styles.statusNote} id="brand-story-status">
+                Full philosophy story coming soon.
+              </p>
             </div>
           </div>
 

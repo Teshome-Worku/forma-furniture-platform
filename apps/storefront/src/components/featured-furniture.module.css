@@ -54,47 +54,40 @@
   line-height: 1.65;
 }
 
-.viewAll {
-  display: inline-flex;
+.viewAllGroup {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.35rem;
   flex: 0 0 auto;
+}
+
+.viewAllPlaceholder {
+  display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
-  padding-bottom: 0.3rem;
-  border-bottom: 1px solid color-mix(in srgb, var(--forma-color-charcoal) 28%, transparent);
-  color: var(--forma-color-charcoal);
+  padding: 0 0 0.3rem;
+  border: 0;
+  border-bottom: 1px solid var(--forma-border-subtle);
+  background: transparent;
+  color: var(--forma-text-secondary);
   font-family: var(--forma-font-ui);
   font-size: 0.68rem;
   font-weight: 600;
   letter-spacing: 0.12em;
   line-height: 1.2;
-  text-decoration: none;
   text-transform: uppercase;
   white-space: nowrap;
-  transition: color 200ms ease, border-color 200ms ease;
+  cursor: default;
 }
 
-.viewAll svg {
-  width: 0.95rem;
-  height: 0.95rem;
-  stroke: currentColor;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 1.35;
-  transition: transform 200ms ease;
+.statusNote {
+  margin: 0;
+  color: var(--forma-text-secondary);
+  font-family: var(--forma-font-ui);
+  font-size: 0.76rem;
+  line-height: 1.4;
 }
 
-.viewAll:hover,
-.viewAll:focus-visible {
-  border-color: var(--forma-color-walnut);
-  color: var(--forma-color-walnut);
-}
-
-.viewAll:hover svg,
-.viewAll:focus-visible svg {
-  transform: translateX(3px);
-}
-
-.viewAll:focus-visible,
 .cardLink:focus-visible {
   outline: 2px solid var(--forma-color-walnut);
   outline-offset: 6px;
@@ -195,7 +188,12 @@
     padding-inline: clamp(1.25rem, 4.5vw, 3rem);
   }
 
-  .grid {
+  .cardLink:focus-visible {
+  outline: 2px solid var(--forma-color-walnut);
+  outline-offset: 6px;
+}
+
+.grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: 1.5rem;
     row-gap: 2.5rem;
@@ -235,11 +233,17 @@
     font-size: 0.9rem;
   }
 
-  .viewAll {
+  .viewAllGroup {
+    align-items: flex-start;
     margin-top: 1.25rem;
   }
 
-  .grid {
+  .cardLink:focus-visible {
+  outline: 2px solid var(--forma-color-walnut);
+  outline-offset: 6px;
+}
+
+.grid {
     grid-template-columns: minmax(0, 1fr);
     row-gap: 2.5rem;
   }
@@ -259,16 +263,12 @@
 
 @media (prefers-reduced-motion: reduce) {
   .image,
-  .name,
-  .viewAll,
-  .viewAll svg {
+  .name {
     transition: none;
   }
 
   .cardLink:hover .image,
-  .cardLink:focus-visible .image,
-  .viewAll:hover svg,
-  .viewAll:focus-visible svg {
+  .cardLink:focus-visible .image {
     transform: none;
   }
 }

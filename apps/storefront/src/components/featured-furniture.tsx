@@ -10,14 +10,6 @@ type FeaturedFurnitureProps = {
   items?: FeaturedFurnitureItem[];
 };
 
-function ArrowRightIcon() {
-  return (
-    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-      <path d="M3.5 10h12m-5-5 5 5-5 5" />
-    </svg>
-  );
-}
-
 export function FeaturedFurniture({
   items = featuredFurnitureItems,
 }: FeaturedFurnitureProps) {
@@ -35,10 +27,19 @@ export function FeaturedFurniture({
             </p>
           </div>
 
-          <Link className={styles.viewAll} href="/#collections-title">
-            View all furniture
-            <ArrowRightIcon />
-          </Link>
+          <div className={styles.viewAllGroup}>
+            <button
+              className={styles.viewAllPlaceholder}
+              type="button"
+              disabled
+              aria-describedby="catalog-status"
+            >
+              View all furniture
+            </button>
+            <p className={styles.statusNote} id="catalog-status">
+              Full catalog coming soon.
+            </p>
+          </div>
         </header>
 
         <div className={styles.grid}>

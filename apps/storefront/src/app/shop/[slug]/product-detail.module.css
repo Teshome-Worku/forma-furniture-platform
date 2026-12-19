@@ -233,6 +233,30 @@
   line-height: 1.6;
 }
 
+.viewerLink {
+  display: inline-block;
+  margin-top: 0.75rem;
+  padding-bottom: 0.2rem;
+  border-bottom: 1px solid var(--forma-color-charcoal);
+  color: var(--forma-color-charcoal);
+  font-family: var(--forma-font-ui);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.viewerLink:hover {
+  border-color: var(--forma-color-walnut);
+  color: var(--forma-color-walnut);
+}
+
+.viewerLink:focus-visible {
+  outline: 2px solid var(--forma-color-walnut);
+  outline-offset: 4px;
+}
+
 .relatedSection {
   margin-top: clamp(4.5rem, 8vw, 7rem);
   padding-top: clamp(3rem, 5vw, 4.5rem);

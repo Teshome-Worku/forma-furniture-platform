@@ -6,7 +6,7 @@ import styles from "./storefront-header.module.css";
 const navigation = [
   { label: "Shop", href: "/shop" },
   { label: "Collections", href: "/collections" },
-  { label: "3D Experience", href: "/#three-d-experience-title" },
+  { label: "3D Experience", href: "/3d-experience" },
   { label: "About", href: "/#brand-story-title" },
 ];
 

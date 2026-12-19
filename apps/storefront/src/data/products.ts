@@ -48,7 +48,7 @@ export const catalogProducts: Product[] = [
     sku: "FRM-SF-001",
     featured: true,
     newArrival: false,
-    has3DModel: true,
+    has3DModel: false,
     releasedOrder: 1,
   },
   {
@@ -87,7 +87,7 @@ export const catalogProducts: Product[] = [
     sku: "FRM-SF-002",
     featured: true,
     newArrival: true,
-    has3DModel: true,
+    has3DModel: false,
     releasedOrder: 18,
   },
   {
@@ -234,7 +234,7 @@ export const catalogProducts: Product[] = [
     sku: "FRM-DC-006",
     featured: true,
     newArrival: false,
-    has3DModel: true,
+    has3DModel: false,
     releasedOrder: 3,
   },
   {
@@ -269,7 +269,7 @@ export const catalogProducts: Product[] = [
     sku: "FRM-DC-007",
     featured: false,
     newArrival: true,
-    has3DModel: true,
+    has3DModel: false,
     releasedOrder: 17,
   },
   {
@@ -376,7 +376,7 @@ export const catalogProducts: Product[] = [
     sku: "FRM-DT-010",
     featured: true,
     newArrival: true,
-    has3DModel: true,
+    has3DModel: false,
     releasedOrder: 19,
   },
   {
@@ -408,7 +408,7 @@ export const catalogProducts: Product[] = [
     sku: "FRM-DT-011",
     featured: false,
     newArrival: true,
-    has3DModel: true,
+    has3DModel: false,
     releasedOrder: 16,
   },
   {
@@ -444,7 +444,7 @@ export const catalogProducts: Product[] = [
     sku: "FRM-CT-012",
     featured: true,
     newArrival: false,
-    has3DModel: true,
+    has3DModel: false,
     releasedOrder: 4,
   },
   {
@@ -580,7 +580,7 @@ export const catalogProducts: Product[] = [
     sku: "FRM-BD-016",
     featured: true,
     newArrival: false,
-    has3DModel: true,
+    has3DModel: false,
     releasedOrder: 10,
   },
   {
@@ -651,7 +651,7 @@ export const catalogProducts: Product[] = [
     sku: "FRM-STG-018",
     featured: true,
     newArrival: false,
-    has3DModel: true,
+    has3DModel: false,
     releasedOrder: 12,
   },
   {

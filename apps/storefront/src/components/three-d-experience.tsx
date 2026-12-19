@@ -1,5 +1,14 @@
 import Image from "next/image";
+import Link from "next/link";
 import styles from "./three-d-experience.module.css";
+
+function ArrowRightIcon() {
+  return (
+    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      <path d="M3.5 10h12m-5-5 5 5-5 5" />
+    </svg>
+  );
+}
 
 export function ThreeDExperience() {
   return (
@@ -19,17 +28,10 @@ export function ThreeDExperience() {
               furniture through an immersive digital experience.
             </p>
             <div className={styles.actions}>
-              <button
-                className={styles.ctaPlaceholder}
-                type="button"
-                disabled
-                aria-describedby="three-d-status"
-              >
+              <Link className={styles.cta} href="/3d-experience">
                 Explore the 3D experience
-              </button>
-              <p className={styles.statusNote} id="three-d-status">
-                Interactive 3D showroom coming soon.
-              </p>
+                <ArrowRightIcon />
+              </Link>
             </div>
           </div>
 

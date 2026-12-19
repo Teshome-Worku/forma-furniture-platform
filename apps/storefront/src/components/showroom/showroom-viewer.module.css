@@ -1,0 +1,164 @@
+.viewerShell {
+  display: grid;
+  gap: 0.9rem;
+  width: 100%;
+}
+
+.canvasFrame {
+  position: relative;
+  width: 100%;
+  height: clamp(22rem, 58vh, 42rem);
+  overflow: hidden;
+  background: #ECE7DF;
+  border: 1px solid color-mix(in srgb, var(--forma-border-subtle) 85%, transparent);
+  touch-action: none;
+}
+
+.loadingOverlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #ECE7DF;
+  pointer-events: none;
+}
+
+.loadingText {
+  color: var(--forma-text-secondary);
+  font-family: var(--forma-font-ui);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem 1.5rem;
+}
+
+.instructions {
+  margin: 0;
+  color: var(--forma-text-secondary);
+  font-family: var(--forma-font-ui);
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.controlButton,
+.resetButton {
+  min-height: 2.5rem;
+  padding: 0.5rem 0.95rem;
+  border: 1px solid color-mix(in srgb, var(--forma-color-charcoal) 28%, transparent);
+  border-radius: 0;
+  background: transparent;
+  color: var(--forma-color-charcoal);
+  font-family: var(--forma-font-ui);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 180ms ease, color 180ms ease, background-color 180ms ease;
+}
+
+.controlButton:not(:disabled):hover,
+.resetButton:not(:disabled):hover {
+  border-color: var(--forma-color-walnut);
+  color: var(--forma-color-walnut);
+}
+
+.controlButton:disabled,
+.resetButton:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.controlButton:focus-visible,
+.resetButton:focus-visible {
+  outline: 2px solid var(--forma-color-walnut);
+  outline-offset: 3px;
+}
+
+.fallbackContainer {
+  position: relative;
+  width: 100%;
+  height: clamp(22rem, 58vh, 42rem);
+  overflow: hidden;
+  background: #ECE7DF;
+  border: 1px solid color-mix(in srgb, var(--forma-border-subtle) 85%, transparent);
+}
+
+.fallbackImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.45;
+}
+
+.fallbackOverlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  text-align: center;
+  background: color-mix(in srgb, var(--forma-surface-primary) 72%, transparent);
+}
+
+.fallbackTitle {
+  margin: 0;
+  color: var(--forma-color-charcoal);
+  font-family: var(--forma-font-editorial);
+  font-size: 1.75rem;
+  font-weight: 400;
+}
+
+.fallbackMessage {
+  max-width: 28rem;
+  margin: 0.65rem 0 1.25rem;
+  color: var(--forma-text-secondary);
+  font-family: var(--forma-font-ui);
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 640px) {
+  .canvasFrame,
+  .fallbackContainer {
+    height: clamp(19rem, 52vh, 26rem);
+  }
+
+  .toolbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .controls {
+    width: 100%;
+  }
+
+  .controlButton,
+  .resetButton {
+    flex: 1 1 auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .controlButton,
+  .resetButton {
+    transition: none;
+  }
+}

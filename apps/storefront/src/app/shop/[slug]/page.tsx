@@ -136,14 +136,19 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
           <div className={styles.viewerNotice}>
             <p className={styles.viewerEyebrow}>
               {product.has3DModel
-                ? "3D visualization planned"
+                ? "3D showroom available"
                 : "3D visualization"}
             </p>
             <p className={styles.viewerText}>
               {product.has3DModel
-                ? "Interactive 360° material and angle inspection for this piece is scheduled for the upcoming FORMA 3D showroom release."
+                ? "Inspect this lounge chair from every angle in our interactive 3D showroom."
                 : "Static studio photography is currently shown; interactive 3D inspection is not yet available for this piece."}
             </p>
+            {product.has3DModel ? (
+              <Link className={styles.viewerLink} href="/3d-experience">
+                Open in 3D showroom
+              </Link>
+            ) : null}
           </div>
         </div>
       </div>

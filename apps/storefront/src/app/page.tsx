@@ -34,7 +34,7 @@ export default function Home() {
             <Link className={styles.primaryAction} href="/shop">
               Explore furniture
             </Link>
-            <Link className={styles.secondaryAction} href="/#three-d-experience-title">
+            <Link className={styles.secondaryAction} href="/3d-experience">
               Experience 3D
               <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
                 <path d="M3.5 10h12m-5-5 5 5-5 5" />

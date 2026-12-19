@@ -60,31 +60,49 @@
   margin-top: clamp(1.65rem, 2.5vw, 2.25rem);
 }
 
-.ctaPlaceholder {
+.cta {
   display: inline-flex;
   min-height: 3.1rem;
   align-items: center;
   justify-content: center;
+  gap: 0.7rem;
   padding: 0.85rem 1.55rem;
-  border: 1px solid var(--forma-border-subtle);
-  background: transparent;
-  color: var(--forma-text-secondary);
+  background: var(--forma-color-charcoal);
+  color: var(--forma-color-warm-ivory);
   font-family: var(--forma-font-ui);
   font-size: 0.68rem;
   font-weight: 600;
   letter-spacing: 0.12em;
   line-height: 1.2;
+  text-decoration: none;
   text-transform: uppercase;
   white-space: nowrap;
-  cursor: default;
+  transition: background-color 200ms ease, transform 200ms ease;
 }
 
-.statusNote {
-  margin: 0.65rem 0 0;
-  color: var(--forma-text-secondary);
-  font-family: var(--forma-font-ui);
-  font-size: 0.8rem;
-  line-height: 1.5;
+.cta svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  flex: 0 0 auto;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.35;
+  transition: transform 200ms ease;
+}
+
+.cta:hover {
+  transform: translateY(-1px);
+  background: var(--forma-color-walnut);
+}
+
+.cta:hover svg {
+  transform: translateX(3px);
+}
+
+.cta:focus-visible {
+  outline: 2px solid var(--forma-color-walnut);
+  outline-offset: 4px;
 }
 
 .media {
@@ -154,7 +172,7 @@
     margin-top: 1.45rem;
   }
 
-  .ctaPlaceholder {
+  .cta {
     width: 100%;
   }
 
@@ -163,4 +181,14 @@
   }
 }
 
-/* Reduced motion handled cleanly */
+@media (prefers-reduced-motion: reduce) {
+  .cta,
+  .cta svg {
+    transition: none;
+  }
+
+  .cta:hover,
+  .cta:hover svg {
+    transform: none;
+  }
+}

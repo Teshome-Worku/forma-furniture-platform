@@ -8,11 +8,11 @@
   width: 100%;
   aspect-ratio: 3 / 4;
   overflow: hidden;
-  background: var(--forma-surface-muted);
+  background: transparent;
 }
 
 .mainImage {
-  object-fit: cover;
+  object-fit: contain;
   object-position: center;
 }
 
@@ -51,6 +51,62 @@
 
 .thumbnailImage {
   object-fit: cover;
+}
+
+@media (min-width: 1024px) {
+  .gallery {
+    align-items: start;
+  }
+
+  .galleryWithThumbnails {
+    grid-template-columns: 5.125rem minmax(0, 1fr);
+    column-gap: 0.9rem;
+  }
+
+  .galleryWithThumbnails .mainFrame {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .galleryWithThumbnails .thumbnails {
+    grid-column: 1;
+    grid-row: 1;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 0.75rem;
+    padding: 4px;
+    margin: -4px;
+    max-height: clamp(
+      22rem,
+      calc(
+        100dvh - var(--forma-header-height, 88px) - var(--gallery-viewport-offset, 6.75rem)
+      ),
+      45rem
+    );
+    overflow-y: auto;
+  }
+
+  .mainFrame {
+    width: 100%;
+    height: clamp(
+      22rem,
+      calc(
+        100dvh - var(--forma-header-height, 88px) - var(--gallery-viewport-offset, 6.75rem)
+      ),
+      45rem
+    );
+    aspect-ratio: auto;
+  }
+
+  .mainImage {
+    object-fit: contain;
+    object-position: center top;
+  }
+
+  .thumbnailButton {
+    width: 4.5rem;
+    flex: 0 0 auto;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

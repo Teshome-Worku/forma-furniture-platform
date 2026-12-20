@@ -21,7 +21,11 @@ export function ProductGallery({ images, productName }: ProductGalleryProps) {
   if (!activeImage) return null;
 
   return (
-    <div className={styles.gallery}>
+    <div
+      className={`${styles.gallery} ${
+        images.length > 1 ? styles.galleryWithThumbnails : ""
+      }`}
+    >
       <div className={styles.mainFrame}>
         <Image
           className={styles.mainImage}
@@ -29,7 +33,7 @@ export function ProductGallery({ images, productName }: ProductGalleryProps) {
           alt={activeImage.alt}
           fill
           priority
-          sizes="(max-width: 959px) 92vw, 52vw"
+          sizes="(max-width: 1023px) 92vw, 48vw"
         />
       </div>
 

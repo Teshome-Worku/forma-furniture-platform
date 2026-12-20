@@ -1,6 +1,7 @@
 .header {
-  position: relative;
-  z-index: 10;
+  position: sticky;
+  top: 0;
+  z-index: 30;
   background: var(--forma-surface-primary);
   border-bottom: 1px solid color-mix(in srgb, var(--forma-border-subtle) 72%, transparent);
 }
@@ -9,7 +10,7 @@
   display: flex;
   width: 100%;
   max-width: 1800px;
-  height: 76px;
+  height: var(--forma-header-height, 76px);
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
@@ -163,6 +164,8 @@
   top: 100%;
   right: 0;
   left: 0;
+  max-height: calc(100dvh - var(--forma-header-height, 76px));
+  overflow-y: auto;
   padding: 0.25rem 1.5rem 1rem;
   border-bottom: 1px solid color-mix(in srgb, var(--forma-border-subtle) 72%, transparent);
   background: var(--forma-surface-primary);
@@ -182,7 +185,7 @@
   .headerInner {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-    height: 88px;
+    height: var(--forma-header-height, 88px);
   }
 
   .desktopNavigation {

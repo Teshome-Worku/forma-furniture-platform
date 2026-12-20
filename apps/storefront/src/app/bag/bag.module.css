@@ -280,7 +280,7 @@
 .summary {
   grid-column: 9 / span 4;
   position: sticky;
-  top: 2rem;
+  top: calc(var(--forma-header-height, 88px) + 1.5rem);
   padding: 1.75rem;
   border: 1px solid color-mix(in srgb, var(--forma-border-subtle) 90%, transparent);
   background: color-mix(in srgb, var(--forma-surface-muted) 18%, var(--forma-surface-primary));

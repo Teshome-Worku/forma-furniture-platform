@@ -2,7 +2,7 @@
   width: 100%;
   max-width: 1800px;
   margin-inline: auto;
-  padding: clamp(2rem, 4vw, 3.25rem) clamp(1.25rem, 6.2vw, 7rem) clamp(5rem, 8.5vw, 7.5rem);
+  padding: clamp(1.35rem, 2.2vw, 2.25rem) clamp(1.25rem, 6.2vw, 7rem) clamp(5rem, 8.5vw, 7.5rem);
   background: var(--forma-surface-primary);
   color: var(--forma-text-primary);
 }
@@ -12,7 +12,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.55rem;
-  margin-bottom: clamp(1.75rem, 3vw, 2.75rem);
+  margin-bottom: clamp(1rem, 1.8vw, 1.75rem);
   color: var(--forma-text-secondary);
   font-family: var(--forma-font-ui);
   font-size: 0.72rem;

@@ -18,6 +18,20 @@
   --font-sans: var(--forma-font-ui);
 }
 
+:root {
+  --forma-header-height: 76px;
+}
+
+@media (min-width: 52rem) {
+  :root {
+    --forma-header-height: 88px;
+  }
+}
+
+html {
+  scroll-padding-top: calc(var(--forma-header-height) + 1.5rem);
+}
+
 .skip-link {
   position: fixed;
   top: -100%;

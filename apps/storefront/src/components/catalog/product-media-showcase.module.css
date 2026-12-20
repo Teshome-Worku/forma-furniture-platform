@@ -1,4 +1,5 @@
 .showcase {
+  --gallery-viewport-offset: 10.25rem;
   display: grid;
   gap: 0.9rem;
 }

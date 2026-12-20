@@ -151,8 +151,11 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                 : "Static studio photography is currently shown; interactive 3D inspection is not yet available for this piece."}
             </p>
             {product.model3D ? (
-              <Link className={styles.viewerLink} href="/3d-experience">
-                Open in 3D showroom
+              <Link
+                className={styles.viewerLink}
+                href={`/3d-experience/${product.slug}`}
+              >
+                View in 3D
               </Link>
             ) : null}
           </div>

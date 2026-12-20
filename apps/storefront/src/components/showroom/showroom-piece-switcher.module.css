@@ -1,0 +1,161 @@
+.singleNoteSection,
+.switcher {
+  margin-top: clamp(3rem, 5vw, 4.5rem);
+  padding-top: clamp(2rem, 3.5vw, 3rem);
+  border-top: 1px solid color-mix(in srgb, var(--forma-border-subtle) 85%, transparent);
+}
+
+.singleNoteHeader,
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.45rem;
+  color: var(--forma-text-secondary);
+  font-family: var(--forma-font-ui);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.heading {
+  margin: 0;
+  color: var(--forma-color-charcoal);
+  font-family: var(--forma-font-editorial);
+  font-size: clamp(1.65rem, 2.4vw, 2.15rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+}
+
+.singleNoteText {
+  max-width: 34rem;
+  margin: 0;
+  color: var(--forma-text-secondary);
+  font-family: var(--forma-font-ui);
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+.singleNoteLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem 1.5rem;
+}
+
+.textLink {
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--forma-color-charcoal) 32%, transparent);
+  color: var(--forma-color-charcoal);
+  font-family: var(--forma-font-ui);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: color 180ms ease, border-color 180ms ease;
+}
+
+.textLink:hover {
+  border-color: var(--forma-color-walnut);
+  color: var(--forma-color-walnut);
+}
+
+.list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16.5rem, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.listItem {
+  min-width: 0;
+}
+
+.itemLink {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.9rem;
+  height: 100%;
+  padding: 0.65rem;
+  border: 1px solid color-mix(in srgb, var(--forma-border-subtle) 90%, transparent);
+  background: transparent;
+  color: var(--forma-color-charcoal);
+  text-decoration: none;
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.itemLink:hover {
+  border-color: var(--forma-color-walnut);
+}
+
+.itemLinkActive {
+  border-color: var(--forma-color-charcoal);
+  background: color-mix(in srgb, var(--forma-surface-muted) 26%, var(--forma-surface-primary));
+}
+
+.thumbFrame {
+  position: relative;
+  width: 4rem;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: var(--forma-surface-muted);
+}
+
+.thumbImage {
+  object-fit: cover;
+  object-position: center;
+}
+
+.itemMeta {
+  min-width: 0;
+}
+
+.itemCategory {
+  margin: 0;
+  color: var(--forma-text-secondary);
+  font-family: var(--forma-font-ui);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.itemName {
+  margin: 0.25rem 0 0;
+  color: var(--forma-color-charcoal);
+  font-family: var(--forma-font-editorial);
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.textLink:focus-visible,
+.itemLink:focus-visible {
+  outline: 2px solid var(--forma-color-walnut);
+  outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .textLink,
+  .itemLink {
+    transition: none;
+  }
+}

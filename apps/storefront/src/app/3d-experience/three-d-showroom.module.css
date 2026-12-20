@@ -2,18 +2,48 @@
   width: 100%;
   max-width: 1800px;
   margin-inline: auto;
-  padding: clamp(2.5rem, 5vw, 4.25rem) clamp(1.25rem, 6.2vw, 7rem) clamp(5rem, 8.5vw, 7.5rem);
+  padding: clamp(1.5rem, 2.8vw, 2.5rem) clamp(1.25rem, 6.2vw, 7rem) clamp(5rem, 8.5vw, 7.5rem);
   background: var(--forma-surface-primary);
   color: var(--forma-text-primary);
 }
 
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: clamp(1.15rem, 2vw, 1.85rem);
+  color: var(--forma-text-secondary);
+  font-family: var(--forma-font-ui);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.breadcrumbLink {
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color 180ms ease, border-color 180ms ease;
+}
+
+.breadcrumbLink:hover {
+  color: var(--forma-color-charcoal);
+  border-color: var(--forma-color-charcoal);
+}
+
+.breadcrumbLink:focus-visible {
+  outline: 2px solid var(--forma-color-walnut);
+  outline-offset: 4px;
+}
+
 .header {
-  padding-bottom: clamp(2rem, 3.5vw, 3rem);
+  padding-bottom: clamp(1.5rem, 2.75vw, 2.25rem);
   border-bottom: 1px solid color-mix(in srgb, var(--forma-border-subtle) 85%, transparent);
 }
 
 .eyebrow {
-  margin: 0 0 0.75rem;
+  margin: 0 0 0.65rem;
   color: var(--forma-text-secondary);
   font-family: var(--forma-font-ui);
   font-size: 0.68rem;
@@ -26,15 +56,15 @@
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 1.5rem 3rem;
+  gap: 1.25rem 3rem;
 }
 
 .heading {
-  max-width: 15ch;
+  max-width: 16ch;
   margin: 0;
   color: var(--forma-color-charcoal);
   font-family: var(--forma-font-editorial);
-  font-size: clamp(2.6rem, 4.6vw, 4.25rem);
+  font-size: clamp(2.45rem, 4.2vw, 3.85rem);
   font-weight: 400;
   letter-spacing: -0.035em;
   line-height: 0.98;
@@ -55,7 +85,7 @@
   grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: clamp(2rem, 4vw, 4.25rem);
   row-gap: 2.5rem;
-  padding-top: clamp(2rem, 3.5vw, 3.25rem);
+  padding-top: clamp(1.75rem, 3vw, 2.75rem);
   align-items: start;
 }
 
@@ -90,28 +120,41 @@
   color: var(--forma-text-secondary);
 }
 
-.availability {
+.inStockText {
   color: var(--forma-color-charcoal);
 }
 
-.productName {
-  margin: 0.55rem 0 0;
+.onRequestText {
+  color: var(--forma-text-secondary);
+}
+
+.soldOutText {
   color: var(--forma-color-charcoal);
-  font-family: var(--forma-font-editorial);
-  font-size: clamp(2rem, 2.8vw, 2.65rem);
-  font-weight: 400;
-  letter-spacing: -0.025em;
-  line-height: 1.05;
+  opacity: 0.72;
+}
+
+.priceRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.85rem;
+  margin-top: 0.75rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--forma-border-subtle) 85%, transparent);
 }
 
 .price {
-  margin: 0.85rem 0 0;
-  padding-bottom: 1.25rem;
-  border-bottom: 1px solid color-mix(in srgb, var(--forma-border-subtle) 85%, transparent);
   color: var(--forma-color-charcoal);
   font-family: var(--forma-font-ui);
-  font-size: 1.02rem;
+  font-size: 1.08rem;
   font-weight: 500;
+}
+
+.originalPrice {
+  color: var(--forma-text-secondary);
+  font-family: var(--forma-font-ui);
+  font-size: 0.9rem;
+  text-decoration: line-through;
 }
 
 .description {
@@ -153,34 +196,87 @@
   line-height: 1.5;
 }
 
+.variantsBox {
+  margin-top: 1.35rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid color-mix(in srgb, var(--forma-border-subtle) 85%, transparent);
+}
+
+.variantList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem 0.9rem;
+  margin: 0.6rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.variantChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--forma-color-charcoal);
+  font-family: var(--forma-font-ui);
+  font-size: 0.8rem;
+}
+
+.variantDot {
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 1px solid color-mix(in srgb, var(--forma-color-charcoal) 25%, transparent);
+}
+
+.variantNote {
+  margin: 0.45rem 0 0;
+  color: var(--forma-text-secondary);
+  font-family: var(--forma-font-ui);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
 .actions {
   display: grid;
   gap: 0.75rem;
   margin-top: 1.6rem;
 }
 
-.primaryAction {
+.primaryAction,
+.secondaryAction {
   display: inline-flex;
   min-height: 3.1rem;
   align-items: center;
   justify-content: center;
   padding: 0.8rem 1.45rem;
-  background: var(--forma-color-charcoal);
-  color: var(--forma-color-warm-ivory);
   font-family: var(--forma-font-ui);
   font-size: 0.68rem;
   font-weight: 600;
   letter-spacing: 0.13em;
   text-decoration: none;
   text-transform: uppercase;
-  transition: background-color 180ms ease;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.primaryAction {
+  background: var(--forma-color-charcoal);
+  color: var(--forma-color-warm-ivory);
 }
 
 .primaryAction:hover {
   background: var(--forma-color-walnut);
 }
 
-.primaryAction:focus-visible {
+.secondaryAction {
+  border: 1px solid color-mix(in srgb, var(--forma-color-charcoal) 32%, transparent);
+  color: var(--forma-color-charcoal);
+}
+
+.secondaryAction:hover {
+  border-color: var(--forma-color-walnut);
+  color: var(--forma-color-walnut);
+}
+
+.primaryAction:focus-visible,
+.secondaryAction:focus-visible {
   outline: 2px solid var(--forma-color-walnut);
   outline-offset: 4px;
 }
@@ -209,6 +305,36 @@
   line-height: 1.55;
 }
 
+.notFoundBox {
+  padding-block: clamp(2.5rem, 5vw, 4.5rem);
+  max-width: 38rem;
+}
+
+.notFoundText {
+  margin: 1rem 0 0;
+  color: var(--forma-text-secondary);
+  font-family: var(--forma-font-ui);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.notFoundActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem 1.25rem;
+  margin-top: 1.75rem;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
 @media (max-width: 1023px) {
   .page {
     padding-inline: clamp(1.25rem, 4.5vw, 3rem);
@@ -235,12 +361,14 @@
 
 @media (max-width: 640px) {
   .page {
-    padding: 2rem 1.25rem 4rem;
+    padding: 1.65rem 1.25rem 4rem;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .primaryAction {
+  .breadcrumbLink,
+  .primaryAction,
+  .secondaryAction {
     transition: none;
   }
 }

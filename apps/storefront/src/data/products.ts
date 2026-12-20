@@ -1,5 +1,10 @@
 import { getProduct3DConfig } from "@/data/product-3d-models";
-import type { CollectionSlug, Product } from "@/types/catalog";
+import type { CollectionSlug, Product, Product3DConfig } from "@/types/catalog";
+
+export type ProductWith3D = Product & {
+  model3D: Product3DConfig;
+  has3DModel: true;
+};
 
 /**
  * Demonstration catalog currency and formatter.
@@ -726,6 +731,18 @@ export function getAllProducts(): Product[] {
 
 export function getProductBySlug(slug: string): Product | undefined {
   return catalogProducts.find((product) => product.slug === slug);
+}
+
+export function isProductWith3D(product: Product): product is ProductWith3D {
+  return Boolean(
+    product.has3DModel &&
+      product.model3D &&
+      product.model3D.modelUrl.trim().length > 0,
+  );
+}
+
+export function get3DEnabledProducts(): ProductWith3D[] {
+  return catalogProducts.filter(isProductWith3D);
 }
 
 export function getProductsByCollection(slug: CollectionSlug): Product[] {

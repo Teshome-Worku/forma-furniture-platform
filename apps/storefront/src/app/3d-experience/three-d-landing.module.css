@@ -1,0 +1,422 @@
+.page {
+  width: 100%;
+  max-width: 1800px;
+  margin-inline: auto;
+  padding: clamp(2.5rem, 5vw, 4.25rem) clamp(1.25rem, 6.2vw, 7rem) clamp(5rem, 8.5vw, 7.5rem);
+  background: var(--forma-surface-primary);
+  color: var(--forma-text-primary);
+}
+
+.header {
+  padding-bottom: clamp(2rem, 3.5vw, 3rem);
+  border-bottom: 1px solid color-mix(in srgb, var(--forma-border-subtle) 85%, transparent);
+}
+
+.eyebrow {
+  margin: 0 0 0.75rem;
+  color: var(--forma-text-secondary);
+  font-family: var(--forma-font-ui);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.headerRow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem 3rem;
+}
+
+.heading {
+  max-width: 16ch;
+  margin: 0;
+  color: var(--forma-color-charcoal);
+  font-family: var(--forma-font-editorial);
+  font-size: clamp(2.6rem, 4.6vw, 4.25rem);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+}
+
+.intro {
+  max-width: 29rem;
+  margin: 0;
+  color: var(--forma-text-secondary);
+  font-family: var(--forma-font-ui);
+  font-size: clamp(0.9rem, 1.05vw, 0.98rem);
+  line-height: 1.65;
+  text-align: right;
+}
+
+/* Single Featured Showroom Piece */
+.featuredSection {
+  padding-top: clamp(2.25rem, 4vw, 3.5rem);
+}
+
+.featuredCard {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(2rem, 4.5vw, 4.5rem);
+  row-gap: 2rem;
+  align-items: center;
+}
+
+.featuredMedia {
+  grid-column: 1 / span 7;
+  display: block;
+  min-width: 0;
+}
+
+.featuredFrame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  max-height: 40rem;
+  overflow: hidden;
+  background: var(--forma-surface-muted);
+}
+
+.featuredImage {
+  object-fit: cover;
+  object-position: center;
+  transition: transform 700ms cubic-bezier(0.2, 0.65, 0.3, 1);
+}
+
+.featuredMedia:hover .featuredImage,
+.featuredMedia:focus-visible .featuredImage {
+  transform: scale(1.025);
+}
+
+.featuredContent {
+  grid-column: 8 / span 5;
+  min-width: 0;
+  max-width: 32rem;
+}
+
+.metaRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.category,
+.availability {
+  margin: 0;
+  font-family: var(--forma-font-ui);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+}
+
+.category {
+  color: var(--forma-text-secondary);
+}
+
+.inStockText {
+  color: var(--forma-color-charcoal);
+}
+
+.onRequestText {
+  color: var(--forma-text-secondary);
+}
+
+.soldOutText {
+  color: var(--forma-color-charcoal);
+  opacity: 0.72;
+}
+
+.pieceHeading {
+  margin: 0.6rem 0 0;
+  color: var(--forma-color-charcoal);
+  font-family: var(--forma-font-editorial);
+  font-size: clamp(2.15rem, 3.2vw, 2.95rem);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+}
+
+.pieceLink {
+  color: inherit;
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+.pieceLink:hover {
+  color: var(--forma-color-walnut);
+}
+
+.priceRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-top: 0.85rem;
+  padding-bottom: 1.15rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--forma-border-subtle) 85%, transparent);
+}
+
+.price {
+  color: var(--forma-color-charcoal);
+  font-family: var(--forma-font-ui);
+  font-size: 1.02rem;
+  font-weight: 500;
+}
+
+.originalPrice {
+  color: var(--forma-text-secondary);
+  font-family: var(--forma-font-ui);
+  font-size: 0.86rem;
+  text-decoration: line-through;
+}
+
+.description {
+  margin: 1.2rem 0 0;
+  color: var(--forma-text-secondary);
+  font-family: var(--forma-font-ui);
+  font-size: 0.94rem;
+  line-height: 1.7;
+}
+
+.materialLine {
+  margin: 0.9rem 0 0;
+  color: var(--forma-color-charcoal);
+  font-family: var(--forma-font-ui);
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+.materialLabel {
+  color: var(--forma-text-secondary);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-right: 0.5rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem 1.5rem;
+  margin-top: 1.65rem;
+}
+
+.primaryAction {
+  display: inline-flex;
+  min-height: 3.1rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.8rem 1.55rem;
+  background: var(--forma-color-charcoal);
+  color: var(--forma-color-warm-ivory);
+  font-family: var(--forma-font-ui);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background-color 180ms ease;
+}
+
+.primaryAction:hover {
+  background: var(--forma-color-walnut);
+}
+
+.secondaryLink {
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--forma-color-charcoal) 32%, transparent);
+  color: var(--forma-color-charcoal);
+  font-family: var(--forma-font-ui);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color 180ms ease, border-color 180ms ease;
+}
+
+.secondaryLink:hover {
+  border-color: var(--forma-color-walnut);
+  color: var(--forma-color-walnut);
+}
+
+.showroomNote {
+  margin: 1.6rem 0 0;
+  padding-top: 1.15rem;
+  border-top: 1px solid color-mix(in srgb, var(--forma-border-subtle) 75%, transparent);
+  color: var(--forma-text-secondary);
+  font-family: var(--forma-font-ui);
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+
+/* Multi-piece Showroom Grid (automatically used once multiple 3D models exist) */
+.gridSection {
+  padding-top: clamp(2.25rem, 4vw, 3.25rem);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: clamp(1.25rem, 2.2vw, 2.25rem);
+  row-gap: clamp(2.5rem, 4vw, 3.5rem);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100%;
+}
+
+.cardMedia {
+  display: block;
+}
+
+.cardFrame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: var(--forma-surface-muted);
+}
+
+.cardBody {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  padding-top: 1rem;
+}
+
+.cardHeading {
+  margin: 0.45rem 0 0;
+  color: var(--forma-color-charcoal);
+  font-family: var(--forma-font-editorial);
+  font-size: clamp(1.4rem, 1.8vw, 1.75rem);
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.cardPriceRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.55rem;
+  margin-top: 0.45rem;
+}
+
+.cardActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem 1.25rem;
+  margin-top: auto;
+  padding-top: 1.1rem;
+}
+
+.emptyState {
+  padding: clamp(3.5rem, 6vw, 5.5rem) 0;
+  max-width: 32rem;
+}
+
+.emptyHeading {
+  margin: 0;
+  color: var(--forma-color-charcoal);
+  font-family: var(--forma-font-editorial);
+  font-size: clamp(1.85rem, 3vw, 2.5rem);
+  font-weight: 400;
+}
+
+.emptyText {
+  margin: 0.85rem 0 1.75rem;
+  color: var(--forma-text-secondary);
+  font-family: var(--forma-font-ui);
+  font-size: 0.92rem;
+  line-height: 1.7;
+}
+
+.featuredMedia:focus-visible,
+.cardMedia:focus-visible,
+.pieceLink:focus-visible,
+.primaryAction:focus-visible,
+.secondaryLink:focus-visible {
+  outline: 2px solid var(--forma-color-walnut);
+  outline-offset: 4px;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+@media (max-width: 1023px) {
+  .page {
+    padding-inline: clamp(1.25rem, 4.5vw, 3rem);
+  }
+
+  .headerRow {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .intro {
+    text-align: left;
+  }
+
+  .featuredCard {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .featuredMedia,
+  .featuredContent {
+    grid-column: 1;
+    max-width: none;
+  }
+
+  .featuredFrame {
+    max-height: 34rem;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .page {
+    padding: 2rem 1.25rem 4rem;
+  }
+
+  .featuredFrame {
+    max-height: 28rem;
+  }
+
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .featuredImage,
+  .pieceLink,
+  .primaryAction,
+  .secondaryLink {
+    transition: none;
+  }
+
+  .featuredMedia:hover .featuredImage,
+  .featuredMedia:focus-visible .featuredImage {
+    transform: none;
+  }
+}

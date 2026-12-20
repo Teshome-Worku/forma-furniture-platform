@@ -7,6 +7,7 @@ import {
   useStorefrontStore,
 } from "@/components/providers/storefront-store-provider";
 import type { Product } from "@/types/catalog";
+import { FinishColorSelector } from "./finish-color-selector";
 import { WishlistButton } from "./wishlist-button";
 import styles from "./product-purchase-controls.module.css";
 
@@ -40,40 +41,15 @@ export function ProductPurchaseControls({
 
   return (
     <div className={styles.wrapper}>
-      {product.colorOptions.length > 0 ? (
-        <div className={styles.optionBlock}>
-          <p className={styles.specLabel}>
-            Finish color:{" "}
-            <span className={styles.selectedValue}>{selectedColor}</span>
-          </p>
-          <div className={styles.swatches} role="group" aria-label="Color options">
-            {product.colorOptions.map((option) => {
-              const isSelected = option.name === selectedColor;
-              return (
-                <button
-                  key={option.name}
-                  type="button"
-                  className={`${styles.swatchButton} ${
-                    isSelected ? styles.swatchSelected : ""
-                  }`}
-                  onClick={() => {
-                    setSelectedColor(option.name);
-                    setBagFeedback(null);
-                  }}
-                  aria-label={`Select color ${option.name}`}
-                  aria-pressed={isSelected}
-                  title={option.name}
-                >
-                  <span
-                    className={styles.swatchFill}
-                    style={{ backgroundColor: option.swatchHex }}
-                  />
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      ) : null}
+      <FinishColorSelector
+        options={product.colorOptions}
+        selectedColor={selectedColor}
+        onSelectColor={(colorName) => {
+          setSelectedColor(colorName);
+          setBagFeedback(null);
+        }}
+        groupLabel="Color options"
+      />
 
       <div className={styles.controlsArea}>
         {isInStock ? (

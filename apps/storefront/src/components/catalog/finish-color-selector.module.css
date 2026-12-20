@@ -1,0 +1,70 @@
+.block {
+  margin-bottom: 1.6rem;
+}
+
+.blockCompact {
+  margin-bottom: 0.9rem;
+}
+
+.label {
+  margin: 0;
+  color: var(--forma-text-secondary);
+  font-family: var(--forma-font-ui);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.selectedValue {
+  color: var(--forma-color-charcoal);
+  font-weight: 600;
+}
+
+.unselectedValue {
+  color: var(--forma-text-secondary);
+  font-weight: 500;
+}
+
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 0.65rem;
+}
+
+.blockCompact .swatches {
+  gap: 0.5rem;
+  margin-top: 0.55rem;
+}
+
+.swatchButton {
+  display: grid;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  padding: 2px;
+  border: 1px solid var(--forma-border-subtle);
+  background: transparent;
+  cursor: pointer;
+}
+
+.swatchButtonCompact {
+  width: 1.85rem;
+  height: 1.85rem;
+}
+
+.swatchSelected {
+  border-color: var(--forma-color-charcoal);
+}
+
+.swatchFill {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.swatchButton:focus-visible {
+  outline: 2px solid var(--forma-color-walnut);
+  outline-offset: 3px;
+}

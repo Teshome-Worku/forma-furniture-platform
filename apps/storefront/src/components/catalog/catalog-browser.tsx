@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useState, useSyncExternalStore } from "react";
 import type {
   CatalogSortOption,
   PriceRangeKey,
@@ -8,8 +8,71 @@ import type {
   ProductAvailability,
   ProductCategory,
 } from "@/types/catalog";
-import { ProductCard } from "./product-card";
+import { ProductCard, type ProductCardView } from "./product-card";
 import styles from "./catalog-browser.module.css";
+
+const VIEW_STORAGE_KEY = "forma.catalog.view.v1";
+const VIEW_CHANGE_EVENT = "forma:catalog-view-change";
+
+function GridViewIcon() {
+  return (
+    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      <rect x="3" y="3" width="5.5" height="5.5" />
+      <rect x="11.5" y="3" width="5.5" height="5.5" />
+      <rect x="3" y="11.5" width="5.5" height="5.5" />
+      <rect x="11.5" y="11.5" width="5.5" height="5.5" />
+    </svg>
+  );
+}
+
+function ListViewIcon() {
+  return (
+    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      <rect x="3" y="4" width="3.5" height="3.5" />
+      <path d="M9 5.75h8" />
+      <rect x="3" y="12.5" width="3.5" height="3.5" />
+      <path d="M9 14.25h8" />
+    </svg>
+  );
+}
+
+function subscribeToCatalogView(onStoreChange: () => void) {
+  function handleStorage(event: StorageEvent) {
+    if (event.key === null || event.key === VIEW_STORAGE_KEY) {
+      onStoreChange();
+    }
+  }
+
+  window.addEventListener("storage", handleStorage);
+  window.addEventListener(VIEW_CHANGE_EVENT, onStoreChange);
+  return () => {
+    window.removeEventListener("storage", handleStorage);
+    window.removeEventListener(VIEW_CHANGE_EVENT, onStoreChange);
+  };
+}
+
+function getCatalogViewSnapshot(): ProductCardView {
+  try {
+    return window.localStorage.getItem(VIEW_STORAGE_KEY) === "list"
+      ? "list"
+      : "grid";
+  } catch {
+    return "grid";
+  }
+}
+
+function getCatalogViewServerSnapshot(): ProductCardView {
+  return "grid";
+}
+
+function saveCatalogViewMode(mode: ProductCardView) {
+  try {
+    window.localStorage.setItem(VIEW_STORAGE_KEY, mode);
+    window.dispatchEvent(new Event(VIEW_CHANGE_EVENT));
+  } catch {
+    // Ignore storage write errors in restricted browsing contexts.
+  }
+}
 
 type CatalogBrowserProps = {
   products: Product[];
@@ -65,6 +128,11 @@ export function CatalogBrowser({
   const [selectedColors, setSelectedColors] = useState<string[]>([]);
   const [priceRange, setPriceRange] = useState<PriceRangeKey>("all");
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
+  const viewMode = useSyncExternalStore(
+    subscribeToCatalogView,
+    getCatalogViewSnapshot,
+    getCatalogViewServerSnapshot,
+  );
 
   const availableCategories = useMemo(() => {
     const map = new Map<ProductCategory, number>();
@@ -404,6 +472,37 @@ export function CatalogBrowser({
               ))}
             </select>
           </div>
+
+          <div
+            className={styles.viewToggle}
+            role="group"
+            aria-label="Product layout view"
+          >
+            <button
+              type="button"
+              className={`${styles.viewButton} ${
+                viewMode === "grid" ? styles.viewButtonActive : ""
+              }`}
+              onClick={() => saveCatalogViewMode("grid")}
+              aria-label="Grid view"
+              aria-pressed={viewMode === "grid"}
+              title="Grid view"
+            >
+              <GridViewIcon />
+            </button>
+            <button
+              type="button"
+              className={`${styles.viewButton} ${
+                viewMode === "list" ? styles.viewButtonActive : ""
+              }`}
+              onClick={() => saveCatalogViewMode("list")}
+              aria-label="List view"
+              aria-pressed={viewMode === "list"}
+              title="List view"
+            >
+              <ListViewIcon />
+            </button>
+          </div>
         </div>
       </div>
 
@@ -510,12 +609,17 @@ export function CatalogBrowser({
 
         <div className={styles.resultsArea}>
           {filteredProducts.length > 0 ? (
-            <div className={styles.grid}>
+            <div className={viewMode === "list" ? styles.list : styles.grid}>
               {filteredProducts.map((product) => (
                 <ProductCard
                   key={product.id}
                   product={product}
-                  sizes="(max-width: 520px) 92vw, (max-width: 1023px) 46vw, 24vw"
+                  view={viewMode}
+                  sizes={
+                    viewMode === "list"
+                      ? "(max-width: 640px) 120px, 184px"
+                      : "(max-width: 1023px) 46vw, 24vw"
+                  }
                 />
               ))}
             </div>

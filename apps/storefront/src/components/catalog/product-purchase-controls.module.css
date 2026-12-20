@@ -2,53 +2,6 @@
   margin-top: 1.65rem;
 }
 
-.optionBlock {
-  margin-bottom: 1.6rem;
-}
-
-.specLabel {
-  margin: 0;
-  color: var(--forma-text-secondary);
-  font-family: var(--forma-font-ui);
-  font-size: 0.66rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-
-.selectedValue {
-  color: var(--forma-color-charcoal);
-  font-weight: 600;
-}
-
-.swatches {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.65rem;
-  margin-top: 0.65rem;
-}
-
-.swatchButton {
-  display: grid;
-  place-items: center;
-  width: 2.1rem;
-  height: 2.1rem;
-  padding: 2px;
-  border: 1px solid var(--forma-border-subtle);
-  background: transparent;
-  cursor: pointer;
-}
-
-.swatchSelected {
-  border-color: var(--forma-color-charcoal);
-}
-
-.swatchFill {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
 .controlsArea {
   display: grid;
   gap: 0.85rem;
@@ -218,7 +171,6 @@
   line-height: 1.55;
 }
 
-.swatchButton:focus-visible,
 .qtyButton:focus-visible,
 .addButton:focus-visible,
 .requestButton:focus-visible,

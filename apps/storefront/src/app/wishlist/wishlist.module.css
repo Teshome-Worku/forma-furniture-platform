@@ -145,11 +145,67 @@
   padding-top: clamp(2rem, 3.5vw, 3rem);
 }
 
+.feedbackBanner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  margin-top: 1.5rem;
+  padding: 0.95rem 1.15rem;
+  border-left: 2px solid var(--forma-color-walnut);
+  background: color-mix(in srgb, var(--forma-surface-muted) 28%, var(--forma-surface-primary));
+}
+
+.feedbackError {
+  border-left-color: var(--forma-color-terracotta);
+}
+
+.feedbackText {
+  margin: 0;
+  color: var(--forma-color-charcoal);
+  font-family: var(--forma-font-ui);
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+
+.feedbackLink {
+  color: var(--forma-color-walnut);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.feedbackDismiss {
+  padding: 0 0 0.18rem;
+  border: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--forma-text-secondary) 45%, transparent);
+  background: transparent;
+  color: var(--forma-text-secondary);
+  font-family: var(--forma-font-ui);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.feedbackDismiss:hover {
+  border-color: var(--forma-color-charcoal);
+  color: var(--forma-color-charcoal);
+}
+
+.feedbackLink:focus-visible,
+.feedbackDismiss:focus-visible {
+  outline: 2px solid var(--forma-color-walnut);
+  outline-offset: 3px;
+}
+
 .grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  column-gap: clamp(1rem, 1.8vw, 1.85rem);
-  row-gap: clamp(2.25rem, 4vw, 3.25rem);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: clamp(1.25rem, 2.2vw, 2.25rem);
+  row-gap: clamp(2.5rem, 4vw, 3.5rem);
 }
 
 .textLink:focus-visible,
@@ -176,14 +232,6 @@
     padding: 2rem 1.25rem 4rem;
   }
 
-  .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 0.9rem;
-    row-gap: 1.85rem;
-  }
-}
-
-@media (max-width: 440px) {
   .grid {
     grid-template-columns: minmax(0, 1fr);
     row-gap: 2.25rem;

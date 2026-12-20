@@ -1,13 +1,50 @@
 "use client";
 
 import Link from "next/link";
-import { ProductCard } from "@/components/catalog/product-card";
+import { useState } from "react";
+import { WishlistProductCard } from "@/components/catalog/wishlist-product-card";
 import { useStorefrontStore } from "@/components/providers/storefront-store-provider";
+import type { Product } from "@/types/catalog";
 import styles from "./wishlist.module.css";
 
+type MoveFeedback = {
+  type: "success" | "error";
+  message: string;
+};
+
 export function WishlistView() {
-  const { isHydrated, wishlistProducts, wishlistCount, bagItemCount } =
-    useStorefrontStore();
+  const {
+    isHydrated,
+    wishlistProducts,
+    wishlistCount,
+    bagItemCount,
+    addToBag,
+    removeFromWishlist,
+  } = useStorefrontStore();
+  const [feedback, setFeedback] = useState<MoveFeedback | null>(null);
+
+  function handleMoveToBag(product: Product, finishColor: string) {
+    const result = addToBag(product.id, finishColor, 1);
+    if (!result.ok) {
+      setFeedback({
+        type: "error",
+        message:
+          result.reason ??
+          `${product.name} could not be moved to your shopping bag.`,
+      });
+      return;
+    }
+
+    removeFromWishlist(product.id);
+    setFeedback({
+      type: "success",
+      message: `Moved ${product.name} (${finishColor}) to your shopping bag.`,
+    });
+  }
+
+  function handleRemoveFromWishlist(productId: string) {
+    removeFromWishlist(productId);
+  }
 
   return (
     <main id="main-content" tabIndex={-1} className={styles.page}>
@@ -38,6 +75,33 @@ export function WishlistView() {
         </div>
       </header>
 
+      {feedback ? (
+        <div
+          className={`${styles.feedbackBanner} ${
+            feedback.type === "error" ? styles.feedbackError : ""
+          }`}
+          role="status"
+          aria-live="polite"
+        >
+          <p className={styles.feedbackText}>
+            <span>{feedback.message}</span>{" "}
+            {feedback.type === "success" ? (
+              <Link className={styles.feedbackLink} href="/bag">
+                View bag
+              </Link>
+            ) : null}
+          </p>
+          <button
+            type="button"
+            className={styles.feedbackDismiss}
+            onClick={() => setFeedback(null)}
+            aria-label="Dismiss message"
+          >
+            Dismiss
+          </button>
+        </div>
+      ) : null}
+
       {!isHydrated ? (
         <section className={styles.stateBox} aria-label="Loading wishlist">
           <p className={styles.stateText}>Loading your saved wishlist…</p>
@@ -62,10 +126,11 @@ export function WishlistView() {
         <section className={styles.gridSection} aria-label="Saved pieces">
           <div className={styles.grid}>
             {wishlistProducts.map((product) => (
-              <ProductCard
+              <WishlistProductCard
                 key={product.id}
                 product={product}
-                sizes="(max-width: 520px) 92vw, (max-width: 1023px) 46vw, 24vw"
+                onMoveToBag={handleMoveToBag}
+                onRemoveFromWishlist={handleRemoveFromWishlist}
               />
             ))}
           </div>

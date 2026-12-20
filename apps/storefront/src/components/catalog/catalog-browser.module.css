@@ -74,6 +74,7 @@
 }
 
 .sortSelect {
+  min-width: 0;
   min-height: 2.5rem;
   padding: 0.4rem 1.25rem 0.4rem 0.25rem;
   border: 0;
@@ -89,6 +90,59 @@
 .sortSelect:focus-visible {
   outline: 2px solid var(--forma-color-walnut);
   outline-offset: 4px;
+}
+
+.viewToggle {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid color-mix(in srgb, var(--forma-color-charcoal) 24%, transparent);
+  background: transparent;
+}
+
+.viewButton {
+  display: grid;
+  width: 2.45rem;
+  height: 2.4rem;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--forma-text-secondary);
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.viewButton + .viewButton {
+  border-left: 1px solid color-mix(in srgb, var(--forma-color-charcoal) 24%, transparent);
+}
+
+.viewButton svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.45;
+}
+
+.viewButton:hover {
+  color: var(--forma-color-walnut);
+}
+
+.viewButtonActive {
+  background: var(--forma-color-charcoal);
+  color: var(--forma-color-warm-ivory);
+}
+
+.viewButtonActive:hover {
+  background: var(--forma-color-charcoal);
+  color: var(--forma-color-warm-ivory);
+}
+
+.viewButton:focus-visible {
+  outline: 2px solid var(--forma-color-walnut);
+  outline-offset: 3px;
 }
 
 .mobileFilterButton {
@@ -271,6 +325,11 @@
   row-gap: clamp(2.25rem, 4vw, 3.25rem);
 }
 
+.list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .emptyState {
   padding: 4rem 1.5rem;
   border: 1px solid color-mix(in srgb, var(--forma-border-subtle) 85%, transparent);
@@ -435,8 +494,9 @@
 
   .toolbarControls {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 0.75rem;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.75rem 0.65rem;
   }
 
   .searchField {
@@ -445,19 +505,26 @@
   }
 
   .sortField {
-    justify-self: end;
+    min-width: 0;
+    justify-self: stretch;
+    gap: 0.35rem;
+  }
+
+  .sortSelect {
+    flex: 1 1 auto;
+    width: 100%;
+    padding-right: 0.35rem;
+    font-size: 0.8rem;
+  }
+
+  .mobileFilterButton {
+    padding-inline: 0.8rem;
+    font-size: 0.64rem;
   }
 
   .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 0.9rem;
-    row-gap: 1.85rem;
-  }
-}
-
-@media (max-width: 440px) {
-  .grid {
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: 2.25rem;
+    column-gap: 0.85rem;
+    row-gap: 1.75rem;
   }
 }

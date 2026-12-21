@@ -11,30 +11,16 @@ import type { Product3DConfig } from "@/types/catalog";
 export const product3DRegistry: Record<string, Product3DConfig> = {
   "sculpted-lounge-chair": {
     modelUrl: "/models/sculpted-lounge-chair.glb",
-    scale: 1,
+    scale: 0.84,
     position: [0, 0, 0],
     rotation: [0, 0, 0],
     camera: {
-      position: [1.28, 0.78, 1.48],
-      target: [0, 0.34, 0],
+      position: [1.18, 0.72, 1.38],
+      target: [0, 0.36, 0],
       fov: 34,
-      minDistance: 1.05,
+      minDistance: 0.95,
       maxDistance: 2.8,
     },
-    variants: [
-      {
-        id: "mango-velvet",
-        label: "Terracotta Velvet",
-        gltfVariantName: "Mango Velvet",
-        swatchHex: "#B87558",
-      },
-      {
-        id: "peacock-velvet",
-        label: "Deep Teal Velvet",
-        gltfVariantName: "Peacock Velvet",
-        swatchHex: "#2F5254",
-      },
-    ],
     arSupported: false,
   },
 };

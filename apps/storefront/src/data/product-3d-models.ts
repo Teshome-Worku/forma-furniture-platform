@@ -9,6 +9,20 @@ import type { Product3DConfig } from "@/types/catalog";
  * 3. `products.ts` automatically attaches the config and derives `has3DModel`.
  */
 export const product3DRegistry: Record<string, Product3DConfig> = {
+  "contemporary-sofa": {
+    modelUrl: "/models/contemporary-sofa.glb",
+    scale: 1,
+    position: [0, 0, 0],
+    rotation: [0, 0, 0],
+    camera: {
+      position: [1.65, 0.88, 2.08],
+      target: [0, 0.36, 0],
+      fov: 34,
+      minDistance: 1.25,
+      maxDistance: 4.5,
+    },
+    arSupported: false,
+  },
   "sculpted-lounge-chair": {
     modelUrl: "/models/sculpted-lounge-chair.glb",
     scale: 0.84,

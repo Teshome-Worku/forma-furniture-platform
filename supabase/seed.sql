@@ -1,0 +1,2 @@
+-- FORMA Supabase seed file
+-- Seed statements will be added once the catalog schema migrations are created.

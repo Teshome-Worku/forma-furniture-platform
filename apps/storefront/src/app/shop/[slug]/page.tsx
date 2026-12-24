@@ -42,8 +42,6 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
     getRelatedProducts(product, 4),
     getCollectionBySlug(product.collectionSlugs[0] ?? ""),
   ]);
-  const primaryCollectionSlug = product.collectionSlugs[0];
-
   const isSoldOut = product.availability === "Sold Out";
   const isOnRequest = product.availability === "On Request";
 

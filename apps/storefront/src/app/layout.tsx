@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense, type ReactNode } from "react";
 import { Cormorant_Garamond, Manrope } from "next/font/google";
 import { StorefrontStoreProvider } from "@/components/providers/storefront-store-provider";
 import { StorefrontFooter } from "@/components/storefront-footer";
@@ -25,19 +26,27 @@ export const metadata: Metadata = {
   description: "Furniture and interior visualization by FORMA.",
 };
 
-export default async function RootLayout({ children }: LayoutProps<"/">) {
+async function StorefrontShell({ children }: { children: ReactNode }) {
   const products = await getProducts();
+  return (
+    <StorefrontStoreProvider products={products}>
+      <Suspense fallback={<header aria-label="FORMA site header" />}><StorefrontHeader /></Suspense>
+      {children}
+      <StorefrontFooter />
+    </StorefrontStoreProvider>
+  );
+}
+
+export default async function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${cormorant.variable} ${manrope.variable} h-full antialiased`}>
       <body className="min-h-full">
         <a className="skip-link" href="#main-content">
           Skip to main content
         </a>
-        <StorefrontStoreProvider products={products}>
-          <StorefrontHeader />
-          {children}
-          <StorefrontFooter />
-        </StorefrontStoreProvider>
+        <Suspense fallback={<StorefrontStoreProvider products={[]}><Suspense fallback={<header aria-label="FORMA site header" />}><StorefrontHeader /></Suspense><main id="main-content" aria-busy="true" /><StorefrontFooter /></StorefrontStoreProvider>}>
+          <StorefrontShell>{children}</StorefrontShell>
+        </Suspense>
       </body>
     </html>
   );

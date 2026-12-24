@@ -3,18 +3,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CatalogBrowser } from "@/components/catalog/catalog-browser";
-import { getCollectionBySlug, getCollections, getProductsByCollection } from "@/data/catalog.server";
+import { getCategories, getCollectionBySlug, getProductsByCollection } from "@/data/catalog.server";
 import styles from "./collection-detail.module.css";
 
 type CollectionPageProps = {
   params: Promise<{ slug: string }>;
 };
-
-export async function generateStaticParams() {
-  return (await getCollections()).map((collection) => ({
-    slug: collection.slug,
-  }));
-}
 
 export async function generateMetadata({
   params,
@@ -44,7 +38,10 @@ export default async function CollectionDetailPage({
     notFound();
   }
 
-  const products = await getProductsByCollection(collection.slug);
+  const [products, categoryRecords] = await Promise.all([
+    getProductsByCollection(collection.slug),
+    getCategories(),
+  ]);
 
   return (
     <main id="main-content" tabIndex={-1} className={styles.page}>
@@ -79,6 +76,7 @@ export default async function CollectionDetailPage({
       <section className={styles.catalog} aria-label={`${collection.name} pieces`}>
         <CatalogBrowser
           products={products}
+          categories={categoryRecords.map((category) => category.name as import("@/types/catalog").ProductCategory)}
           contextLabel={collection.name.toLowerCase()}
         />
       </section>

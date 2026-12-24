@@ -9,7 +9,6 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { getAllProducts } from "@/data/products";
 import type { Product } from "@/types/catalog";
 
 export type BagItemRecord = {
@@ -63,13 +62,25 @@ function clampQuantity(value: unknown): number {
   return rounded;
 }
 
-function getCatalogLookup(): Map<string, Product> {
-  return new Map(getAllProducts().map((product) => [product.id, product]));
+const legacySlugAliases: Record<string, string> = {
+  "prod-atelier-curved-sofa": "atelier-curved-modular-sofa",
+  "prod-nara-bentwood-chair": "nara-bentwood-lounge-chair",
+};
+
+function getCatalogLookup(products: Product[]): Map<string, Product> {
+  const lookup = new Map(products.map((product) => [product.id, product]));
+  for (const product of products) {
+    lookup.set(`prod-${product.slug}`, product);
+    for (const [legacyId, slug] of Object.entries(legacySlugAliases)) {
+      if (slug === product.slug) lookup.set(legacyId, product);
+    }
+  }
+  return lookup;
 }
 
-function sanitizeBagRecords(raw: unknown): BagItemRecord[] {
+function sanitizeBagRecords(raw: unknown, products: Product[]): BagItemRecord[] {
   if (!Array.isArray(raw)) return [];
-  const lookup = getCatalogLookup();
+  const lookup = getCatalogLookup(products);
   const merged = new Map<string, BagItemRecord>();
 
   for (const entry of raw) {
@@ -78,7 +89,17 @@ function sanitizeBagRecords(raw: unknown): BagItemRecord[] {
     if (typeof record.productId !== "string") continue;
 
     const product = lookup.get(record.productId);
-    if (!product || product.availability !== "In Stock") continue;
+    if (!product) {
+      if (typeof record.finishColor === "string") {
+        merged.set(`${record.productId}::${record.finishColor}`, {
+          productId: record.productId,
+          finishColor: record.finishColor,
+          quantity: clampQuantity(record.quantity),
+        });
+      }
+      continue;
+    }
+    if (product.availability !== "In Stock") continue;
 
     const validColor =
       typeof record.finishColor === "string" &&
@@ -104,14 +125,15 @@ function sanitizeBagRecords(raw: unknown): BagItemRecord[] {
   return Array.from(merged.values());
 }
 
-function sanitizeWishlistIds(raw: unknown): string[] {
+function sanitizeWishlistIds(raw: unknown, products: Product[]): string[] {
   if (!Array.isArray(raw)) return [];
-  const lookup = getCatalogLookup();
+  const lookup = getCatalogLookup(products);
   const seen = new Set<string>();
 
   for (const item of raw) {
-    if (typeof item === "string" && lookup.has(item)) {
-      seen.add(item);
+    if (typeof item === "string") {
+      const product = lookup.get(item);
+      seen.add(product?.id ?? item);
     }
   }
 
@@ -136,15 +158,17 @@ function writeStoredJson(key: string, value: unknown): void {
   }
 }
 
-export function StorefrontStoreProvider({ children }: { children: ReactNode }) {
+export function StorefrontStoreProvider({ children, products }: { children: ReactNode; products: Product[] }) {
+  const lookup = useMemo(() => getCatalogLookup(products), [products]);
   const [isHydrated, setIsHydrated] = useState(false);
   const [bagRecords, setBagRecords] = useState<BagItemRecord[]>([]);
   const [wishlistIds, setWishlistIds] = useState<string[]>([]);
 
   useEffect(() => {
-    const initialBag = sanitizeBagRecords(readStoredJson(BAG_STORAGE_KEY));
+    const initialBag = sanitizeBagRecords(readStoredJson(BAG_STORAGE_KEY), products);
     const initialWishlist = sanitizeWishlistIds(
       readStoredJson(WISHLIST_STORAGE_KEY),
+      products,
     );
 
     // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional client-only hydration from localStorage
@@ -156,16 +180,16 @@ export function StorefrontStoreProvider({ children }: { children: ReactNode }) {
 
     function handleStorage(event: StorageEvent) {
       if (event.key === BAG_STORAGE_KEY) {
-        setBagRecords(sanitizeBagRecords(readStoredJson(BAG_STORAGE_KEY)));
+        setBagRecords(sanitizeBagRecords(readStoredJson(BAG_STORAGE_KEY), products));
       }
       if (event.key === WISHLIST_STORAGE_KEY) {
-        setWishlistIds(sanitizeWishlistIds(readStoredJson(WISHLIST_STORAGE_KEY)));
+        setWishlistIds(sanitizeWishlistIds(readStoredJson(WISHLIST_STORAGE_KEY), products));
       }
     }
 
     window.addEventListener("storage", handleStorage);
     return () => window.removeEventListener("storage", handleStorage);
-  }, []);
+  }, [products]);
 
   const persistBag = useCallback((next: BagItemRecord[]) => {
     setBagRecords(next);
@@ -179,7 +203,7 @@ export function StorefrontStoreProvider({ children }: { children: ReactNode }) {
 
   const addToBag = useCallback(
     (productId: string, finishColor?: string, quantity = 1) => {
-      const product = getCatalogLookup().get(productId);
+      const product = lookup.get(productId);
       if (!product) {
         return { ok: false, reason: "Product could not be found." };
       }
@@ -232,7 +256,7 @@ export function StorefrontStoreProvider({ children }: { children: ReactNode }) {
 
       return { ok: true };
     },
-    [],
+    [lookup],
   );
 
   const updateBagQuantity = useCallback(
@@ -287,7 +311,7 @@ export function StorefrontStoreProvider({ children }: { children: ReactNode }) {
   );
 
   const toggleWishlist = useCallback((productId: string) => {
-    const product = getCatalogLookup().get(productId);
+    const product = lookup.get(productId);
     if (!product) return false;
 
     let added = false;
@@ -301,7 +325,7 @@ export function StorefrontStoreProvider({ children }: { children: ReactNode }) {
       return next;
     });
     return added;
-  }, []);
+  }, [lookup]);
 
   const removeFromWishlist = useCallback(
     (productId: string) => {
@@ -311,7 +335,6 @@ export function StorefrontStoreProvider({ children }: { children: ReactNode }) {
   );
 
   const bagItems = useMemo<ResolvedBagItem[]>(() => {
-    const lookup = getCatalogLookup();
     const resolved: ResolvedBagItem[] = [];
 
     for (const record of bagRecords) {
@@ -325,7 +348,7 @@ export function StorefrontStoreProvider({ children }: { children: ReactNode }) {
     }
 
     return resolved;
-  }, [bagRecords]);
+  }, [bagRecords, lookup]);
 
   const bagItemCount = useMemo(
     () => bagItems.reduce((sum, item) => sum + item.quantity, 0),
@@ -338,11 +361,10 @@ export function StorefrontStoreProvider({ children }: { children: ReactNode }) {
   );
 
   const wishlistProducts = useMemo(() => {
-    const lookup = getCatalogLookup();
     return wishlistIds
       .map((id) => lookup.get(id))
       .filter((product): product is Product => Boolean(product));
-  }, [wishlistIds]);
+  }, [wishlistIds, lookup]);
 
   const value = useMemo<StorefrontStoreContextValue>(
     () => ({

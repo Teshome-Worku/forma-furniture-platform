@@ -3,6 +3,7 @@ import { Cormorant_Garamond, Manrope } from "next/font/google";
 import { StorefrontStoreProvider } from "@/components/providers/storefront-store-provider";
 import { StorefrontFooter } from "@/components/storefront-footer";
 import { StorefrontHeader } from "@/components/storefront-header";
+import { getProducts } from "@/data/catalog.server";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -24,14 +25,15 @@ export const metadata: Metadata = {
   description: "Furniture and interior visualization by FORMA.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const products = await getProducts();
   return (
     <html lang="en" className={`${cormorant.variable} ${manrope.variable} h-full antialiased`}>
       <body className="min-h-full">
         <a className="skip-link" href="#main-content">
           Skip to main content
         </a>
-        <StorefrontStoreProvider>
+        <StorefrontStoreProvider products={products}>
           <StorefrontHeader />
           {children}
           <StorefrontFooter />

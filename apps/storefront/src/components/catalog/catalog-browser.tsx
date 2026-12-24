@@ -76,6 +76,7 @@ function saveCatalogViewMode(mode: ProductCardView) {
 
 type CatalogBrowserProps = {
   products: Product[];
+  categories?: ProductCategory[];
   contextLabel?: string;
 };
 
@@ -115,6 +116,7 @@ function matchesPriceRange(price: number, key: PriceRangeKey): boolean {
 
 export function CatalogBrowser({
   products,
+  categories,
   contextLabel = "furniture",
 }: CatalogBrowserProps) {
   const searchInputId = useId();
@@ -139,8 +141,9 @@ export function CatalogBrowser({
     for (const product of products) {
       map.set(product.category, (map.get(product.category) ?? 0) + 1);
     }
-    return Array.from(map.entries());
-  }, [products]);
+    const ordered = categories?.filter((category) => map.has(category)).map((category) => [category, map.get(category)!] as [ProductCategory, number]);
+    return ordered ?? Array.from(map.entries());
+  }, [products, categories]);
 
   const availableMaterials = useMemo(() => {
     const map = new Map<string, number>();

@@ -3,16 +3,15 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CatalogBrowser } from "@/components/catalog/catalog-browser";
-import { getAllCollections, getCollectionBySlug } from "@/data/collections";
-import { getProductsByCollection } from "@/data/products";
+import { getCollectionBySlug, getCollections, getProductsByCollection } from "@/data/catalog.server";
 import styles from "./collection-detail.module.css";
 
 type CollectionPageProps = {
   params: Promise<{ slug: string }>;
 };
 
-export function generateStaticParams() {
-  return getAllCollections().map((collection) => ({
+export async function generateStaticParams() {
+  return (await getCollections()).map((collection) => ({
     slug: collection.slug,
   }));
 }
@@ -21,7 +20,7 @@ export async function generateMetadata({
   params,
 }: CollectionPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const collection = getCollectionBySlug(slug);
+  const collection = await getCollectionBySlug(slug);
 
   if (!collection) {
     return {
@@ -39,13 +38,13 @@ export default async function CollectionDetailPage({
   params,
 }: CollectionPageProps) {
   const { slug } = await params;
-  const collection = getCollectionBySlug(slug);
+  const collection = await getCollectionBySlug(slug);
 
   if (!collection) {
     notFound();
   }
 
-  const products = getProductsByCollection(collection.slug);
+  const products = await getProductsByCollection(collection.slug);
 
   return (
     <main id="main-content" tabIndex={-1} className={styles.page}>

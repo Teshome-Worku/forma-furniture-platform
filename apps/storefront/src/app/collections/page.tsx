@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { getAllCollections } from "@/data/collections";
-import { getProductsByCollection } from "@/data/products";
+import { getCollections, getProducts } from "@/data/catalog.server";
 import styles from "./collections.module.css";
 
 export const metadata: Metadata = {
@@ -19,8 +18,8 @@ function ArrowRightIcon() {
   );
 }
 
-export default function CollectionsPage() {
-  const collections = getAllCollections();
+export default async function CollectionsPage() {
+  const [collections, products] = await Promise.all([getCollections(), getProducts()]);
 
   return (
     <main id="main-content" tabIndex={-1} className={styles.page}>
@@ -37,7 +36,7 @@ export default function CollectionsPage() {
 
       <div className={styles.list}>
         {collections.map((collection, index) => {
-          const pieceCount = getProductsByCollection(collection.slug).length;
+          const pieceCount = products.filter((product) => product.collectionSlugs.includes(collection.slug)).length;
           const isReversed = index % 2 === 1;
 
           return (

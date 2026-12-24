@@ -4,29 +4,19 @@ import { notFound } from "next/navigation";
 import { WishlistButton } from "@/components/catalog/wishlist-button";
 import { Product3DViewerLoader } from "@/components/showroom/product-3d-viewer-loader";
 import { ShowroomPieceSwitcher } from "@/components/showroom/showroom-piece-switcher";
-import {
-  formatCatalogPrice,
-  get3DEnabledProducts,
-  getProductBySlug,
-  isProductWith3D,
-} from "@/data/products";
+import { get3DEnabledProducts, getProductBySlug } from "@/data/catalog.server";
+import { formatCatalogPrice, isProductWith3D } from "@/data/products";
 import styles from "../three-d-showroom.module.css";
 
 type ThreeDProductPageProps = {
   params: Promise<{ slug: string }>;
 };
 
-export function generateStaticParams() {
-  return get3DEnabledProducts().map((product) => ({
-    slug: product.slug,
-  }));
-}
-
 export async function generateMetadata({
   params,
 }: ThreeDProductPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const product = getProductBySlug(slug);
+  const product = await getProductBySlug(slug);
 
   if (!product || !isProductWith3D(product)) {
     return {
@@ -44,13 +34,13 @@ export default async function ThreeDProductPage({
   params,
 }: ThreeDProductPageProps) {
   const { slug } = await params;
-  const product = getProductBySlug(slug);
+  const product = await getProductBySlug(slug);
 
   if (!product || !isProductWith3D(product)) {
     notFound();
   }
 
-  const showroomProducts = get3DEnabledProducts();
+  const showroomProducts = await get3DEnabledProducts();
   const isSoldOut = product.availability === "Sold Out";
   const isOnRequest = product.availability === "On Request";
 

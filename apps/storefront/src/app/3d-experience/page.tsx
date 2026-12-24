@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { formatCatalogPrice, get3DEnabledProducts } from "@/data/products";
+import { get3DEnabledProducts } from "@/data/catalog.server";
+import { formatCatalogPrice } from "@/data/products";
 import styles from "./three-d-landing.module.css";
 
 export const metadata: Metadata = {
@@ -10,8 +11,8 @@ export const metadata: Metadata = {
     "Explore FORMA furniture pieces available for interactive 3D studio inspection.",
 };
 
-export default function ThreeDShowroomLandingPage() {
-  const showroomProducts = get3DEnabledProducts();
+export default async function ThreeDShowroomLandingPage() {
+  const showroomProducts = await get3DEnabledProducts();
 
   return (
     <main id="main-content" tabIndex={-1} className={styles.page}>

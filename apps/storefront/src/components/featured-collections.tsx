@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { getAllCollections } from "@/data/collections";
+import { getCollections } from "@/data/catalog.server";
 import styles from "./featured-collections.module.css";
 
 const slotClasses = ["item1", "item2", "item3", "item4"] as const;
@@ -19,8 +19,8 @@ function ArrowUpRightIcon() {
   );
 }
 
-export function FeaturedCollections() {
-  const collections = getAllCollections();
+export async function FeaturedCollections() {
+  const collections = await getCollections();
 
   return (
     <section className={styles.section} aria-labelledby="collections-title">

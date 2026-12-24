@@ -4,30 +4,19 @@ import { notFound } from "next/navigation";
 import { ProductCard } from "@/components/catalog/product-card";
 import { ProductMediaShowcase } from "@/components/catalog/product-media-showcase";
 import { ProductPurchaseControls } from "@/components/catalog/product-purchase-controls";
-import { getCollectionBySlug } from "@/data/collections";
-import {
-  formatCatalogPrice,
-  getAllProducts,
-  getProductBySlug,
-  getRelatedProducts,
-} from "@/data/products";
+import { getCollectionBySlug, getProductBySlug, getRelatedProducts } from "@/data/catalog.server";
+import { formatCatalogPrice } from "@/data/products";
 import styles from "./product-detail.module.css";
 
 type ProductPageProps = {
   params: Promise<{ slug: string }>;
 };
 
-export function generateStaticParams() {
-  return getAllProducts().map((product) => ({
-    slug: product.slug,
-  }));
-}
-
 export async function generateMetadata({
   params,
 }: ProductPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const product = getProductBySlug(slug);
+  const product = await getProductBySlug(slug);
 
   if (!product) {
     return {
@@ -43,17 +32,17 @@ export async function generateMetadata({
 
 export default async function ProductDetailPage({ params }: ProductPageProps) {
   const { slug } = await params;
-  const product = getProductBySlug(slug);
+  const product = await getProductBySlug(slug);
 
   if (!product) {
     notFound();
   }
 
-  const relatedProducts = getRelatedProducts(product, 4);
+  const [relatedProducts, primaryCollection] = await Promise.all([
+    getRelatedProducts(product, 4),
+    getCollectionBySlug(product.collectionSlugs[0] ?? ""),
+  ]);
   const primaryCollectionSlug = product.collectionSlugs[0];
-  const primaryCollection = primaryCollectionSlug
-    ? getCollectionBySlug(primaryCollectionSlug)
-    : undefined;
 
   const isSoldOut = product.availability === "Sold Out";
   const isOnRequest = product.availability === "On Request";

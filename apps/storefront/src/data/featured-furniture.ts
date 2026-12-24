@@ -1,4 +1,5 @@
-import { formatCatalogPrice, getProductBySlug } from "@/data/products";
+import { formatCatalogPrice } from "@/data/products";
+import { getProducts } from "@/data/catalog.server";
 import type { ProductAvailability } from "@/types/catalog";
 
 export type FeaturedFurnitureItem = {
@@ -21,8 +22,10 @@ const homepageSlugs = [
   "minimal-dining-chair",
 ] as const;
 
-export const featuredFurnitureItems: FeaturedFurnitureItem[] = homepageSlugs
-  .map((slug) => getProductBySlug(slug))
+export async function getFeaturedFurnitureItems(): Promise<FeaturedFurnitureItem[]> {
+  const products = await getProducts();
+  return homepageSlugs
+  .map((slug) => products.find((product) => product.slug === slug))
   .filter((product): product is NonNullable<typeof product> => Boolean(product))
   .map((product) => ({
     id: product.id,
@@ -36,3 +39,4 @@ export const featuredFurnitureItems: FeaturedFurnitureItem[] = homepageSlugs
     formattedPrice: formatCatalogPrice(product.price),
     availability: product.availability,
   }));
+}

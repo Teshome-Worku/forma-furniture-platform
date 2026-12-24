@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { CatalogBrowser } from "@/components/catalog/catalog-browser";
-import { getAllProducts } from "@/data/products";
+import { getProducts } from "@/data/catalog.server";
 import styles from "./shop.module.css";
 
 export const metadata: Metadata = {
@@ -9,8 +9,8 @@ export const metadata: Metadata = {
     "Explore the full FORMA demonstration catalog of sofas, chairs, solid timber tables, bedroom furniture, storage, and objects.",
 };
 
-export default function ShopPage() {
-  const products = getAllProducts();
+export default async function ShopPage() {
+  const products = await getProducts();
 
   return (
     <main id="main-content" tabIndex={-1} className={styles.page}>

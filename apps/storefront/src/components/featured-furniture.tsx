@@ -1,9 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import {
-  featuredFurnitureItems,
-  type FeaturedFurnitureItem,
-} from "@/data/featured-furniture";
+import type { FeaturedFurnitureItem } from "@/data/featured-furniture";
+import { getFeaturedFurnitureItems } from "@/data/featured-furniture";
 import styles from "./featured-furniture.module.css";
 
 type FeaturedFurnitureProps = {
@@ -18,9 +16,8 @@ function ArrowRightIcon() {
   );
 }
 
-export function FeaturedFurniture({
-  items = featuredFurnitureItems,
-}: FeaturedFurnitureProps) {
+export async function FeaturedFurniture({ items: suppliedItems }: FeaturedFurnitureProps) {
+  const items = suppliedItems ?? await getFeaturedFurnitureItems();
   return (
     <section className={styles.section} aria-labelledby="featured-furniture-title">
       <div className={styles.inner}>

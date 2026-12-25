@@ -1,0 +1,5 @@
+.page { display: grid; min-height: 100vh; align-content: center; justify-items: start; padding: 2rem clamp(1.25rem, 8vw, 7rem); background: var(--forma-surface-primary); }
+.eyebrow { margin: 0 0 .75rem; color: var(--forma-color-terracotta); font-size: .7rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.title { max-width: 14ch; margin: 0; font-size: clamp(2.6rem, 8vw, 5rem); font-weight: 400; }
+.copy { max-width: 28rem; color: var(--forma-text-secondary); line-height: 1.7; }
+.link { margin-top: .8rem; color: var(--forma-color-walnut); font-size: .85rem; text-underline-offset: .25rem; }

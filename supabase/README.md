@@ -47,3 +47,16 @@ npx supabase db push
 # Or reset & seed a local Supabase instance
 npx supabase db reset
 ```
+
+## First FORMA administrator
+
+Apply the `admin_memberships` migration before using the admin application. Register the intended administrator through Supabase Auth first. Then, from the Supabase SQL Editor using a trusted project-owner session, locate that account and insert its UUID into the protected allowlist:
+
+```sql
+select id, email from auth.users where email = 'admin@example.com';
+
+insert into public.admin_users (user_id)
+select id from auth.users where email = 'admin@example.com';
+```
+
+Replace the email with the registered account’s address. Run this only from the trusted SQL Editor. The application roles have SELECT-only access to their own membership row and cannot insert, update, or delete administrator memberships. Do not assign admin status through user metadata or a browser request.

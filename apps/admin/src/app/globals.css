@@ -2,6 +2,19 @@
 @import "@forma/brand/tokens.css";
 @source "../../../../packages/ui/src";
 
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: var(--forma-surface-primary);
+  color: var(--forma-text-primary);
+  font-family: var(--forma-font-ui);
+}
+
+button,
+input {
+  font: inherit;
+}
+
 @theme inline {
   --color-warm-ivory: var(--forma-color-warm-ivory);
   --color-charcoal: var(--forma-color-charcoal);

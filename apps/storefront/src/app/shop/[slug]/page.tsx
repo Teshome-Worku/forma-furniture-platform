@@ -8,6 +8,8 @@ import { getCollectionBySlug, getProductBySlug, getRelatedProducts } from "@/dat
 import { formatCatalogPrice } from "@/data/products";
 import styles from "./product-detail.module.css";
 
+export const instant = false;
+
 type ProductPageProps = {
   params: Promise<{ slug: string }>;
 };

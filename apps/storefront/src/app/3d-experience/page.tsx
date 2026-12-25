@@ -5,6 +5,8 @@ import { get3DEnabledProducts } from "@/data/catalog.server";
 import { formatCatalogPrice } from "@/data/products";
 import styles from "./three-d-landing.module.css";
 
+export const instant = false;
+
 export const metadata: Metadata = {
   title: "3D Experience Showroom | FORMA",
   description:

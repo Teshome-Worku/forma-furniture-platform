@@ -4,6 +4,8 @@ import Link from "next/link";
 import { getCollections, getProducts } from "@/data/catalog.server";
 import styles from "./collections.module.css";
 
+export const instant = false;
+
 export const metadata: Metadata = {
   title: "Collections | FORMA",
   description:

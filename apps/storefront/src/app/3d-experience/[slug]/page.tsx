@@ -8,6 +8,8 @@ import { get3DEnabledProducts, getProductBySlug } from "@/data/catalog.server";
 import { formatCatalogPrice, isProductWith3D } from "@/data/products";
 import styles from "../three-d-showroom.module.css";
 
+export const instant = false;
+
 type ThreeDProductPageProps = {
   params: Promise<{ slug: string }>;
 };

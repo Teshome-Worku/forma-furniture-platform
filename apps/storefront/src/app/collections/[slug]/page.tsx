@@ -6,6 +6,8 @@ import { CatalogBrowser } from "@/components/catalog/catalog-browser";
 import { getCategories, getCollectionBySlug, getProductsByCollection } from "@/data/catalog.server";
 import styles from "./collection-detail.module.css";
 
+export const instant = false;
+
 type CollectionPageProps = {
   params: Promise<{ slug: string }>;
 };

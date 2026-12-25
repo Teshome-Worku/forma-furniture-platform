@@ -3,6 +3,8 @@ import { CatalogBrowser } from "@/components/catalog/catalog-browser";
 import { getCategories, getProducts } from "@/data/catalog.server";
 import styles from "./shop.module.css";
 
+export const instant = false;
+
 export const metadata: Metadata = {
   title: "Shop Furniture | FORMA",
   description:

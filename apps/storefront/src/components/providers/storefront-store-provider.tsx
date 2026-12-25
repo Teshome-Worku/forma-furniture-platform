@@ -165,6 +165,9 @@ export function StorefrontStoreProvider({ children, products }: { children: Reac
   const [wishlistIds, setWishlistIds] = useState<string[]>([]);
 
   useEffect(() => {
+    // The root Suspense fallback has no catalog yet. Wait for the streamed
+    // server catalog before reading and normalizing persisted cart records.
+    if (products.length === 0) return;
     const initialBag = sanitizeBagRecords(readStoredJson(BAG_STORAGE_KEY), products);
     const initialWishlist = sanitizeWishlistIds(
       readStoredJson(WISHLIST_STORAGE_KEY),

@@ -6,6 +6,8 @@ import { FeaturedFurniture } from "@/components/featured-furniture";
 import { ThreeDExperience } from "@/components/three-d-experience";
 import styles from "./home-hero.module.css";
 
+export const instant = false;
+
 export default function Home() {
   return (
     <main id="main-content" tabIndex={-1}>

@@ -50,7 +50,15 @@ npx supabase db reset
 
 ## First FORMA administrator
 
-Apply the `admin_memberships` migration before using the admin application. Register the intended administrator through Supabase Auth first. Then, from the Supabase SQL Editor using a trusted project-owner session, locate that account and insert its UUID into the protected allowlist:
+The `admin_memberships` migration must be applied before using the admin application. To create or reuse the first administrator from the repository, run this command in a VS Code terminal:
+
+```bash
+npm run seed:admin
+```
+
+The script reads `SUPABASE_URL` (or the existing `NEXT_PUBLIC_SUPABASE_URL`) and `SUPABASE_SERVICE_ROLE_KEY` from `apps/admin/.env.local` in memory. It interactively asks for full name, email, and a hidden password. A new user is created with confirmed email and the supplied full name in user metadata; an existing matching account is reused without changing its password or profile. In either case the Auth UUID is idempotently inserted into `public.admin_users`. It never prints addresses, user IDs, passwords, or keys.
+
+Alternatively, from the Supabase SQL Editor using a trusted project-owner session, locate the registered account and insert its UUID into the protected allowlist:
 
 ```sql
 select id, email from auth.users where email = 'admin@example.com';

@@ -12,6 +12,7 @@
     "dev:admin": "npm run dev --workspace @forma/admin",
     "build:storefront": "npm run build --workspace @forma/storefront",
     "build:admin": "npm run build --workspace @forma/admin",
+    "seed:admin": "node scripts/seed-admin.mjs",
     "lint": "npm run lint --workspace @forma/storefront && npm run lint --workspace @forma/admin"
   },
   "devDependencies": {

@@ -1,5 +1,6 @@
 import { resolve } from "node:path";
-import { createInterface, emitKeypressEvents } from "node:readline";
+import { emitKeypressEvents } from "node:readline";
+import { createInterface } from "node:readline/promises";
 import nextEnv from "@next/env";
 import { createClient } from "@supabase/supabase-js";
 

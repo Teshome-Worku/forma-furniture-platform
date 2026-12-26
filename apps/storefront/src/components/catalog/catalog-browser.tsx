@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useMemo, useState, useSyncExternalStore } from "react";
+import type { Dispatch, SetStateAction } from "react";
 import type {
   CatalogSortOption,
   PriceRangeKey,
@@ -102,6 +103,8 @@ const SORT_OPTIONS: { value: CatalogSortOption; label: string }[] = [
   { value: "name-asc", label: "Name: A–Z" },
 ];
 
+const PAGE_SIZE = 9;
+
 function toggleValue<T extends string>(list: T[], value: T): T[] {
   return list.includes(value)
     ? list.filter((item) => item !== value)
@@ -130,6 +133,7 @@ export function CatalogBrowser({
   const [selectedColors, setSelectedColors] = useState<string[]>([]);
   const [priceRange, setPriceRange] = useState<PriceRangeKey>("all");
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
+  const [currentPage, setCurrentPage] = useState(1);
   const viewMode = useSyncExternalStore(
     subscribeToCatalogView,
     getCatalogViewSnapshot,
@@ -156,7 +160,14 @@ export function CatalogBrowser({
   const availableColors = useMemo(() => {
     const map = new Map<string, number>();
     for (const product of products) {
-      map.set(product.color, (map.get(product.color) ?? 0) + 1);
+      const finishes = new Set([
+        product.finish,
+        product.color,
+        ...product.colorOptions.map((option) => option.name),
+      ].filter(Boolean));
+      for (const finish of finishes) {
+        map.set(finish, (map.get(finish) ?? 0) + 1);
+      }
     }
     return Array.from(map.entries()).sort((a, b) => a[0].localeCompare(b[0]));
   }, [products]);
@@ -203,7 +214,9 @@ export function CatalogBrowser({
 
       if (
         selectedColors.length > 0 &&
-        !selectedColors.includes(product.color)
+        !selectedColors.some((finish) =>
+          [product.finish, product.color, ...product.colorOptions.map((option) => option.name)].includes(finish),
+        )
       ) {
         return false;
       }
@@ -214,8 +227,11 @@ export function CatalogBrowser({
           product.category,
           product.material,
           product.color,
+          product.finish,
+          ...product.colorOptions.map((option) => option.name),
           product.shortDescription,
           product.sku,
+          product.dimensions,
         ]
           .join(" ")
           .toLowerCase();
@@ -260,6 +276,30 @@ export function CatalogBrowser({
     selectedColors,
   ]);
 
+  function updateFilter<T>(
+    setter: Dispatch<SetStateAction<T>>,
+    nextValue: SetStateAction<T>,
+  ) {
+    setter(nextValue);
+    setCurrentPage(1);
+  }
+
+  const pageCount = Math.max(1, Math.ceil(filteredProducts.length / PAGE_SIZE));
+  const visiblePage = Math.min(currentPage, pageCount);
+  const rangeStart = filteredProducts.length ? (visiblePage - 1) * PAGE_SIZE + 1 : 0;
+  const rangeEnd = Math.min(visiblePage * PAGE_SIZE, filteredProducts.length);
+  const pageProducts = filteredProducts.slice(rangeStart - 1, rangeEnd);
+
+  const priceCounts = useMemo(() => {
+    const counts = new Map<PriceRangeKey, number>();
+    for (const range of PRICE_RANGES) {
+      counts.set(range.key, range.key === "all"
+        ? products.length
+        : products.filter((product) => matchesPriceRange(product.price, range.key)).length);
+    }
+    return counts;
+  }, [products]);
+
   const activeFilterCount =
     selectedCategories.length +
     selectedAvailability.length +
@@ -270,11 +310,13 @@ export function CatalogBrowser({
 
   function clearAllFilters() {
     setSearchQuery("");
+    setSortBy("featured");
     setSelectedCategories([]);
     setSelectedAvailability([]);
     setSelectedMaterials([]);
     setSelectedColors([]);
     setPriceRange("all");
+    setCurrentPage(1);
   }
 
   useEffect(() => {
@@ -305,7 +347,7 @@ export function CatalogBrowser({
                       type="checkbox"
                       checked={checked}
                       onChange={() =>
-                        setSelectedCategories((prev) =>
+                        updateFilter(setSelectedCategories, (prev) =>
                           toggleValue(prev, category),
                         )
                       }
@@ -334,7 +376,7 @@ export function CatalogBrowser({
                     type="checkbox"
                     checked={checked}
                     onChange={() =>
-                      setSelectedAvailability((prev) =>
+                      updateFilter(setSelectedAvailability, (prev) =>
                         toggleValue(prev, status),
                       )
                     }
@@ -358,9 +400,10 @@ export function CatalogBrowser({
                   type="radio"
                   name={`price-range-${contextLabel}`}
                   checked={priceRange === range.key}
-                  onChange={() => setPriceRange(range.key)}
+                  onChange={() => updateFilter(setPriceRange, range.key)}
                 />
                 <span className={styles.optionLabel}>{range.label}</span>
+                <span className={styles.optionCount}>{priceCounts.get(range.key) ?? 0}</span>
               </label>
             </li>
           ))}
@@ -380,7 +423,7 @@ export function CatalogBrowser({
                       type="checkbox"
                       checked={checked}
                       onChange={() =>
-                        setSelectedMaterials((prev) =>
+                        updateFilter(setSelectedMaterials, (prev) =>
                           toggleValue(prev, material),
                         )
                       }
@@ -408,7 +451,7 @@ export function CatalogBrowser({
                       type="checkbox"
                       checked={checked}
                       onChange={() =>
-                        setSelectedColors((prev) => toggleValue(prev, color))
+                        updateFilter(setSelectedColors, (prev) => toggleValue(prev, color))
                       }
                     />
                     <span className={styles.optionLabel}>{color}</span>
@@ -428,7 +471,9 @@ export function CatalogBrowser({
       <div className={styles.toolbar}>
         <div className={styles.toolbarLeft}>
           <p className={styles.resultCount} aria-live="polite">
-            Showing {filteredProducts.length} of {products.length} pieces
+            {filteredProducts.length
+              ? `Showing ${rangeStart}–${rangeEnd} of ${filteredProducts.length} pieces`
+              : `No pieces found · ${products.length} total`}
           </p>
         </div>
 
@@ -441,10 +486,20 @@ export function CatalogBrowser({
               id={searchInputId}
               className={styles.searchInput}
               type="search"
-              placeholder="Search pieces or materials..."
+              placeholder="Search furniture, SKU, material..."
               value={searchQuery}
-              onChange={(event) => setSearchQuery(event.target.value)}
+              onChange={(event) => updateFilter(setSearchQuery, event.target.value)}
             />
+            {searchQuery ? (
+              <button
+                type="button"
+                className={styles.clearSearchButton}
+                onClick={() => updateFilter(setSearchQuery, "")}
+                aria-label="Clear search"
+              >
+                Clear
+              </button>
+            ) : null}
           </div>
 
           <button
@@ -465,7 +520,7 @@ export function CatalogBrowser({
               className={styles.sortSelect}
               value={sortBy}
               onChange={(event) =>
-                setSortBy(event.target.value as CatalogSortOption)
+                updateFilter(setSortBy, event.target.value as CatalogSortOption)
               }
             >
               {SORT_OPTIONS.map((option) => (
@@ -515,7 +570,7 @@ export function CatalogBrowser({
             <button
               type="button"
               className={styles.filterChip}
-              onClick={() => setSearchQuery("")}
+              onClick={() => updateFilter(setSearchQuery, "")}
             >
               Search: &ldquo;{searchQuery.trim()}&rdquo; ×
             </button>
@@ -527,7 +582,7 @@ export function CatalogBrowser({
               type="button"
               className={styles.filterChip}
               onClick={() =>
-                setSelectedCategories((prev) => toggleValue(prev, category))
+                updateFilter(setSelectedCategories, (prev) => toggleValue(prev, category))
               }
             >
               {category} ×
@@ -540,7 +595,7 @@ export function CatalogBrowser({
               type="button"
               className={styles.filterChip}
               onClick={() =>
-                setSelectedAvailability((prev) => toggleValue(prev, status))
+                updateFilter(setSelectedAvailability, (prev) => toggleValue(prev, status))
               }
             >
               {status} ×
@@ -551,7 +606,7 @@ export function CatalogBrowser({
             <button
               type="button"
               className={styles.filterChip}
-              onClick={() => setPriceRange("all")}
+              onClick={() => updateFilter(setPriceRange, "all")}
             >
               {PRICE_RANGES.find((r) => r.key === priceRange)?.label} ×
             </button>
@@ -563,7 +618,7 @@ export function CatalogBrowser({
               type="button"
               className={styles.filterChip}
               onClick={() =>
-                setSelectedMaterials((prev) => toggleValue(prev, material))
+                updateFilter(setSelectedMaterials, (prev) => toggleValue(prev, material))
               }
             >
               {material} ×
@@ -576,7 +631,7 @@ export function CatalogBrowser({
               type="button"
               className={styles.filterChip}
               onClick={() =>
-                setSelectedColors((prev) => toggleValue(prev, color))
+                updateFilter(setSelectedColors, (prev) => toggleValue(prev, color))
               }
             >
               {color} ×
@@ -613,7 +668,7 @@ export function CatalogBrowser({
         <div className={styles.resultsArea}>
           {filteredProducts.length > 0 ? (
             <div className={viewMode === "list" ? styles.list : styles.grid}>
-              {filteredProducts.map((product) => (
+              {pageProducts.map((product) => (
                 <ProductCard
                   key={product.id}
                   product={product}
@@ -644,6 +699,41 @@ export function CatalogBrowser({
               </button>
             </div>
           )}
+
+          {filteredProducts.length > 0 ? (
+            <nav className={styles.pagination} aria-label="Product pages">
+              <button
+                type="button"
+                className={styles.pageButton}
+                disabled={visiblePage === 1}
+                onClick={() => setCurrentPage((page) => Math.max(1, page - 1))}
+              >
+                Previous
+              </button>
+              <div className={styles.pageNumbers}>
+                {Array.from({ length: pageCount }, (_, index) => index + 1).map((page) => (
+                  <button
+                    type="button"
+                    key={page}
+                    className={`${styles.pageNumber} ${visiblePage === page ? styles.currentPage : ""}`}
+                    aria-current={visiblePage === page ? "page" : undefined}
+                    aria-label={`Page ${page}`}
+                    onClick={() => setCurrentPage(page)}
+                  >
+                    {page}
+                  </button>
+                ))}
+              </div>
+              <button
+                type="button"
+                className={styles.pageButton}
+                disabled={visiblePage === pageCount}
+                onClick={() => setCurrentPage((page) => Math.min(pageCount, page + 1))}
+              >
+                Next
+              </button>
+            </nav>
+          ) : null}
         </div>
       </div>
 

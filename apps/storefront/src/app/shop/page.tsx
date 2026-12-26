@@ -8,7 +8,7 @@ export const instant = false;
 export const metadata: Metadata = {
   title: "Shop Furniture | FORMA",
   description:
-    "Explore the full FORMA demonstration catalog of sofas, chairs, solid timber tables, bedroom furniture, storage, and objects.",
+    "Browse FORMA furniture by category, material, finish, availability, and price.",
 };
 
 export default async function ShopPage() {
@@ -19,13 +19,7 @@ export default async function ShopPage() {
     <main id="main-content" tabIndex={-1} className={styles.page}>
       <header className={styles.header}>
         <p className={styles.eyebrow}>Catalog</p>
-        <div className={styles.headerRow}>
-          <h1 className={styles.heading}>Shop all furniture</h1>
-          <p className={styles.description}>
-            Pieces crafted in solid American walnut, European oak, honed stone,
-            and natural textiles—demonstration catalog figures shown in ETB.
-          </p>
-        </div>
+        <h1 className={styles.heading}>Shop all furniture</h1>
       </header>
 
       <CatalogBrowser products={products} categories={categories} contextLabel="all furniture" />

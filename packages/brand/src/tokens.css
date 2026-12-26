@@ -1,16 +1,26 @@
 :root {
-  --forma-color-warm-ivory: #F5F2EC;
-  --forma-color-charcoal: #292723;
-  --forma-color-walnut: #765B46;
-  --forma-color-sand: #DCD3C5;
-  --forma-color-olive: #85866B;
-  --forma-color-terracotta: #B87558;
+  --forma-color-porcelain: #F8F9FB;
+  --forma-color-white: #FFFFFF;
+  --forma-color-deep-charcoal: #20242B;
+  --forma-color-cobalt: #2457D6;
+  --forma-color-soft-blue: #EAF0FF;
+  --forma-color-cool-grey: #EEF0F3;
+  --forma-color-slate-grey: #737B89;
+  --forma-color-border-grey: #DDE1E7;
+
+  /* Compatibility aliases keep existing storefront components on one palette. */
+  --forma-color-warm-ivory: var(--forma-color-porcelain);
+  --forma-color-charcoal: var(--forma-color-deep-charcoal);
+  --forma-color-walnut: var(--forma-color-cobalt);
+  --forma-color-sand: var(--forma-color-cool-grey);
+  --forma-color-olive: var(--forma-color-slate-grey);
+  --forma-color-terracotta: var(--forma-color-cobalt);
 
   --forma-text-primary: var(--forma-color-charcoal);
-  --forma-text-secondary: var(--forma-color-walnut);
+  --forma-text-secondary: var(--forma-color-slate-grey);
   --forma-surface-primary: var(--forma-color-warm-ivory);
   --forma-surface-muted: var(--forma-color-sand);
-  --forma-border-subtle: var(--forma-color-sand);
+  --forma-border-subtle: var(--forma-color-border-grey);
   --forma-font-editorial: var(--font-cormorant), Georgia, "Times New Roman", serif;
   --forma-font-ui: var(--font-manrope), Arial, Helvetica, sans-serif;
 }
@@ -58,7 +68,7 @@ a {
 }
 
 ::selection {
-  background: var(--forma-color-sand);
+  background: var(--forma-color-soft-blue);
   color: var(--forma-color-charcoal);
 }
 

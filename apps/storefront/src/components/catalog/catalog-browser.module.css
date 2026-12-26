@@ -3,13 +3,17 @@
 }
 
 .toolbar {
+  position: sticky;
+  top: var(--forma-header-height, 76px);
+  z-index: 20;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 1rem 1.75rem;
-  padding-bottom: 1.35rem;
-  border-bottom: 1px solid color-mix(in srgb, var(--forma-border-subtle) 80%, transparent);
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--forma-border-subtle);
+  background: var(--forma-color-porcelain, var(--forma-surface-primary));
 }
 
 .toolbarLeft {
@@ -32,13 +36,16 @@
 }
 
 .searchField {
+  position: relative;
+  display: flex;
+  align-items: center;
   min-width: 14rem;
 }
 
 .searchInput {
   width: 100%;
   min-height: 2.5rem;
-  padding: 0.4rem 0;
+  padding: 0.4rem 3.2rem 0.4rem 0;
   border: 0;
   border-bottom: 1px solid color-mix(in srgb, var(--forma-color-charcoal) 32%, transparent);
   border-radius: 0;
@@ -46,6 +53,18 @@
   color: var(--forma-color-charcoal);
   font-family: var(--forma-font-ui);
   font-size: 0.84rem;
+}
+
+.clearSearchButton {
+  position: absolute;
+  right: 0;
+  min-height: 2rem;
+  padding: 0.3rem 0.2rem 0.3rem 0.6rem;
+  border: 0;
+  background: transparent;
+  color: var(--forma-color-cobalt, var(--forma-color-walnut));
+  font-size: 0.72rem;
+  cursor: pointer;
 }
 
 .searchInput::placeholder {
@@ -131,13 +150,13 @@
 }
 
 .viewButtonActive {
-  background: var(--forma-color-charcoal);
-  color: var(--forma-color-warm-ivory);
+  background: var(--forma-color-cobalt, var(--forma-color-charcoal));
+  color: var(--forma-color-white, #fff);
 }
 
 .viewButtonActive:hover {
-  background: var(--forma-color-charcoal);
-  color: var(--forma-color-warm-ivory);
+  background: var(--forma-color-cobalt, var(--forma-color-charcoal));
+  color: var(--forma-color-white, #fff);
 }
 
 .viewButton:focus-visible {
@@ -149,10 +168,10 @@
   display: none;
   min-height: 2.5rem;
   padding: 0.5rem 1rem;
-  border: 1px solid var(--forma-color-charcoal);
+  border: 1px solid var(--forma-color-border-grey, var(--forma-color-charcoal));
   border-radius: 0;
-  background: transparent;
-  color: var(--forma-color-charcoal);
+  background: var(--forma-color-white, transparent);
+  color: var(--forma-color-deep-charcoal, var(--forma-color-charcoal));
   font-family: var(--forma-font-ui);
   font-size: 0.68rem;
   font-weight: 600;
@@ -211,13 +230,17 @@
   grid-template-columns: minmax(13.5rem, 16rem) minmax(0, 1fr);
   column-gap: clamp(2rem, 4vw, 4.25rem);
   row-gap: 2.5rem;
-  padding-top: clamp(2rem, 3.5vw, 3rem);
+  padding-top: clamp(1.4rem, 2.5vw, 2.25rem);
   align-items: start;
 }
 
 .sidebar {
   position: sticky;
-  top: calc(var(--forma-header-height, 88px) + 1.5rem);
+  top: calc(var(--forma-header-height, 88px) + 4.75rem);
+  max-height: calc(100dvh - var(--forma-header-height, 88px) - 5.75rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
   min-width: 0;
 }
 
@@ -314,6 +337,58 @@
   font-size: 0.76rem;
 }
 
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.55rem, 2vw, 1.5rem);
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--forma-border-subtle);
+}
+
+.pageNumbers {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem;
+}
+
+.pageButton,
+.pageNumber {
+  display: inline-grid;
+  min-width: 2.7rem;
+  min-height: 2.7rem;
+  place-items: center;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--forma-border-subtle);
+  background: var(--forma-color-white, #fff);
+  color: var(--forma-text-primary);
+  font-family: var(--forma-font-ui);
+  font-size: 0.76rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+}
+
+.pageButton:hover:not(:disabled),
+.pageNumber:hover {
+  border-color: var(--forma-color-cobalt, var(--forma-color-walnut));
+  color: var(--forma-color-cobalt, var(--forma-color-walnut));
+}
+
+.pageButton:disabled {
+  color: var(--forma-text-secondary);
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.currentPage {
+  border-color: var(--forma-color-cobalt, var(--forma-color-walnut));
+  background: var(--forma-color-cobalt, var(--forma-color-walnut));
+  color: var(--forma-color-white, #fff);
+}
+
 .resultsArea {
   min-width: 0;
 }
@@ -386,7 +461,8 @@
   flex-direction: column;
   width: min(24rem, 100vw);
   height: 100%;
-  background: var(--forma-surface-primary);
+  min-height: 0;
+  background: var(--forma-color-white, var(--forma-surface-primary));
   color: var(--forma-text-primary);
 }
 
@@ -414,6 +490,8 @@
 .drawerBody {
   flex: 1 1 auto;
   overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
   padding: 0.5rem 1.35rem 1.5rem;
 }
 
@@ -431,8 +509,8 @@
   min-height: 2.85rem;
   padding: 0.7rem 1.35rem;
   border: 0;
-  background: var(--forma-color-charcoal);
-  color: var(--forma-color-warm-ivory);
+  background: var(--forma-color-cobalt, var(--forma-color-charcoal));
+  color: var(--forma-color-white, var(--forma-color-warm-ivory));
   font-family: var(--forma-font-ui);
   font-size: 0.68rem;
   font-weight: 600;
@@ -473,6 +551,10 @@
     display: none;
   }
 
+  .toolbar {
+    top: 76px;
+  }
+
   .mobileFilterButton {
     display: inline-flex;
     align-items: center;
@@ -490,6 +572,8 @@
   .toolbar {
     flex-direction: column;
     align-items: stretch;
+    gap: 0.55rem;
+    padding-block: 0.55rem;
   }
 
   .toolbarControls {
@@ -502,6 +586,21 @@
   .searchField {
     grid-column: 1 / -1;
     min-width: 0;
+  }
+
+  .pagination {
+    gap: 0.35rem;
+  }
+
+  .pageButton,
+  .pageNumber {
+    min-width: 2.5rem;
+    min-height: 2.75rem;
+    padding-inline: 0.5rem;
+  }
+
+  .pageButton {
+    font-size: 0.68rem;
   }
 
   .sortField {

@@ -3,15 +3,14 @@
   width: 100%;
   max-width: 1800px;
   margin-inline: auto;
-  padding: 0 0 3.25rem;
+  padding-bottom: clamp(3.25rem, 7vw, 6rem);
   background: var(--forma-surface-primary);
 }
 
 .imageFrame {
   position: relative;
-  width: calc(100% - 1rem);
-  height: clamp(21rem, 65vw, 34rem);
-  margin-left: 1rem;
+  width: 100%;
+  height: clamp(29rem, 64svh, 44rem);
   overflow: hidden;
   background: var(--forma-surface-muted);
 }
@@ -19,28 +18,27 @@
 .image {
   object-fit: cover;
   object-position: center 58%;
-  transition: transform 800ms cubic-bezier(0.2, 0.65, 0.3, 1);
+  transition: transform 900ms cubic-bezier(0.2, 0.65, 0.3, 1);
 }
 
 .imageFrame:hover .image {
-  transform: scale(1.025);
+  transform: scale(1.018);
 }
 
 .copy {
   position: relative;
   z-index: 1;
-  width: calc(100% - 2rem);
-  max-width: 36rem;
-  margin: -2rem 1rem 0;
-  padding: 1.5rem clamp(1.25rem, 5vw, 2rem) 0;
+  width: min(100% - 2.5rem, 38rem);
+  margin: -4.75rem 1.25rem 0;
+  padding: 1.8rem 1.4rem 0;
   background: var(--forma-surface-primary);
 }
 
 .eyebrow {
-  margin: 0 0 0.85rem;
-  color: var(--forma-text-secondary);
+  margin: 0 0 0.8rem;
+  color: var(--forma-color-forest-green);
   font-family: var(--forma-font-ui);
-  font-size: 0.66rem;
+  font-size: 0.68rem;
   font-weight: 600;
   letter-spacing: 0.2em;
   line-height: 1.45;
@@ -48,14 +46,18 @@
 }
 
 .title {
-  max-width: 13ch;
+  max-width: 14ch;
   margin: 0;
   color: var(--forma-color-charcoal);
   font-family: var(--forma-font-editorial);
-  font-size: clamp(2.7rem, 10.5vw, 4.25rem);
+  font-size: clamp(2.85rem, 10vw, 4.35rem);
   font-weight: 400;
   letter-spacing: -0.045em;
-  line-height: 0.98;
+  line-height: 0.94;
+}
+
+.title span {
+  display: block;
 }
 
 .description {
@@ -68,9 +70,10 @@
 }
 
 .actions {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 0.35rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
   margin-top: 1.35rem;
 }
 
@@ -85,7 +88,7 @@
   font-family: var(--forma-font-ui);
   font-size: 0.68rem;
   font-weight: 600;
-  letter-spacing: 0.11em;
+  letter-spacing: 0.1em;
   text-align: center;
   text-decoration: none;
   text-transform: uppercase;
@@ -93,13 +96,13 @@
 }
 
 .primaryAction {
-  background: var(--forma-color-charcoal);
-  color: var(--forma-color-warm-ivory);
+  background: var(--forma-color-forest-green);
+  color: var(--forma-color-white);
 }
 
 .primaryAction:hover {
   transform: translateY(-1px);
-  background: var(--forma-color-walnut);
+  background: var(--forma-color-charcoal);
 }
 
 .secondaryAction {
@@ -127,70 +130,75 @@
 
 .primaryAction:focus-visible,
 .secondaryAction:focus-visible {
-  outline: 2px solid var(--forma-color-walnut);
+  outline: 2px solid var(--forma-color-forest-green);
   outline-offset: 4px;
 }
 
 @media (min-width: 60rem) {
   .hero {
-    min-height: clamp(680px, calc(100svh - 88px), 920px);
-    padding-block: 2.5rem 3rem;
+    min-height: min(54rem, calc(100svh - 88px));
+    padding: 1.5rem clamp(1.25rem, 4vw, 4.5rem) 2rem;
   }
 
   .imageFrame {
     position: absolute;
-    inset: 2.5rem 0 3rem auto;
-    width: 75%;
+    inset: 1.5rem clamp(1.25rem, 4vw, 4.5rem) 2rem auto;
+    width: 76%;
     height: auto;
   }
 
   .copy {
     position: absolute;
-    bottom: clamp(3rem, 8vh, 6rem);
+    bottom: clamp(3rem, 7vh, 5.5rem);
     left: clamp(2rem, 7vw, 8rem);
-    width: min(57vw, 760px);
-    max-width: none;
+    width: min(54vw, 700px);
     margin: 0;
-    padding: clamp(2rem, 4vw, 4rem);
+    padding: clamp(2rem, 3.8vw, 3.75rem);
   }
 
   .eyebrow {
-    margin-bottom: 1.15rem;
-    font-size: 0.69rem;
+    margin-bottom: 1rem;
   }
 
   .title {
     max-width: none;
-    font-size: clamp(4rem, 5.8vw, 5.5rem);
-    letter-spacing: -0.04em;
-    line-height: 0.94;
-  }
-
-  .title span {
-    display: block;
+    font-size: clamp(4.2rem, 6.2vw, 6.25rem);
+    letter-spacing: -0.045em;
   }
 
   .description {
-    max-width: 27rem;
     margin-top: 1.2rem;
     font-size: 0.98rem;
   }
 
   .actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.85rem 1.2rem;
-    margin-top: 1.7rem;
+    margin-top: 1.65rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .imageFrame {
+    height: clamp(26rem, 62svh, 34rem);
+  }
+
+  .copy {
+    width: calc(100% - 2.5rem);
+    padding-inline: 1rem;
+  }
+
+  .title {
+    font-size: clamp(2.8rem, 12vw, 4rem);
+  }
+
+  .actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.35rem;
   }
 
   .primaryAction,
   .secondaryAction {
-    min-height: 3.25rem;
-  }
-
-  .primaryAction {
-    white-space: nowrap;
+    width: 100%;
   }
 }
 

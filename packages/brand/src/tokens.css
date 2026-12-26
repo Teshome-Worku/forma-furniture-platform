@@ -1,26 +1,28 @@
 :root {
-  --forma-color-porcelain: #F8F9FB;
+  --forma-color-warm-ivory: #F5F1E9;
   --forma-color-white: #FFFFFF;
-  --forma-color-deep-charcoal: #20242B;
-  --forma-color-cobalt: #2457D6;
-  --forma-color-soft-blue: #EAF0FF;
-  --forma-color-cool-grey: #EEF0F3;
-  --forma-color-slate-grey: #737B89;
-  --forma-color-border-grey: #DDE1E7;
+  --forma-color-charcoal: #292923;
+  --forma-color-forest-green: #405447;
+  --forma-color-walnut: #80634B;
+  --forma-color-terracotta: #B8795B;
+  --forma-color-natural-stone: #DED7CA;
 
-  /* Compatibility aliases keep existing storefront components on one palette. */
-  --forma-color-warm-ivory: var(--forma-color-porcelain);
-  --forma-color-charcoal: var(--forma-color-deep-charcoal);
-  --forma-color-walnut: var(--forma-color-cobalt);
-  --forma-color-sand: var(--forma-color-cool-grey);
-  --forma-color-olive: var(--forma-color-slate-grey);
-  --forma-color-terracotta: var(--forma-color-cobalt);
+  /* Compatibility names keep existing components on the same identity. */
+  --forma-color-porcelain: var(--forma-color-warm-ivory);
+  --forma-color-deep-charcoal: var(--forma-color-charcoal);
+  --forma-color-cobalt: var(--forma-color-forest-green);
+  --forma-color-soft-blue: var(--forma-color-natural-stone);
+  --forma-color-cool-grey: var(--forma-color-natural-stone);
+  --forma-color-slate-grey: var(--forma-color-forest-green);
+  --forma-color-border-grey: var(--forma-color-natural-stone);
+  --forma-color-sand: var(--forma-color-natural-stone);
+  --forma-color-olive: var(--forma-color-forest-green);
 
   --forma-text-primary: var(--forma-color-charcoal);
-  --forma-text-secondary: var(--forma-color-slate-grey);
+  --forma-text-secondary: var(--forma-color-forest-green);
   --forma-surface-primary: var(--forma-color-warm-ivory);
   --forma-surface-muted: var(--forma-color-sand);
-  --forma-border-subtle: var(--forma-color-border-grey);
+  --forma-border-subtle: var(--forma-color-natural-stone);
   --forma-font-editorial: var(--font-cormorant), Georgia, "Times New Roman", serif;
   --forma-font-ui: var(--font-manrope), Arial, Helvetica, sans-serif;
 }

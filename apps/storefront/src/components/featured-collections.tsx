@@ -1,7 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
-import { getCollections } from "@/data/catalog.server";
+import type { Collection } from "@/types/catalog";
 import styles from "./featured-collections.module.css";
+
+type FeaturedCollectionsProps = {
+  collections: Collection[];
+};
 
 const slotClasses = ["item1", "item2", "item3", "item4"] as const;
 const desktopSizes = [
@@ -19,9 +23,8 @@ function ArrowUpRightIcon() {
   );
 }
 
-export async function FeaturedCollections() {
-  const collections = await getCollections();
-
+export function FeaturedCollections({ collections }: FeaturedCollectionsProps) {
+  if (collections.length === 0) return null;
   return (
     <section className={styles.section} aria-labelledby="collections-title">
       <div className={styles.inner}>

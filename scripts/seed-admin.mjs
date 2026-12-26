@@ -1,6 +1,4 @@
 import { resolve } from "node:path";
-import { emitKeypressEvents } from "node:readline";
-import { createInterface } from "node:readline/promises";
 import nextEnv from "@next/env";
 import { createClient } from "@supabase/supabase-js";
 
@@ -8,41 +6,9 @@ nextEnv.loadEnvConfig(resolve(process.cwd(), "apps/admin"));
 
 const supabaseUrl = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
 const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-
-function readHidden(prompt) {
-  if (!process.stdin.isTTY || typeof process.stdin.setRawMode !== "function") {
-    throw new Error("A VS Code terminal is required to securely enter the hidden password.");
-  }
-
-  return new Promise((resolvePrompt, rejectPrompt) => {
-    const previousRawMode = process.stdin.isRaw;
-    process.stdout.write(prompt);
-    emitKeypressEvents(process.stdin);
-    process.stdin.setRawMode(true);
-    process.stdin.resume();
-    let value = "";
-
-    const cleanup = () => {
-      process.stdin.off("keypress", onKeypress);
-      process.stdin.setRawMode(previousRawMode ?? false);
-      process.stdout.write("\n");
-    };
-    const onKeypress = (character, key = {}) => {
-      if (key.ctrl && key.name === "c") {
-        cleanup();
-        rejectPrompt(new Error("Setup cancelled."));
-      } else if (key.name === "return" || key.name === "enter") {
-        cleanup();
-        resolvePrompt(value);
-      } else if (key.name === "backspace") {
-        value = value.slice(0, -1);
-      } else if (!key.ctrl && !key.meta && character) {
-        value += character;
-      }
-    };
-    process.stdin.on("keypress", onKeypress);
-  });
-}
+const fullName = process.env.FORMA_ADMIN_NAME?.trim();
+const email = process.env.FORMA_ADMIN_EMAIL?.trim().toLowerCase();
+const password = process.env.FORMA_ADMIN_PASSWORD;
 
 async function listUsers(supabase) {
   const users = [];
@@ -59,33 +25,43 @@ async function main() {
     const missing = [
       ["SUPABASE_URL (or NEXT_PUBLIC_SUPABASE_URL)", supabaseUrl],
       ["SUPABASE_SERVICE_ROLE_KEY", serviceRoleKey],
+      ["FORMA_ADMIN_NAME", fullName],
+      ["FORMA_ADMIN_EMAIL", email],
+      ["FORMA_ADMIN_PASSWORD", password],
     ].filter(([, value]) => !value).map(([name]) => name);
     if (missing.length) {
       console.error(`Missing local environment variable(s): ${missing.join(", ")}`);
       process.exitCode = 1;
     } else {
-      console.log("Required local Supabase environment variables are available. Values were not displayed.");
+      console.log("All required local admin seed variables are available. Values were not displayed.");
     }
     return;
   }
 
-  if (!supabaseUrl || !serviceRoleKey) {
-    console.error("Configure SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in apps/admin/.env.local, then rerun this command. Do not paste either value into chat.");
+  const missing = [
+    ["SUPABASE_URL (or NEXT_PUBLIC_SUPABASE_URL)", supabaseUrl],
+    ["SUPABASE_SERVICE_ROLE_KEY", serviceRoleKey],
+    ["FORMA_ADMIN_NAME", fullName],
+    ["FORMA_ADMIN_EMAIL", email],
+    ["FORMA_ADMIN_PASSWORD", password],
+  ].filter(([, value]) => !value).map(([name]) => name);
+  if (missing.length) {
+    console.error(`Configure required variables in apps/admin/.env.local: ${missing.join(", ")}. No Supabase API calls were made.`);
+    process.exitCode = 1;
+    return;
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    console.error("FORMA_ADMIN_EMAIL must be a valid email address. No Supabase API calls were made.");
+    process.exitCode = 1;
+    return;
+  }
+  if (password.length < 8) {
+    console.error("FORMA_ADMIN_PASSWORD must contain at least 8 characters. No Supabase API calls were made.");
     process.exitCode = 1;
     return;
   }
 
-  const prompt = createInterface({ input: process.stdin, output: process.stdout });
-  const ask = (question) => prompt.question(question);
   try {
-    const fullName = (await ask("Full name: ")).trim();
-    const email = (await ask("Email address: ")).trim().toLowerCase();
-    prompt.close();
-    if (!fullName) throw new Error("Full name is required.");
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error("Enter a valid email address.");
-    const password = await readHidden("Password (hidden): ");
-    if (password.length < 8) throw new Error("Password must be at least 8 characters.");
-
     const supabase = createClient(supabaseUrl, serviceRoleKey, {
       auth: { autoRefreshToken: false, persistSession: false },
     });
@@ -94,6 +70,7 @@ async function main() {
 
     if (user) {
       const { data, error } = await supabase.auth.admin.updateUserById(user.id, {
+        password,
         user_metadata: { ...user.user_metadata, full_name: fullName },
       });
       if (error || !data.user) {
@@ -102,7 +79,7 @@ async function main() {
         return;
       }
       user = data.user;
-      console.log("An Auth account already exists for this address. Its password was left unchanged; the full name was updated.");
+      console.log("An Auth account already exists. Its password and full name were updated.");
     } else {
       const { data, error } = await supabase.auth.admin.createUser({
         email,
@@ -131,8 +108,6 @@ async function main() {
   } catch (error) {
     console.error(error instanceof Error ? error.message : "Administrator setup failed.");
     process.exitCode = 1;
-  } finally {
-    prompt.close();
   }
 }
 

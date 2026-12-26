@@ -50,7 +50,7 @@ npx supabase db reset
 
 ## First FORMA administrator
 
-The `admin_memberships` migration must be applied before using the admin application. To create or reuse the first administrator from the repository, run this command in a VS Code terminal:
+The `admin_memberships` and `grant_admin_membership_seed` migrations must both be applied before using the admin setup command. The latter grants INSERT only to Supabase's trusted `service_role`; client RLS policies remain unchanged. To create or reuse the first administrator from the repository, run this command in a VS Code terminal:
 
 ```bash
 npm run seed:admin

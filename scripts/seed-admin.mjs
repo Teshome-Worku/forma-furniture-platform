@@ -100,7 +100,12 @@ async function main() {
       { onConflict: "user_id", ignoreDuplicates: true },
     );
     if (membershipError) {
-      console.error("The Auth account is present, but administrator membership assignment failed. Verify the applied admin_memberships migration and service-role access.");
+      const diagnostic = [membershipError.code, membershipError.message]
+        .filter(Boolean)
+        .join(": ");
+      console.error(
+        `The Auth account is present, but administrator membership assignment failed${diagnostic ? ` (${diagnostic})` : "."}`,
+      );
       process.exitCode = 1;
       return;
     }

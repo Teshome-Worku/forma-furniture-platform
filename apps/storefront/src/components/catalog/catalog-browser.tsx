@@ -494,7 +494,7 @@ export function CatalogBrowser({
               <button
                 type="button"
                 className={styles.clearSearchButton}
-                onClick={() => updateFilter(setSearchQuery, "")}
+                onClick={() => updateFilter<string>(setSearchQuery, "")}
                 aria-label="Clear search"
               >
                 Clear
@@ -570,7 +570,7 @@ export function CatalogBrowser({
             <button
               type="button"
               className={styles.filterChip}
-              onClick={() => updateFilter(setSearchQuery, "")}
+              onClick={() => updateFilter<string>(setSearchQuery, "")}
             >
               Search: &ldquo;{searchQuery.trim()}&rdquo; ×
             </button>
@@ -606,7 +606,7 @@ export function CatalogBrowser({
             <button
               type="button"
               className={styles.filterChip}
-              onClick={() => updateFilter(setPriceRange, "all")}
+              onClick={() => updateFilter<PriceRangeKey>(setPriceRange, "all")}
             >
               {PRICE_RANGES.find((r) => r.key === priceRange)?.label} ×
             </button>

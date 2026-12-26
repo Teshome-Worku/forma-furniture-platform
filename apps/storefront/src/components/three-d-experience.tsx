@@ -1,6 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { Product } from "@/types/catalog";
 import styles from "./three-d-experience.module.css";
+
+type ThreeDExperienceProps = {
+  product: Product & { model3D: NonNullable<Product["model3D"]> };
+};
 
 function ArrowRightIcon() {
   return (
@@ -10,7 +15,7 @@ function ArrowRightIcon() {
   );
 }
 
-export function ThreeDExperience() {
+export function ThreeDExperience({ product }: ThreeDExperienceProps) {
   return (
     <section
       className={styles.section}
@@ -19,33 +24,38 @@ export function ThreeDExperience() {
       <div className={styles.inner}>
         <div className={styles.layout}>
           <div className={styles.copy}>
-            <p className={styles.eyebrow}>Beyond the image</p>
+            <p className={styles.eyebrow}>A closer look · Selected in 3D</p>
             <h2 className={styles.heading} id="three-d-experience-title">
-              See furniture from a different perspective.
+              {product.name}, from every angle.
             </h2>
             <p className={styles.description}>
-              Explore the details, materials, and forms of thoughtfully designed
-              furniture through an immersive digital experience.
+              Rotate and inspect this supported furniture model to explore its
+              form and proportions in an interactive view.
             </p>
             <div className={styles.actions}>
-              <Link className={styles.cta} href="/3d-experience">
-                Explore the 3D experience
+              <Link className={styles.cta} href={`/3d-experience/${product.slug}`}>
+                Inspect this piece in 3D
                 <ArrowRightIcon />
               </Link>
             </div>
           </div>
 
-          <figure className={styles.media}>
+          <Link
+            className={styles.media}
+            href={`/3d-experience/${product.slug}`}
+            aria-label={`Open ${product.name} interactive 3D view`}
+          >
             <div className={styles.imageFrame}>
               <Image
                 className={styles.image}
-                src="/images/experience/beyond-the-image.jpg"
-                alt="Three-quarter architectural studio view of a solid walnut and ivory bouclé lounge chair alongside a travertine plinth holding walnut, linen, olive wool, and stone material samples."
+                src={product.image}
+                alt={product.imageAlt}
                 fill
                 sizes="(max-width: 640px) 92vw, (max-width: 959px) 90vw, 52vw"
               />
+              <span className={styles.mediaLabel}>Interactive 3D available</span>
             </div>
-          </figure>
+          </Link>
         </div>
       </div>
     </section>

@@ -58,7 +58,6 @@ export function FeaturedFurniture({ products }: FeaturedFurnitureProps) {
                       src={product.image}
                       alt={product.imageAlt}
                       fill
-                      priority={index === 0}
                       sizes="(max-width: 640px) 92vw, (max-width: 1023px) 46vw, 42vw"
                     />
                   </Link>

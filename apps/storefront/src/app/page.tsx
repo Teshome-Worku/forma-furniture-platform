@@ -21,6 +21,7 @@ export default async function Home() {
   const threeDProduct = threeDProducts[0];
   const featuredProducts = products
     .filter((product) => product.featured && product.id !== threeDProduct?.id)
+    .sort((a, b) => b.releasedOrder - a.releasedOrder)
     .slice(0, 4);
   const shownProductIds = new Set([
     ...featuredProducts.map((product) => product.id),
@@ -28,6 +29,7 @@ export default async function Home() {
   ]);
   const newArrivals = products
     .filter((product) => product.newArrival && !shownProductIds.has(product.id))
+    .sort((a, b) => b.releasedOrder - a.releasedOrder)
     .slice(0, 4);
 
   return (
@@ -39,7 +41,7 @@ export default async function Home() {
             src="/images/forma-living-room.jpg"
             alt="A sunlit contemporary living room with a linen sofa, natural wood furniture, and tall windows."
             fill
-            priority
+            preload
             sizes="100vw"
           />
         </div>

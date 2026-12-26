@@ -28,7 +28,7 @@
 .copy {
   position: relative;
   z-index: 1;
-  width: min(100% - 2.5rem, 38rem);
+  width: min(calc(100% - 2.5rem), 38rem);
   margin: -4.75rem 1.25rem 0;
   padding: 1.8rem 1.4rem 0;
   background: var(--forma-surface-primary);

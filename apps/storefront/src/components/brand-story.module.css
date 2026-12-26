@@ -2,27 +2,20 @@
   width: 100%;
   max-width: 1800px;
   margin-inline: auto;
-  padding: 0 clamp(1.25rem, 6.2vw, 7rem) clamp(5rem, 9vw, 8.5rem);
+  padding: 0 clamp(1.25rem, 6.2vw, 7rem) clamp(4.5rem, 8vw, 7rem);
   background: var(--forma-surface-primary);
-  color: var(--forma-text-primary);
 }
 
 .inner {
-  padding-top: clamp(3.75rem, 6.5vw, 6.25rem);
-  border-top: 1px solid color-mix(in srgb, var(--forma-border-subtle) 80%, transparent);
-}
-
-.layout {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: clamp(1.5rem, 3vw, 3.25rem);
-  row-gap: clamp(2rem, 4vw, 3rem);
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
   align-items: center;
+  gap: clamp(2rem, 7vw, 8rem);
+  padding-top: clamp(3.25rem, 6vw, 5.75rem);
+  border-top: 1px solid var(--forma-border-subtle);
 }
 
 .media {
-  grid-column: 1 / span 5;
-  grid-row: 1;
   min-width: 0;
   margin: 0;
 }
@@ -30,31 +23,27 @@
 .imageFrame {
   position: relative;
   width: 100%;
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 5 / 4;
   overflow: hidden;
   background: var(--forma-surface-muted);
 }
 
 .image {
   object-fit: cover;
-  object-position: center 54%;
+  object-position: center 55%;
 }
 
 .copy {
-  grid-column: 7 / span 5;
-  grid-row: 1;
-  min-width: 0;
-  max-width: 31rem;
+  max-width: 33rem;
 }
 
 .eyebrow {
-  margin: 0 0 0.95rem;
-  color: var(--forma-text-secondary);
+  margin: 0 0 0.9rem;
+  color: var(--forma-color-forest-green);
   font-family: var(--forma-font-ui);
-  font-size: 0.68rem;
+  font-size: 0.67rem;
   font-weight: 600;
-  letter-spacing: 0.2em;
-  line-height: 1.4;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
 }
 
@@ -62,112 +51,95 @@
   margin: 0;
   color: var(--forma-color-charcoal);
   font-family: var(--forma-font-editorial);
-  font-size: clamp(2.45rem, 3.9vw, 3.75rem);
+  font-size: clamp(3rem, 5vw, 5.25rem);
   font-weight: 400;
-  letter-spacing: -0.03em;
-  line-height: 1.04;
-}
-
-.headingLine {
-  display: block;
+  letter-spacing: -0.04em;
+  line-height: 0.97;
 }
 
 .description {
-  max-width: 28rem;
-  margin: 1.35rem 0 0;
+  max-width: 27rem;
+  margin: 1.1rem 0 0;
   color: var(--forma-text-secondary);
   font-family: var(--forma-font-ui);
-  font-size: clamp(0.92rem, 1.06vw, 1rem);
+  font-size: 0.96rem;
   line-height: 1.75;
 }
 
-.actions {
-  margin-top: clamp(1.75rem, 2.8vw, 2.4rem);
-}
-
-.ctaPlaceholder {
+.cta {
   display: inline-flex;
+  min-height: 3.1rem;
   align-items: center;
-  padding: 0 0 0.35rem;
-  border: 0;
-  border-bottom: 1px solid var(--forma-border-subtle);
-  background: transparent;
-  color: var(--forma-text-secondary);
+  gap: 0.65rem;
+  margin-top: 1.4rem;
+  color: var(--forma-color-forest-green);
   font-family: var(--forma-font-ui);
-  font-size: 0.69rem;
+  font-size: 0.68rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
-  line-height: 1.2;
+  letter-spacing: 0.1em;
+  text-decoration: none;
   text-transform: uppercase;
-  white-space: nowrap;
-  cursor: default;
 }
 
-.statusNote {
-  margin: 0.55rem 0 0;
-  color: var(--forma-text-secondary);
-  font-family: var(--forma-font-ui);
-  font-size: 0.8rem;
-  line-height: 1.5;
+.cta svg {
+  width: 1rem;
+  height: 1rem;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.4;
+  transition: transform 180ms ease;
 }
 
-/* Tablet: clean single-column editorial stack */
+.cta:hover svg {
+  transform: translateX(3px);
+}
+
+.cta:focus-visible {
+  outline: 2px solid var(--forma-color-forest-green);
+  outline-offset: 4px;
+}
+
 @media (max-width: 959px) {
   .section {
     padding-inline: clamp(1.25rem, 4.5vw, 3rem);
   }
 
-  .layout {
+  .inner {
     grid-template-columns: minmax(0, 1fr);
-    row-gap: 2.25rem;
-  }
-
-  .copy,
-  .media {
-    grid-column: 1;
-    grid-row: auto;
+    gap: 2rem;
   }
 
   .copy {
-    max-width: 34rem;
-  }
-
-  .imageFrame {
-    aspect-ratio: 4 / 5;
+    max-width: 40rem;
   }
 }
 
-/* Mobile */
 @media (max-width: 640px) {
   .section {
-    padding: 0 1.25rem 4.25rem;
+    padding: 0 1.25rem 4rem;
   }
 
   .inner {
     padding-top: 2.75rem;
-  }
-
-  .eyebrow {
-    margin-bottom: 0.65rem;
+    gap: 1.7rem;
   }
 
   .heading {
-    font-size: clamp(2.15rem, 9.5vw, 2.85rem);
-  }
-
-  .description {
-    margin-top: 0.95rem;
-    font-size: 0.92rem;
-    line-height: 1.7;
-  }
-
-  .actions {
-    margin-top: 1.45rem;
+    font-size: clamp(2.6rem, 11vw, 3.55rem);
   }
 
   .imageFrame {
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 4 / 3;
   }
 }
 
-/* Reduced motion handled cleanly */
+@media (prefers-reduced-motion: reduce) {
+  .cta svg {
+    transition: none;
+  }
+
+  .cta:hover svg {
+    transform: none;
+  }
+}

@@ -1,0 +1,95 @@
+.section {
+  width: calc(100% - clamp(2.5rem, 12.4vw, 14rem));
+  max-width: 1660px;
+  margin: 0 auto clamp(3rem, 6vw, 5.5rem);
+  padding: clamp(2.5rem, 6vw, 5.5rem) clamp(1.5rem, 6vw, 6rem);
+  background: var(--forma-color-forest-green);
+  color: var(--forma-color-white);
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0 0 0.8rem;
+  color: color-mix(in srgb, var(--forma-color-white) 78%, transparent);
+  font-family: var(--forma-font-ui);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.heading {
+  max-width: 15ch;
+  margin: 0 auto;
+  font-family: var(--forma-font-editorial);
+  font-size: clamp(2.8rem, 6vw, 5.4rem);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 0.98;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem 1.5rem;
+  margin-top: 1.6rem;
+}
+
+.primary,
+.secondary {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.2rem;
+  font-family: var(--forma-font-ui);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color 180ms ease, background-color 180ms ease;
+}
+
+.primary {
+  background: var(--forma-color-white);
+  color: var(--forma-color-forest-green);
+}
+
+.primary:hover {
+  background: var(--forma-color-warm-ivory);
+  color: var(--forma-color-charcoal);
+}
+
+.secondary {
+  border-bottom: 1px solid color-mix(in srgb, var(--forma-color-white) 60%, transparent);
+  color: var(--forma-color-white);
+}
+
+.secondary:hover {
+  color: var(--forma-color-natural-stone);
+}
+
+.primary:focus-visible,
+.secondary:focus-visible {
+  outline: 2px solid var(--forma-color-white);
+  outline-offset: 4px;
+}
+
+@media (max-width: 640px) {
+  .section {
+    width: calc(100% - 2.5rem);
+    margin-bottom: 1.5rem;
+    padding: 2.5rem 1.25rem;
+    text-align: left;
+  }
+
+  .heading {
+    font-size: clamp(2.7rem, 12vw, 3.8rem);
+  }
+
+  .actions {
+    justify-content: flex-start;
+  }
+}

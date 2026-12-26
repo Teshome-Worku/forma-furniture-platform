@@ -56,7 +56,7 @@ The `admin_memberships` migration must be applied before using the admin applica
 npm run seed:admin
 ```
 
-The script reads `SUPABASE_URL` (or the existing `NEXT_PUBLIC_SUPABASE_URL`) and `SUPABASE_SERVICE_ROLE_KEY` from `apps/admin/.env.local` in memory. It interactively asks for full name, email, and a hidden password. A new user is created with confirmed email and the supplied full name in user metadata; an existing matching account is reused without changing its password or profile. In either case the Auth UUID is idempotently inserted into `public.admin_users`. It never prints addresses, user IDs, passwords, or keys.
+Before running it, configure `FORMA_ADMIN_NAME`, `FORMA_ADMIN_EMAIL`, and `FORMA_ADMIN_PASSWORD` in `apps/admin/.env.local`, alongside `SUPABASE_SERVICE_ROLE_KEY` and `SUPABASE_URL` (or the existing `NEXT_PUBLIC_SUPABASE_URL`). The script loads those values in memory. A new user is created with confirmed email and the supplied full name in user metadata; an existing matching account has its password and full name updated. In either case the Auth UUID is idempotently inserted into `public.admin_users`. It never prints addresses, user IDs, passwords, or keys.
 
 Alternatively, from the Supabase SQL Editor using a trusted project-owner session, locate the registered account and insert its UUID into the protected allowlist:
 

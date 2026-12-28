@@ -3,7 +3,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState, type KeyboardEvent, type TouchEvent } from "react";
-import { formatCatalogPrice } from "@/data/products";
 import type { Product } from "@/types/catalog";
 import styles from "./home-hero-carousel.module.css";
 
@@ -11,13 +10,12 @@ type HomeHeroCarouselProps = {
   products: (Product & { heroImage: string })[];
 };
 
-function ArrowIcon({ direction }: { direction: "previous" | "next" }) {
+function ArrowIcon() {
   return (
     <svg
       viewBox="0 0 20 20"
       fill="none"
       aria-hidden="true"
-      className={direction === "previous" ? styles.arrowPrevious : undefined}
     >
       <path d="M3.5 10h12m-5-5 5 5-5 5" />
     </svg>
@@ -46,7 +44,7 @@ export function HomeHeroCarousel({ products }: HomeHeroCarouselProps) {
               </Link>
               <Link className={styles.secondaryAction} href="/3d-experience">
                 Explore 3D
-                <ArrowIcon direction="next" />
+                <ArrowIcon />
               </Link>
             </div>
           </div>
@@ -131,54 +129,10 @@ export function HomeHeroCarousel({ products }: HomeHeroCarouselProps) {
             </Link>
             <Link className={styles.secondaryAction} href="/3d-experience">
               Explore 3D
-              <ArrowIcon direction="next" />
+              <ArrowIcon />
             </Link>
           </div>
         </div>
-
-        <aside className={styles.productSelector} aria-label="Current featured product">
-          <Link className={styles.productPreview} href={`/shop/${product.slug}`}>
-            <div className={styles.thumbnailFrame}>
-              <Image
-                src={product.heroImage}
-                alt=""
-                aria-hidden="true"
-                fill
-                sizes="88px"
-                className={styles.thumbnail}
-              />
-            </div>
-            <span className={styles.productCopy}>
-              <span className={styles.productLabel}>Featured piece</span>
-              <span className={styles.productName}>{product.name}</span>
-              <span className={styles.productPrice}>{formatCatalogPrice(product.price)}</span>
-            </span>
-          </Link>
-
-          {products.length > 1 ? (
-            <div className={styles.controls} aria-label="Featured product controls">
-              <button
-                type="button"
-                className={styles.controlButton}
-                aria-label={`Previous featured product: ${products[previousIndex].name}`}
-                onClick={() => showProduct(previousIndex)}
-              >
-                <ArrowIcon direction="previous" />
-              </button>
-              <span className={styles.counter} aria-live="off">
-                {String(activeIndex + 1).padStart(2, "0")} / {String(products.length).padStart(2, "0")}
-              </span>
-              <button
-                type="button"
-                className={styles.controlButton}
-                aria-label={`Next featured product: ${products[nextIndex].name}`}
-                onClick={() => showProduct(nextIndex)}
-              >
-                <ArrowIcon direction="next" />
-              </button>
-            </div>
-          ) : null}
-        </aside>
 
         {products.length > 1 ? (
           <div className={styles.pagination} role="group" aria-label="Choose a featured product">

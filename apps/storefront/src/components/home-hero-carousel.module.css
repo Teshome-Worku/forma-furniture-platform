@@ -76,31 +76,6 @@
   animation: product-arrive 300ms ease both;
 }
 
-.materialNote {
-  position: absolute;
-  z-index: 1;
-  right: 3%;
-  bottom: 30%;
-  display: flex;
-  max-width: 15rem;
-  align-items: center;
-  gap: 0.5rem;
-  color: var(--forma-color-forest-green);
-  font-family: var(--forma-font-ui);
-  font-size: 0.65rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  pointer-events: none;
-}
-
-.noteRule {
-  width: 1.5rem;
-  height: 1px;
-  flex: 0 0 auto;
-  background: var(--forma-color-forest-green);
-}
-
 .intro {
   position: absolute;
   z-index: 3;
@@ -398,6 +373,9 @@
 
   .productStage {
     position: relative;
+    right: auto;
+    bottom: auto;
+    left: auto;
     order: 2;
     width: 100%;
     height: clamp(19rem, 82vw, 26rem);
@@ -408,18 +386,6 @@
   .mainProductImage {
     object-position: center bottom;
     scale: 1.5;
-  }
-
-  .materialNote {
-    right: 0.1rem;
-    bottom: 0.35rem;
-    max-width: 10rem;
-    font-size: 0.53rem;
-    letter-spacing: 0.06em;
-  }
-
-  .noteRule {
-    width: 0.9rem;
   }
 
   .intro {

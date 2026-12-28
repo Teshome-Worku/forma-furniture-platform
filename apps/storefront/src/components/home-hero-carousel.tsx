@@ -118,10 +118,6 @@ export function HomeHeroCarousel({ products }: HomeHeroCarouselProps) {
               sizes="(max-width: 640px) 100vw, (max-width: 1023px) 78vw, 62vw"
             />
           </Link>
-          <span className={styles.materialNote}>
-            <span className={styles.noteRule} aria-hidden="true" />
-            {product.material}
-          </span>
         </div>
 
         <div className={styles.intro}>

@@ -20,6 +20,10 @@ The four Featured Furniture studio product visuals below are bespoke, AI-generat
 - `products/walnut-coffee-table.jpg` — `864×1152` (3:4), minimalist solid American walnut coffee table with softly rounded beveled top and four slab legs.
 - `products/minimal-dining-chair.jpg` — `864×1152` (3:4), minimal solid walnut dining chair with curved steam-bent backrest and woven natural sand paper-cord seat.
 
+## Homepage hero
+
+- `hero/Isolated Walnut Frame Lounge Chair.png` — user-provided transparent furniture image used with the sculpted lounge chair catalog record.
+
 ## 3D Experience
 
 The 3D Experience visual below is a bespoke, AI-generated editorial studio photograph created specifically for FORMA (consistent Earth & Material palette and natural daylight direction, owned by the project for storefront use):

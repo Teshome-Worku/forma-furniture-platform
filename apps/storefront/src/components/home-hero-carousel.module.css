@@ -1,0 +1,501 @@
+.hero {
+  width: 100%;
+  max-width: 1800px;
+  margin-inline: auto;
+  padding: 0 clamp(0.75rem, 2.4vw, 2.5rem) clamp(2rem, 4vw, 3.5rem);
+  background: var(--forma-color-warm-ivory);
+}
+
+.stage {
+  position: relative;
+  min-height: clamp(40rem, calc(100svh - 88px), 55rem);
+  overflow: hidden;
+  background: var(--forma-color-warm-ivory);
+}
+
+.eyebrow {
+  margin: 0 0 0.6rem;
+  color: var(--forma-color-forest-green);
+  font-family: var(--forma-font-ui);
+  font-size: 0.67rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.headline {
+  position: absolute;
+  z-index: 2;
+  top: clamp(1.4rem, 3.8vw, 3.2rem);
+  right: 1rem;
+  left: 1rem;
+  margin: 0;
+  color: var(--forma-color-charcoal);
+  font-family: var(--forma-font-editorial);
+  font-size: clamp(4.2rem, 10.7vw, 9.3rem);
+  font-weight: 400;
+  letter-spacing: -0.075em;
+  line-height: 0.78;
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.headline span {
+  color: var(--forma-color-forest-green);
+}
+
+.productStage {
+  position: absolute;
+  z-index: 1;
+  right: auto;
+  bottom: 0.75rem;
+  left: 50%;
+  width: min(75%, 940px);
+  height: calc(100% - 5.75rem);
+  transform: translateX(-50%);
+}
+
+.mainProductLink {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+}
+
+.mainProductLink:focus-visible {
+  outline: 2px solid var(--forma-color-forest-green);
+  outline-offset: -4px;
+}
+
+.mainProductImage {
+  object-fit: contain;
+  object-position: center bottom;
+  scale: 1.3;
+  transform-origin: center bottom;
+  animation: product-arrive 300ms ease both;
+}
+
+.materialNote {
+  position: absolute;
+  z-index: 1;
+  right: 3%;
+  bottom: 30%;
+  display: flex;
+  max-width: 15rem;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--forma-color-forest-green);
+  font-family: var(--forma-font-ui);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.noteRule {
+  width: 1.5rem;
+  height: 1px;
+  flex: 0 0 auto;
+  background: var(--forma-color-forest-green);
+}
+
+.intro {
+  position: absolute;
+  z-index: 3;
+  bottom: clamp(2.5rem, 6vh, 4.25rem);
+  left: clamp(1.5rem, 5vw, 5rem);
+  width: min(19rem, 24%);
+}
+
+.introText {
+  max-width: 18rem;
+  margin: 0;
+  color: var(--forma-color-charcoal);
+  font-family: var(--forma-font-ui);
+  font-size: 0.86rem;
+  line-height: 1.65;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.9rem;
+  margin-top: 1rem;
+}
+
+.primaryAction,
+.secondaryAction {
+  display: inline-flex;
+  min-height: 2.85rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.65rem 0.85rem;
+  font-family: var(--forma-font-ui);
+  font-size: 0.61rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.primaryAction {
+  background: var(--forma-color-forest-green);
+  color: var(--forma-color-white);
+}
+
+.primaryAction:hover {
+  background: var(--forma-color-charcoal);
+}
+
+.secondaryAction {
+  color: var(--forma-color-charcoal);
+}
+
+.secondaryAction:hover {
+  color: var(--forma-color-walnut);
+}
+
+.secondaryAction svg,
+.controlButton svg {
+  width: 1rem;
+  height: 1rem;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.4;
+}
+
+.primaryAction:focus-visible,
+.secondaryAction:focus-visible,
+.productPreview:focus-visible,
+.controlButton:focus-visible,
+.paginationButton:focus-visible {
+  outline: 2px solid var(--forma-color-forest-green);
+  outline-offset: 3px;
+}
+
+.productSelector {
+  position: absolute;
+  z-index: 3;
+  right: clamp(1.5rem, 5vw, 5rem);
+  bottom: clamp(2.5rem, 6vh, 4.25rem);
+  width: min(18rem, 24%);
+  padding-top: 0.7rem;
+  border-top: 1px solid color-mix(in srgb, var(--forma-color-forest-green) 42%, transparent);
+}
+
+.productPreview {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.75rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.thumbnailFrame {
+  position: relative;
+  width: 4.5rem;
+  height: 5rem;
+  overflow: hidden;
+  background: var(--forma-color-warm-ivory);
+}
+
+.thumbnail {
+  object-fit: contain;
+  object-position: center;
+}
+
+.productCopy {
+  display: grid;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.productLabel {
+  color: var(--forma-color-forest-green);
+  font-family: var(--forma-font-ui);
+  font-size: 0.56rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.productName {
+  overflow: hidden;
+  color: var(--forma-color-charcoal);
+  font-family: var(--forma-font-editorial);
+  font-size: 1.35rem;
+  line-height: 1.05;
+  text-overflow: ellipsis;
+}
+
+.productPrice {
+  color: var(--forma-color-charcoal);
+  font-family: var(--forma-font-ui);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.55rem;
+}
+
+.controlButton {
+  display: grid;
+  width: 2.6rem;
+  height: 2.6rem;
+  place-items: center;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--forma-color-forest-green) 40%, transparent);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--forma-color-forest-green);
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.controlButton:hover {
+  background: var(--forma-color-forest-green);
+  color: var(--forma-color-white);
+}
+
+.arrowPrevious {
+  transform: rotate(180deg);
+}
+
+.counter {
+  color: var(--forma-text-secondary);
+  font-family: var(--forma-font-ui);
+  font-size: 0.62rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+}
+
+.pagination {
+  position: absolute;
+  z-index: 3;
+  bottom: 1rem;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  transform: translateX(-50%);
+}
+
+.paginationButton {
+  width: 1.35rem;
+  height: 1.35rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.paginationButton::after {
+  display: block;
+  width: 0.4rem;
+  height: 0.4rem;
+  margin: auto;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--forma-color-forest-green) 38%, transparent);
+  content: "";
+}
+
+.paginationActive::after {
+  background: var(--forma-color-forest-green);
+}
+
+@keyframes product-arrive {
+  from {
+    opacity: 0.65;
+    translate: 0 0.5rem;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@media (max-width: 959px) {
+  .hero {
+    padding-inline: 1rem;
+  }
+
+  .stage {
+    min-height: clamp(43rem, calc(100svh - 76px), 54rem);
+  }
+
+  .headline {
+    top: 3rem;
+    font-size: clamp(5rem, 11.5vw, 7rem);
+  }
+
+  .productStage {
+    width: 86%;
+    height: calc(100% - 8rem);
+  }
+
+  .intro {
+    bottom: 3.5rem;
+    left: 2rem;
+    width: min(14rem, 25%);
+  }
+
+  .productSelector {
+    right: 2rem;
+    bottom: 3.5rem;
+    width: min(14rem, 25%);
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    padding: 0 0.75rem 1.25rem;
+  }
+
+  .stage {
+    display: flex;
+    min-height: 0;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 1.5rem 1rem 1.25rem;
+  }
+
+  .eyebrow,
+  .headline,
+  .intro,
+  .productSelector,
+  .pagination {
+    position: static;
+  }
+
+  .eyebrow {
+    font-size: 0.6rem;
+    letter-spacing: 0.16em;
+  }
+
+  .headline {
+    order: 1;
+    margin: 0;
+    font-size: clamp(3.35rem, 14vw, 5.25rem);
+    line-height: 0.82;
+    text-align: left;
+    white-space: normal;
+  }
+
+  .headline span {
+    display: block;
+  }
+
+  .productStage {
+    position: relative;
+    order: 2;
+    width: 100%;
+    height: clamp(19rem, 82vw, 26rem);
+    margin-top: 0.25rem;
+    transform: none;
+  }
+
+  .mainProductImage {
+    object-position: center bottom;
+    scale: 1.5;
+  }
+
+  .materialNote {
+    right: 0.1rem;
+    bottom: 0.35rem;
+    max-width: 10rem;
+    font-size: 0.53rem;
+    letter-spacing: 0.06em;
+  }
+
+  .noteRule {
+    width: 0.9rem;
+  }
+
+  .intro {
+    order: 3;
+    width: 100%;
+    margin-top: 0.5rem;
+  }
+
+  .introText {
+    max-width: 24rem;
+    font-size: 0.82rem;
+  }
+
+  .actions {
+    gap: 0.2rem 0.65rem;
+    margin-top: 0.7rem;
+  }
+
+  .primaryAction,
+  .secondaryAction {
+    min-height: 2.9rem;
+    font-size: 0.58rem;
+  }
+
+  .productSelector {
+    order: 4;
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-top: 0.8rem;
+  }
+
+  .productPreview {
+    grid-template-columns: 3.7rem minmax(0, 1fr);
+    gap: 0.6rem;
+  }
+
+  .thumbnailFrame {
+    width: 3.7rem;
+    height: 4rem;
+  }
+
+  .productName {
+    font-size: 1.15rem;
+  }
+
+  .controls {
+    flex: 0 0 auto;
+    gap: 0.25rem;
+    margin-top: 0;
+  }
+
+  .controlButton {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .counter {
+    display: none;
+  }
+
+  .pagination {
+    order: 5;
+    align-self: center;
+    margin-top: 0.65rem;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mainProductImage,
+  .controlButton,
+  .secondaryAction svg {
+    animation: none;
+    transition: none;
+  }
+}

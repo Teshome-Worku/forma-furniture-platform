@@ -34,7 +34,9 @@ export default async function ProtectedAdminLayout({ children }: { children: Rea
         <header className={styles.header}>
           <div>
             <p className={styles.headerLabel}>Admin workspace</p>
-            <p className={styles.email}>{admin.email}</p>
+            <Link className={styles.email} href="/profile" style={{ textDecoration: "none" }}>
+              {admin.email}
+            </Link>
           </div>
           <form action={signOutAction}>
             <button className={styles.signOut} type="submit">

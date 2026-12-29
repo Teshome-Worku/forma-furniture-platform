@@ -9,6 +9,7 @@ const NAV_ITEMS = [
   { label: "Products", href: "/products", icon: "box" },
   { label: "Collections", href: "/collections", icon: "layers" },
   { label: "Categories", href: "/categories", icon: "tag" },
+  { label: "Profile", href: "/profile", icon: "user" },
 ] as const;
 
 function NavIcon({ name }: { name: (typeof NAV_ITEMS)[number]["icon"] }) {
@@ -41,6 +42,13 @@ function NavIcon({ name }: { name: (typeof NAV_ITEMS)[number]["icon"] }) {
         <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
           <path d="M3.5 10.5V4.5a1 1 0 0 1 1-1h6l6 6-7 7-6-6Z" />
           <circle cx="7.25" cy="7.25" r="1" />
+        </svg>
+      );
+    case "user":
+      return (
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <circle cx="10" cy="6.75" r="3" />
+          <path d="M4 16.5c.8-2.9 3.1-4.5 6-4.5s5.2 1.6 6 4.5" />
         </svg>
       );
   }

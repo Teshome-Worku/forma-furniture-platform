@@ -16,6 +16,10 @@ export default async function ProfilePage() {
     typeof user?.user_metadata?.full_name === "string"
       ? user.user_metadata.full_name
       : "";
+  const avatarUrl =
+    typeof user?.user_metadata?.avatar_url === "string"
+      ? user.user_metadata.avatar_url
+      : null;
 
   return (
     <section aria-labelledby="profile-title">
@@ -26,13 +30,14 @@ export default async function ProfilePage() {
             Profile
           </h1>
           <p className={ui.subtitle}>
-            Manage your administrator display name and password.
+            Manage your profile picture, display name, and password.
           </p>
         </div>
       </header>
 
       <ProfileManager
         initialName={fullName}
+        initialAvatarUrl={avatarUrl}
         email={admin.email}
         createdAt={user?.created_at ?? null}
         lastSignInAt={user?.last_sign_in_at ?? null}

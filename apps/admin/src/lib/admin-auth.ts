@@ -15,7 +15,10 @@ export async function getAdminIdentity() {
     .maybeSingle();
 
   if (membershipError || !membership) return null;
-  return { id: user.id, email: user.email ?? "Administrator" };
+  const meta = (user.user_metadata ?? {}) as Record<string, unknown>;
+  const fullName = typeof meta.full_name === "string" ? meta.full_name : "";
+  const avatarUrl = typeof meta.avatar_url === "string" ? meta.avatar_url : null;
+  return { id: user.id, email: user.email ?? "Administrator", fullName, avatarUrl };
 }
 
 export async function requireAdmin() {
@@ -29,5 +32,8 @@ export async function requireAdmin() {
     .eq("user_id", user.id)
     .maybeSingle();
   if (membershipError || !membership) redirect("/unauthorized");
-  return { id: user.id, email: user.email ?? "Administrator" };
+  const meta = (user.user_metadata ?? {}) as Record<string, unknown>;
+  const fullName = typeof meta.full_name === "string" ? meta.full_name : "";
+  const avatarUrl = typeof meta.avatar_url === "string" ? meta.avatar_url : null;
+  return { id: user.id, email: user.email ?? "Administrator", fullName, avatarUrl };
 }

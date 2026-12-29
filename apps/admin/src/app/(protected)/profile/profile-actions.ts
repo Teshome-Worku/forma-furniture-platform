@@ -45,7 +45,69 @@ export async function updateProfileNameAction(
 
   revalidatePath("/profile");
   revalidatePath("/dashboard");
+  revalidatePath("/", "layout");
   return { ok: true, message: "Display name updated." };
+}
+
+export async function updateProfileAvatarAction(
+  avatarUrl: string | null,
+): Promise<ProfileActionResult> {
+  const admin = await requireAdmin();
+
+  if (avatarUrl !== null) {
+    const cleanUrl = avatarUrl.trim();
+    if (!/^https?:\/\//i.test(cleanUrl)) {
+      return { ok: false, error: "Invalid profile picture URL." };
+    }
+  }
+
+  const service = createAdminServiceClient();
+  const { data: existing, error: fetchError } = await service.auth.admin.getUserById(
+    admin.id,
+  );
+  if (fetchError || !existing.user) {
+    return { ok: false, error: "Unable to load your account details." };
+  }
+
+  const previousUrl =
+    typeof existing.user.user_metadata?.avatar_url === "string"
+      ? existing.user.user_metadata.avatar_url
+      : null;
+
+  const nextMetadata = { ...existing.user.user_metadata };
+  if (avatarUrl) {
+    nextMetadata.avatar_url = avatarUrl.trim();
+  } else {
+    delete nextMetadata.avatar_url;
+  }
+
+  const { error } = await service.auth.admin.updateUserById(admin.id, {
+    user_metadata: nextMetadata,
+  });
+
+  if (error) {
+    return { ok: false, error: error.message || "Could not update profile picture." };
+  }
+
+  // Best-effort cleanup of the previous avatar file in Supabase Storage.
+  if (previousUrl && previousUrl !== avatarUrl) {
+    const marker = "/storage/v1/object/public/catalog-images/";
+    const markerIdx = previousUrl.indexOf(marker);
+    if (markerIdx !== -1) {
+      const storagePath = previousUrl.slice(markerIdx + marker.length).split("?")[0];
+      if (storagePath.startsWith("avatars/")) {
+        await service.storage.from("catalog-images").remove([storagePath]);
+      }
+    }
+  }
+
+  revalidatePath("/profile");
+  revalidatePath("/dashboard");
+  revalidatePath("/", "layout");
+  return {
+    ok: true,
+    message: avatarUrl ? "Profile picture updated." : "Profile picture removed.",
+  };
 }
 
 export async function changePasswordAction(input: {

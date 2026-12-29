@@ -27,7 +27,12 @@ export async function POST(request: Request) {
 
   const file = formData.get("file");
   const rawFolder = String(formData.get("folder") ?? "products");
-  const folder = rawFolder === "collections" ? "collections" : "products";
+  const folder =
+    rawFolder === "collections"
+      ? "collections"
+      : rawFolder === "avatars"
+        ? "avatars"
+        : "products";
 
   if (!(file instanceof File)) {
     return NextResponse.json({ error: "No image file provided." }, { status: 400 });

@@ -1,15 +1,18 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState, useTransition, type FormEvent } from "react";
+import { useRef, useState, useTransition, type FormEvent } from "react";
+import { ConfirmModal } from "@/components/confirm-modal";
 import ui from "../admin-ui.module.css";
 import {
   changePasswordAction,
+  updateProfileAvatarAction,
   updateProfileNameAction,
 } from "./profile-actions";
 
 type ProfileManagerProps = {
   initialName: string;
+  initialAvatarUrl: string | null;
   email: string;
   createdAt: string | null;
   lastSignInAt: string | null;
@@ -39,13 +42,24 @@ function getInitials(name: string, email: string): string {
 
 export function ProfileManager({
   initialName,
+  initialAvatarUrl,
   email,
   createdAt,
   lastSignInAt,
 }: ProfileManagerProps) {
   const router = useRouter();
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const [isPendingName, startNameTransition] = useTransition();
   const [isPendingPw, startPwTransition] = useTransition();
+  const [isPendingAvatar, startAvatarTransition] = useTransition();
+  const [isUploadingAvatar, setIsUploadingAvatar] = useState(false);
+  const [confirmRemoveOpen, setConfirmRemoveOpen] = useState(false);
+
+  const [avatarUrl, setAvatarUrl] = useState<string | null>(initialAvatarUrl);
+  const [avatarFeedback, setAvatarFeedback] = useState<{
+    type: "ok" | "err";
+    text: string;
+  } | null>(null);
 
   const [fullName, setFullName] = useState(initialName);
   const [nameFeedback, setNameFeedback] = useState<{
@@ -61,6 +75,83 @@ export function ProfileManager({
     type: "ok" | "err";
     text: string;
   } | null>(null);
+
+  const avatarBusy = isUploadingAvatar || isPendingAvatar;
+
+  async function handleAvatarSelect(file: File | undefined) {
+    if (!file) return;
+    setAvatarFeedback(null);
+    setIsUploadingAvatar(true);
+
+    try {
+      const formData = new FormData();
+      formData.append("file", file);
+      formData.append("folder", "avatars");
+
+      const response = await fetch("/api/upload", {
+        method: "POST",
+        body: formData,
+      });
+      const payload = (await response.json().catch(() => ({}))) as {
+        url?: string;
+        error?: string;
+      };
+
+      if (!response.ok || !payload.url) {
+        throw new Error(payload.error || "Could not upload profile picture.");
+      }
+
+      const uploadedUrl = payload.url;
+      startAvatarTransition(async () => {
+        const res = await updateProfileAvatarAction(uploadedUrl);
+        if (!res.ok) {
+          setAvatarFeedback({
+            type: "err",
+            text: res.error || "Could not save profile picture.",
+          });
+        } else {
+          setAvatarUrl(uploadedUrl);
+          setAvatarFeedback({
+            type: "ok",
+            text: res.message || "Profile picture updated.",
+          });
+          router.refresh();
+        }
+      });
+    } catch (err) {
+      setAvatarFeedback({
+        type: "err",
+        text:
+          err instanceof Error
+            ? err.message
+            : "Could not upload profile picture.",
+      });
+    } finally {
+      setIsUploadingAvatar(false);
+      if (fileInputRef.current) fileInputRef.current.value = "";
+    }
+  }
+
+  function handleAvatarRemove() {
+    setAvatarFeedback(null);
+    startAvatarTransition(async () => {
+      const res = await updateProfileAvatarAction(null);
+      setConfirmRemoveOpen(false);
+      if (!res.ok) {
+        setAvatarFeedback({
+          type: "err",
+          text: res.error || "Could not remove profile picture.",
+        });
+      } else {
+        setAvatarUrl(null);
+        setAvatarFeedback({
+          type: "ok",
+          text: res.message || "Profile picture removed.",
+        });
+        router.refresh();
+      }
+    });
+  }
 
   function handleNameSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -102,59 +193,143 @@ export function ProfileManager({
   return (
     <div className={ui.stack}>
       <section className={ui.card} aria-label="Account summary">
+        {avatarFeedback ? (
+          <div
+            className={
+              avatarFeedback.type === "err" ? ui.alertBanner : ui.successBanner
+            }
+            role={avatarFeedback.type === "err" ? "alert" : "status"}
+          >
+            {avatarFeedback.text}
+          </div>
+        ) : null}
+
         <div
           style={{
             display: "flex",
             flexWrap: "wrap",
             alignItems: "center",
-            gap: "1.15rem",
+            justifyContent: "space-between",
+            gap: "1.25rem",
           }}
         >
           <div
-            aria-hidden="true"
             style={{
-              display: "grid",
-              width: "3.75rem",
-              height: "3.75rem",
-              flexShrink: 0,
-              placeItems: "center",
-              borderRadius: "999px",
-              background: "#dde8e1",
-              color: "#2b4233",
-              fontFamily: "var(--forma-font-editorial)",
-              fontSize: "1.55rem",
-              fontWeight: 600,
+              display: "flex",
+              flexWrap: "wrap",
+              alignItems: "center",
+              gap: "1.15rem",
+              minWidth: 0,
+              flex: "1 1 16rem",
             }}
           >
-            {getInitials(fullName, email)}
+            {avatarUrl ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={avatarUrl}
+                alt={fullName.trim() || email}
+                style={{
+                  width: "4.75rem",
+                  height: "4.75rem",
+                  flexShrink: 0,
+                  borderRadius: "999px",
+                  objectFit: "cover",
+                  border: "2px solid #dde8e1",
+                }}
+              />
+            ) : (
+              <div
+                aria-hidden="true"
+                style={{
+                  display: "grid",
+                  width: "4.75rem",
+                  height: "4.75rem",
+                  flexShrink: 0,
+                  placeItems: "center",
+                  borderRadius: "999px",
+                  background: "#dde8e1",
+                  color: "#2b4233",
+                  fontFamily: "var(--forma-font-editorial)",
+                  fontSize: "1.75rem",
+                  fontWeight: 600,
+                }}
+              >
+                {getInitials(fullName, email)}
+              </div>
+            )}
+
+            <div style={{ minWidth: 0 }}>
+              <div
+                style={{
+                  display: "flex",
+                  flexWrap: "wrap",
+                  alignItems: "center",
+                  gap: "0.55rem",
+                }}
+              >
+                <h2 className={ui.cardTitle} style={{ fontSize: "1.55rem" }}>
+                  {fullName.trim() || "Administrator"}
+                </h2>
+                <span className={`${ui.pill} ${ui.pillGreen}`}>
+                  Administrator
+                </span>
+              </div>
+              <p
+                className={ui.productMeta}
+                style={{ marginTop: "0.25rem", fontSize: "0.84rem" }}
+              >
+                {email}
+              </p>
+              <p
+                className={ui.productMeta}
+                style={{ marginTop: "0.3rem", fontSize: "0.74rem" }}
+              >
+                JPG, PNG, WebP, or AVIF · Max 10 MB
+              </p>
+            </div>
           </div>
 
-          <div style={{ minWidth: 0, flex: "1 1 14rem" }}>
-            <div
-              style={{
-                display: "flex",
-                flexWrap: "wrap",
-                alignItems: "center",
-                gap: "0.55rem",
-              }}
+          <div className={ui.headerActions}>
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept="image/jpeg,image/png,image/webp,image/avif"
+              hidden
+              disabled={avatarBusy}
+              onChange={(e) => void handleAvatarSelect(e.target.files?.[0])}
+            />
+            <button
+              type="button"
+              className={ui.primaryBtn}
+              disabled={avatarBusy}
+              onClick={() => fileInputRef.current?.click()}
             >
-              <h2 className={ui.cardTitle} style={{ fontSize: "1.5rem" }}>
-                {fullName.trim() || "Administrator"}
-              </h2>
-              <span className={`${ui.pill} ${ui.pillGreen}`}>Administrator</span>
-            </div>
-            <p className={ui.productMeta} style={{ marginTop: "0.25rem", fontSize: "0.84rem" }}>
-              {email}
-            </p>
+              {avatarBusy
+                ? "Updating…"
+                : avatarUrl
+                  ? "Replace photo"
+                  : "Upload photo"}
+            </button>
+            {avatarUrl ? (
+              <button
+                type="button"
+                className={ui.dangerBtn}
+                disabled={avatarBusy}
+                onClick={() => setConfirmRemoveOpen(true)}
+              >
+                Remove
+              </button>
+            ) : null}
           </div>
         </div>
 
         <div
           className={ui.formGrid}
           style={{
-            marginTop: "1.25rem",
+            marginTop: "1.35rem",
             paddingTop: "1rem",
-            borderTop: "1px solid color-mix(in srgb, var(--forma-border-subtle) 75%, transparent)",
+            borderTop:
+              "1px solid color-mix(in srgb, var(--forma-border-subtle) 75%, transparent)",
           }}
         >
           <div>
@@ -229,7 +404,8 @@ export function ProfileManager({
           <div>
             <h2 className={ui.cardTitle}>Change password</h2>
             <p className={ui.productMeta}>
-              Confirm your current password before setting a new one (minimum 8 characters).
+              Confirm your current password before setting a new one (minimum 8
+              characters).
             </p>
           </div>
           <button
@@ -243,7 +419,9 @@ export function ProfileManager({
 
         {pwFeedback ? (
           <div
-            className={pwFeedback.type === "err" ? ui.alertBanner : ui.successBanner}
+            className={
+              pwFeedback.type === "err" ? ui.alertBanner : ui.successBanner
+            }
             role={pwFeedback.type === "err" ? "alert" : "status"}
           >
             {pwFeedback.text}
@@ -300,6 +478,16 @@ export function ProfileManager({
           </button>
         </div>
       </form>
+
+      <ConfirmModal
+        open={confirmRemoveOpen}
+        title="Remove profile picture?"
+        description="Your profile will switch back to displaying your initials across the admin workspace."
+        confirmLabel="Remove photo"
+        pending={isPendingAvatar}
+        onCancel={() => setConfirmRemoveOpen(false)}
+        onConfirm={handleAvatarRemove}
+      />
     </div>
   );
 }

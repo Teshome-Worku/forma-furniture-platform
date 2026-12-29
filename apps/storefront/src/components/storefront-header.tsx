@@ -9,7 +9,7 @@ const navigation = [
   { label: "Shop", href: "/shop" },
   { label: "Collections", href: "/collections" },
   { label: "3D Experience", href: "/3d-experience" },
-  { label: "About", href: "/#brand-story-title" },
+  { label: "About", href: "/about" },
 ];
 
 export function StorefrontHeader() {

@@ -26,8 +26,8 @@ const footerColumns: FooterColumn[] = [
   {
     heading: "About",
     links: [
-      { label: "Our Philosophy", href: "/#brand-story-title" },
-      { label: "About FORMA" },
+      { label: "Our Philosophy", href: "/about#philosophy" },
+      { label: "About FORMA", href: "/about" },
       { label: "Contact" },
     ],
   },

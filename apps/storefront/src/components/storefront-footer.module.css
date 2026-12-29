@@ -1,15 +1,15 @@
 .footer {
   width: 100%;
-  background: var(--forma-surface-primary);
+  background: #efebe3;
   color: var(--forma-text-primary);
-  border-top: 1px solid color-mix(in srgb, var(--forma-border-subtle) 85%, transparent);
+  border-top: 1px solid color-mix(in srgb, var(--forma-border-subtle) 90%, transparent);
 }
 
 .inner {
   width: 100%;
   max-width: 1800px;
   margin-inline: auto;
-  padding: clamp(3.75rem, 6.5vw, 6rem) clamp(1.25rem, 6.2vw, 7rem) clamp(2rem, 3.5vw, 3rem);
+  padding: clamp(4rem, 6.5vw, 5.75rem) clamp(1.25rem, 6.2vw, 7rem) clamp(2rem, 3vw, 2.75rem);
 }
 
 .top {
@@ -29,7 +29,7 @@
   display: inline-block;
   color: var(--forma-color-charcoal);
   font-family: var(--forma-font-editorial);
-  font-size: 1.9rem;
+  font-size: 2rem;
   font-weight: 500;
   letter-spacing: 0.19em;
   line-height: 1;
@@ -38,11 +38,11 @@
 }
 
 .wordmark:hover {
-  color: var(--forma-color-walnut);
+  color: var(--forma-color-forest-green);
 }
 
 .brandDescription {
-  max-width: 17.5rem;
+  max-width: 18rem;
   margin: 1.1rem 0 0;
   color: var(--forma-text-secondary);
   font-family: var(--forma-font-ui);
@@ -51,10 +51,10 @@
 }
 
 .navigation {
-  grid-column: 5 / span 4;
+  grid-column: 4 / span 5;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  column-gap: clamp(1rem, 2vw, 2rem);
+  column-gap: clamp(1rem, 2.2vw, 2.25rem);
   row-gap: 2rem;
   min-width: 0;
 }
@@ -65,18 +65,18 @@
 
 .columnHeading {
   margin: 0 0 1rem;
-  color: var(--forma-text-secondary);
+  color: var(--forma-color-forest-green);
   font-family: var(--forma-font-ui);
-  font-size: 0.66rem;
-  font-weight: 600;
-  letter-spacing: 0.18em;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
   line-height: 1.4;
   text-transform: uppercase;
 }
 
 .linkList {
   display: grid;
-  gap: 0.62rem;
+  gap: 0.65rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -86,7 +86,7 @@
 .placeholderLink {
   display: inline-block;
   font-family: var(--forma-font-ui);
-  font-size: 0.86rem;
+  font-size: 0.88rem;
   line-height: 1.5;
   text-decoration: none;
 }
@@ -97,7 +97,7 @@
 }
 
 .link:hover {
-  color: var(--forma-color-walnut);
+  color: var(--forma-color-forest-green);
 }
 
 .placeholderLink {
@@ -110,57 +110,60 @@
   min-width: 0;
   justify-self: end;
   width: 100%;
-  max-width: 24rem;
+  max-width: 25rem;
+  padding: clamp(1.35rem, 2vw, 1.75rem);
+  border: 1px solid color-mix(in srgb, var(--forma-border-subtle) 95%, transparent);
+  border-radius: 0.85rem;
+  background: #fbfaf7;
 }
 
 .newsletterHeading {
   margin: 0;
   color: var(--forma-color-charcoal);
   font-family: var(--forma-font-editorial);
-  font-size: clamp(1.55rem, 2vw, 1.85rem);
+  font-size: clamp(1.5rem, 1.9vw, 1.8rem);
   font-weight: 500;
   letter-spacing: -0.015em;
   line-height: 1.15;
 }
 
 .newsletterDescription {
-  margin: 0.65rem 0 0;
+  margin: 0.55rem 0 0;
   color: var(--forma-text-secondary);
   font-family: var(--forma-font-ui);
-  font-size: 0.86rem;
-  line-height: 1.65;
+  font-size: 0.85rem;
+  line-height: 1.6;
 }
 
 .newsletterFormWrapper {
-  margin-top: 1.35rem;
+  margin-top: 1.2rem;
 }
 
 .newsletterForm {
   display: flex;
   align-items: stretch;
-  gap: 0.75rem;
+  gap: 0.6rem;
 }
 
 .newsletterFeedback {
   margin: 0.65rem 0 0;
   color: var(--forma-text-secondary);
   font-family: var(--forma-font-ui);
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   line-height: 1.5;
 }
 
 .newsletterInput {
   flex: 1 1 auto;
   min-width: 0;
-  min-height: 2.85rem;
-  padding: 0.5rem 0;
-  border: 0;
-  border-bottom: 1px solid color-mix(in srgb, var(--forma-color-charcoal) 32%, transparent);
-  border-radius: 0;
-  background: transparent;
+  min-height: 2.8rem;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid color-mix(in srgb, var(--forma-border-subtle) 95%, transparent);
+  border-radius: 0.45rem;
+  background: var(--forma-color-white);
   color: var(--forma-color-charcoal);
   font-family: var(--forma-font-ui);
-  font-size: 0.86rem;
+  font-size: 0.85rem;
   transition: border-color 180ms ease;
 }
 
@@ -171,36 +174,35 @@
 
 .newsletterInput:focus-visible {
   outline: none;
-  border-bottom-color: var(--forma-color-walnut);
+  border-color: var(--forma-color-forest-green);
 }
 
 .newsletterButton {
   flex: 0 0 auto;
-  min-height: 2.85rem;
-  padding: 0.65rem 1.25rem;
-  border: 1px solid var(--forma-color-charcoal);
-  border-radius: 0;
-  background: var(--forma-color-charcoal);
-  color: var(--forma-color-warm-ivory);
+  min-height: 2.8rem;
+  padding: 0.65rem 1.2rem;
+  border: 0;
+  border-radius: 0.45rem;
+  background: var(--forma-color-forest-green);
+  color: var(--forma-color-white);
   font-family: var(--forma-font-ui);
-  font-size: 0.66rem;
+  font-size: 0.68rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.1em;
   line-height: 1;
   text-transform: uppercase;
   cursor: pointer;
-  transition: background-color 180ms ease, border-color 180ms ease;
+  transition: background-color 180ms ease;
 }
 
 .newsletterButton:hover {
-  border-color: var(--forma-color-walnut);
-  background: var(--forma-color-walnut);
+  background: var(--forma-color-charcoal);
 }
 
 .wordmark:focus-visible,
 .link:focus-visible,
 .newsletterButton:focus-visible {
-  outline: 2px solid var(--forma-color-walnut);
+  outline: 2px solid var(--forma-color-forest-green);
   outline-offset: 4px;
 }
 
@@ -220,9 +222,9 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem 2rem;
-  margin-top: clamp(3rem, 5.5vw, 4.75rem);
-  padding-top: 1.65rem;
-  border-top: 1px solid color-mix(in srgb, var(--forma-border-subtle) 72%, transparent);
+  margin-top: clamp(3rem, 5vw, 4.25rem);
+  padding-top: 1.5rem;
+  border-top: 1px solid color-mix(in srgb, var(--forma-color-charcoal) 12%, transparent);
 }
 
 .copyright,
@@ -230,7 +232,7 @@
   margin: 0;
   color: var(--forma-text-secondary);
   font-family: var(--forma-font-ui);
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   line-height: 1.5;
 }
 
@@ -256,7 +258,7 @@
 
   .navigation {
     grid-column: 1 / span 12;
-    padding-top: 0.5rem;
+    padding-top: 0.25rem;
   }
 }
 
@@ -285,9 +287,13 @@
     row-gap: 1.75rem;
   }
 
+  .newsletter {
+    padding: 1.25rem;
+  }
+
   .newsletterForm {
     flex-direction: column;
-    gap: 0.85rem;
+    gap: 0.7rem;
   }
 
   .newsletterButton {
@@ -298,8 +304,8 @@
     flex-direction: column;
     align-items: flex-start;
     gap: 0.4rem;
-    margin-top: 2.5rem;
-    padding-top: 1.35rem;
+    margin-top: 2.25rem;
+    padding-top: 1.25rem;
   }
 }
 

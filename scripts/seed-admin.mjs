@@ -71,6 +71,7 @@ async function main() {
     if (user) {
       const { data, error } = await supabase.auth.admin.updateUserById(user.id, {
         password,
+        email_confirm: true,
         user_metadata: { ...user.user_metadata, full_name: fullName },
       });
       if (error || !data.user) {

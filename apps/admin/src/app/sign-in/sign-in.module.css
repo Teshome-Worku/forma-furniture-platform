@@ -3,25 +3,135 @@
   min-height: 100vh;
   place-items: center;
   padding: 2rem 1.25rem;
-  background: radial-gradient(ellipse at 82% 8%, rgb(220 211 197 / 38%), transparent 38%), var(--forma-surface-primary);
+  background:
+    radial-gradient(ellipse at 82% 8%, color-mix(in srgb, var(--forma-color-sand) 45%, transparent), transparent 44%),
+    var(--forma-surface-primary);
 }
 
 .panel {
-  width: min(100%, 27rem);
-  padding: clamp(2rem, 7vw, 3.5rem);
-  border: 1px solid rgb(118 91 70 / 14%);
-  background: rgb(255 255 255 / 54%);
+  width: min(100%, 28rem);
+  padding: clamp(2.1rem, 6vw, 3.25rem);
+  border: 1px solid color-mix(in srgb, var(--forma-border-subtle) 92%, transparent);
+  border-radius: 1rem;
+  background: #fbfaf7;
 }
 
-.wordmark { display: inline-block; color: var(--forma-text-primary); font-family: var(--forma-font-editorial); font-size: 2.3rem; letter-spacing: .12em; }
-.eyebrow { margin: 2.75rem 0 .65rem; color: var(--forma-color-walnut); font-size: .7rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
-.heading { margin: 0; font-size: clamp(2.6rem, 10vw, 3.4rem); font-weight: 400; letter-spacing: -.035em; }
-.intro { margin: .75rem 0 2rem; color: var(--forma-text-secondary); font-size: .9rem; }
-.form { display: grid; gap: .65rem; }
-.label { margin-top: .55rem; font-size: .76rem; font-weight: 600; }
-.input { min-height: 3rem; border: 1px solid var(--forma-border-subtle); border-radius: 0; background: #fffdfa; padding: .7rem .85rem; color: var(--forma-text-primary); outline-color: var(--forma-color-walnut); }
-.submit { min-height: 3.15rem; margin-top: .75rem; border: 0; background: var(--forma-color-charcoal); color: var(--forma-color-warm-ivory); font-size: .82rem; font-weight: 600; cursor: pointer; transition: background .2s ease; }
-.submit:hover:not(:disabled) { background: var(--forma-color-walnut); }
-.submit:disabled { cursor: wait; opacity: .68; }
-.error { margin: .3rem 0 0; color: #9a412e; font-size: .82rem; }
-.securityNote { margin: 1.5rem 0 0; color: var(--forma-text-secondary); font-size: .72rem; line-height: 1.6; }
+.wordmark {
+  display: inline-block;
+  color: var(--forma-color-charcoal);
+  font-family: var(--forma-font-editorial);
+  font-size: 2.2rem;
+  letter-spacing: 0.14em;
+  line-height: 1;
+}
+
+.eyebrow {
+  margin: 2.25rem 0 0.55rem;
+  color: var(--forma-color-forest-green);
+  font-family: var(--forma-font-ui);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.heading {
+  margin: 0;
+  color: var(--forma-color-charcoal);
+  font-family: var(--forma-font-editorial);
+  font-size: clamp(2.4rem, 7vw, 3.2rem);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.intro {
+  margin: 0.7rem 0 1.85rem;
+  color: var(--forma-text-secondary);
+  font-family: var(--forma-font-ui);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.form {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.label {
+  margin-top: 0.55rem;
+  color: var(--forma-color-charcoal);
+  font-family: var(--forma-font-ui);
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.input {
+  min-height: 3rem;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid color-mix(in srgb, var(--forma-border-subtle) 95%, transparent);
+  border-radius: 0.5rem;
+  background: var(--forma-color-white);
+  color: var(--forma-color-charcoal);
+  font-family: var(--forma-font-ui);
+  font-size: 0.9rem;
+  transition: border-color 180ms ease;
+}
+
+.input:focus-visible {
+  outline: none;
+  border-color: var(--forma-color-forest-green);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--forma-color-forest-green) 14%, transparent);
+}
+
+.submit {
+  min-height: 3.1rem;
+  margin-top: 1rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: var(--forma-color-forest-green);
+  color: var(--forma-color-white);
+  font-family: var(--forma-font-ui);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 180ms ease;
+}
+
+.submit:hover:not(:disabled) {
+  background: var(--forma-color-charcoal);
+}
+
+.submit:focus-visible {
+  outline: 2px solid var(--forma-color-forest-green);
+  outline-offset: 3px;
+}
+
+.submit:disabled {
+  cursor: wait;
+  opacity: 0.68;
+}
+
+.error {
+  margin: 0.45rem 0 0;
+  padding: 0.75rem 0.9rem;
+  border-left: 3px solid #9a412e;
+  border-radius: 0 0.45rem 0.45rem 0;
+  background: rgb(154 65 46 / 8%);
+  color: #7a2e1f;
+  font-family: var(--forma-font-ui);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.securityNote {
+  margin: 1.5rem 0 0;
+  padding-top: 1.15rem;
+  border-top: 1px solid color-mix(in srgb, var(--forma-border-subtle) 85%, transparent);
+  color: var(--forma-text-secondary);
+  font-family: var(--forma-font-ui);
+  font-size: 0.74rem;
+  line-height: 1.55;
+}

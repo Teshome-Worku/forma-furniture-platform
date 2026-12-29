@@ -1,0 +1,72 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import styles from "./admin-shell.module.css";
+
+const NAV_ITEMS = [
+  { label: "Overview", href: "/dashboard", icon: "grid" },
+  { label: "Products", href: "/products", icon: "box" },
+  { label: "Collections", href: "/collections", icon: "layers" },
+  { label: "Categories", href: "/categories", icon: "tag" },
+] as const;
+
+function NavIcon({ name }: { name: (typeof NAV_ITEMS)[number]["icon"] }) {
+  switch (name) {
+    case "grid":
+      return (
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <rect x="3" y="3" width="5.5" height="5.5" rx="1" />
+          <rect x="11.5" y="3" width="5.5" height="5.5" rx="1" />
+          <rect x="3" y="11.5" width="5.5" height="5.5" rx="1" />
+          <rect x="11.5" y="11.5" width="5.5" height="5.5" rx="1" />
+        </svg>
+      );
+    case "box":
+      return (
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M10 2.5 3.5 6v8L10 17.5 16.5 14V6L10 2.5Z" />
+          <path d="M3.5 6 10 9.5 16.5 6M10 9.5v8" />
+        </svg>
+      );
+    case "layers":
+      return (
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M10 3 2.5 7 10 11l7.5-4L10 3Z" />
+          <path d="M2.5 11 10 15l7.5-4" />
+        </svg>
+      );
+    case "tag":
+      return (
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M3.5 10.5V4.5a1 1 0 0 1 1-1h6l6 6-7 7-6-6Z" />
+          <circle cx="7.25" cy="7.25" r="1" />
+        </svg>
+      );
+  }
+}
+
+export function AdminSidebarNav() {
+  const pathname = usePathname();
+
+  return (
+    <nav className={styles.nav} aria-label="Workspace sections">
+      {NAV_ITEMS.map((item) => {
+        const isActive =
+          pathname === item.href ||
+          (item.href !== "/dashboard" && pathname.startsWith(`${item.href}/`));
+        return (
+          <Link
+            key={item.href}
+            className={`${styles.navLink} ${isActive ? styles.navLinkActive : ""}`}
+            href={item.href}
+            aria-current={isActive ? "page" : undefined}
+          >
+            <NavIcon name={item.icon} />
+            <span>{item.label}</span>
+          </Link>
+        );
+      })}
+    </nav>
+  );
+}

@@ -1,0 +1,486 @@
+.pageHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  margin-bottom: 1.75rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.4rem;
+  color: var(--forma-color-forest-green);
+  font-family: var(--forma-font-ui);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.title {
+  margin: 0;
+  color: var(--forma-color-charcoal);
+  font-family: var(--forma-font-editorial);
+  font-size: clamp(2.15rem, 3.8vw, 3.1rem);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+}
+
+.subtitle {
+  margin: 0.45rem 0 0;
+  color: var(--forma-text-secondary);
+  font-family: var(--forma-font-ui);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.headerActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.primaryBtn,
+.secondaryBtn,
+.dangerBtn {
+  display: inline-flex;
+  min-height: 2.55rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.55rem 1.15rem;
+  border-radius: 0.45rem;
+  font-family: var(--forma-font-ui);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.primaryBtn {
+  border: 1px solid var(--forma-color-forest-green);
+  background: var(--forma-color-forest-green);
+  color: var(--forma-color-white);
+}
+
+.primaryBtn:hover:not(:disabled) {
+  border-color: var(--forma-color-charcoal);
+  background: var(--forma-color-charcoal);
+}
+
+.secondaryBtn {
+  border: 1px solid color-mix(in srgb, var(--forma-border-subtle) 95%, transparent);
+  background: var(--forma-color-white);
+  color: var(--forma-color-charcoal);
+}
+
+.secondaryBtn:hover:not(:disabled) {
+  border-color: var(--forma-color-forest-green);
+  color: var(--forma-color-forest-green);
+}
+
+.dangerBtn {
+  border: 1px solid rgb(154 65 46 / 32%);
+  background: rgb(154 65 46 / 6%);
+  color: #8f3524;
+}
+
+.dangerBtn:hover:not(:disabled) {
+  border-color: #8f3524;
+  background: #8f3524;
+  color: var(--forma-color-white);
+}
+
+.primaryBtn:disabled,
+.secondaryBtn:disabled,
+.dangerBtn:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.alertBanner {
+  margin-bottom: 1.5rem;
+  padding: 1rem 1.2rem;
+  border-left: 3px solid var(--forma-color-terracotta);
+  border-radius: 0 0.65rem 0.65rem 0;
+  background: rgb(184 117 88 / 10%);
+  color: var(--forma-color-charcoal);
+  font-family: var(--forma-font-ui);
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+
+.alertTitle {
+  margin: 0 0 0.25rem;
+  font-weight: 700;
+  color: #7d361f;
+}
+
+.successBanner {
+  margin-bottom: 1.25rem;
+  padding: 0.85rem 1.15rem;
+  border-left: 3px solid var(--forma-color-forest-green);
+  border-radius: 0 0.65rem 0.65rem 0;
+  background: color-mix(in srgb, var(--forma-color-forest-green) 9%, #fbfaf7);
+  color: var(--forma-color-forest-green);
+  font-family: var(--forma-font-ui);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.statCard {
+  padding: 1.25rem 1.35rem;
+  border: 1px solid color-mix(in srgb, var(--forma-border-subtle) 92%, transparent);
+  border-radius: 0.85rem;
+  background: #fbfaf7;
+}
+
+.statLabel {
+  margin: 0;
+  color: var(--forma-text-secondary);
+  font-family: var(--forma-font-ui);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.statValue {
+  margin: 0.5rem 0 0;
+  color: var(--forma-color-charcoal);
+  font-family: var(--forma-font-editorial);
+  font-size: 2.35rem;
+  font-weight: 500;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.statMeta {
+  margin: 0.45rem 0 0;
+  color: var(--forma-text-secondary);
+  font-family: var(--forma-font-ui);
+  font-size: 0.76rem;
+}
+
+.card {
+  padding: 1.35rem 1.5rem;
+  border: 1px solid color-mix(in srgb, var(--forma-border-subtle) 92%, transparent);
+  border-radius: 0.9rem;
+  background: #fbfaf7;
+}
+
+.cardHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.1rem;
+}
+
+.cardTitle {
+  margin: 0;
+  color: var(--forma-color-charcoal);
+  font-family: var(--forma-font-editorial);
+  font-size: 1.55rem;
+  font-weight: 500;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1.25rem;
+}
+
+.searchInput,
+.select,
+.input,
+.textarea {
+  min-height: 2.55rem;
+  padding: 0.5rem 0.8rem;
+  border: 1px solid color-mix(in srgb, var(--forma-border-subtle) 95%, transparent);
+  border-radius: 0.45rem;
+  background: var(--forma-color-white);
+  color: var(--forma-color-charcoal);
+  font-family: var(--forma-font-ui);
+  font-size: 0.86rem;
+}
+
+.searchInput {
+  flex: 1 1 14rem;
+  min-width: 12rem;
+}
+
+.textarea {
+  min-height: 5.5rem;
+  resize: vertical;
+  line-height: 1.55;
+}
+
+.input:focus-visible,
+.select:focus-visible,
+.searchInput:focus-visible,
+.textarea:focus-visible {
+  outline: none;
+  border-color: var(--forma-color-forest-green);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--forma-color-forest-green) 14%, transparent);
+}
+
+.tableWrap {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--forma-font-ui);
+  font-size: 0.85rem;
+}
+
+.table th {
+  padding: 0.7rem 0.75rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--forma-border-subtle) 95%, transparent);
+  color: var(--forma-text-secondary);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.table td {
+  padding: 0.85rem 0.75rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--forma-border-subtle) 68%, transparent);
+  color: var(--forma-color-charcoal);
+  vertical-align: middle;
+}
+
+.table tr:last-child td {
+  border-bottom: 0;
+}
+
+.productCell {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-width: 14rem;
+}
+
+.thumb {
+  width: 3.1rem;
+  height: 2.6rem;
+  flex: 0 0 auto;
+  border-radius: 0.4rem;
+  background: var(--forma-surface-muted);
+  object-fit: cover;
+}
+
+.productName {
+  margin: 0;
+  font-weight: 600;
+  color: var(--forma-color-charcoal);
+  text-decoration: none;
+}
+
+.productName:hover {
+  color: var(--forma-color-forest-green);
+}
+
+.productMeta {
+  margin: 0.15rem 0 0;
+  color: var(--forma-text-secondary);
+  font-size: 0.74rem;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.22rem 0.58rem;
+  border-radius: 999px;
+  font-size: 0.66rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.pillGreen {
+  background: color-mix(in srgb, var(--forma-color-forest-green) 12%, transparent);
+  color: var(--forma-color-forest-green);
+}
+
+.pillAmber {
+  background: color-mix(in srgb, var(--forma-color-walnut) 14%, transparent);
+  color: var(--forma-color-walnut);
+}
+
+.pillMuted {
+  background: color-mix(in srgb, var(--forma-color-charcoal) 9%, transparent);
+  color: var(--forma-text-secondary);
+}
+
+.toggleBtn {
+  padding: 0.26rem 0.62rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-family: var(--forma-font-ui);
+  font-size: 0.66rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.toggleOn {
+  background: color-mix(in srgb, var(--forma-color-forest-green) 13%, transparent);
+  color: var(--forma-color-forest-green);
+}
+
+.toggleOff {
+  background: color-mix(in srgb, var(--forma-color-charcoal) 8%, transparent);
+  color: var(--forma-text-secondary);
+}
+
+.rowActions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.smallBtn {
+  padding: 0.36rem 0.7rem;
+  border: 1px solid color-mix(in srgb, var(--forma-border-subtle) 95%, transparent);
+  border-radius: 0.4rem;
+  background: var(--forma-color-white);
+  color: var(--forma-color-charcoal);
+  font-family: var(--forma-font-ui);
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.smallBtn:hover {
+  border-color: var(--forma-color-forest-green);
+  color: var(--forma-color-forest-green);
+}
+
+.smallDanger:hover {
+  border-color: #8f3524;
+  color: #8f3524;
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 1.25rem;
+}
+
+.formField {
+  display: grid;
+  gap: 0.38rem;
+}
+
+.formFieldFull {
+  grid-column: 1 / -1;
+}
+
+.fieldLabel {
+  color: var(--forma-color-charcoal);
+  font-family: var(--forma-font-ui);
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.checkboxRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem 1.5rem;
+  padding-top: 0.35rem;
+}
+
+.checkboxLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--forma-font-ui);
+  font-size: 0.84rem;
+  color: var(--forma-color-charcoal);
+  cursor: pointer;
+}
+
+.checkboxLabel input {
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--forma-color-forest-green);
+}
+
+.repeatRow {
+  display: grid;
+  gap: 0.6rem;
+  align-items: center;
+  padding: 0.75rem;
+  border: 1px solid color-mix(in srgb, var(--forma-border-subtle) 85%, transparent);
+  border-radius: 0.55rem;
+  background: var(--forma-color-white);
+}
+
+.imageRow {
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) auto auto;
+}
+
+.finishRow {
+  grid-template-columns: minmax(0, 1fr) 8.5rem auto auto;
+}
+
+.emptyState {
+  padding: 2.5rem 1rem;
+  text-align: center;
+  color: var(--forma-text-secondary);
+  font-family: var(--forma-font-ui);
+  font-size: 0.9rem;
+}
+
+.stack {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 1080px) {
+  .statsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .statsGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .formGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .imageRow,
+  .finishRow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

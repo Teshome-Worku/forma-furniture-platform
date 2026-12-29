@@ -1,0 +1,553 @@
+"use client";
+
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useState, useTransition, type FormEvent } from "react";
+import {
+  deleteProductAction,
+  saveProductAction,
+} from "@/app/(protected)/catalog-actions";
+import {
+  slugify,
+  type AdminCategory,
+  type AdminCollection,
+  type AdminProductDetail,
+  type AvailabilityStatus,
+} from "@/lib/catalog-types";
+import ui from "../admin-ui.module.css";
+
+type ProductEditorProps = {
+  initialProduct?: AdminProductDetail;
+  categories: AdminCategory[];
+  collections: AdminCollection[];
+  savedBanner?: boolean;
+};
+
+type EditableImage = { url: string; alt: string; isPrimary: boolean };
+type EditableFinish = { name: string; swatchHex: string; isDefault: boolean };
+
+export function ProductEditor({
+  initialProduct,
+  categories,
+  collections,
+  savedBanner = false,
+}: ProductEditorProps) {
+  const router = useRouter();
+  const [isPending, startTransition] = useTransition();
+  const [error, setError] = useState<string | null>(null);
+  const [success, setSuccess] = useState<string | null>(
+    savedBanner ? "Product created successfully." : null,
+  );
+
+  const [name, setName] = useState(initialProduct?.name ?? "");
+  const [slug, setSlug] = useState(initialProduct?.slug ?? "");
+  const [slugTouched, setSlugTouched] = useState(Boolean(initialProduct));
+  const [sku, setSku] = useState(initialProduct?.sku ?? "");
+  const [categoryId, setCategoryId] = useState(
+    initialProduct?.categoryId ?? categories[0]?.id ?? "",
+  );
+  const [priceEtb, setPriceEtb] = useState(
+    initialProduct ? String(initialProduct.priceEtb) : "",
+  );
+  const [originalPriceEtb, setOriginalPriceEtb] = useState(
+    initialProduct?.originalPriceEtb != null
+      ? String(initialProduct.originalPriceEtb)
+      : "",
+  );
+  const [availability, setAvailability] = useState<AvailabilityStatus>(
+    initialProduct?.availability ?? "In Stock",
+  );
+  const [material, setMaterial] = useState(initialProduct?.material ?? "");
+  const [finishSummary, setFinishSummary] = useState(
+    initialProduct?.finishSummary ?? "",
+  );
+  const [dimensions, setDimensions] = useState(initialProduct?.dimensions ?? "");
+  const [shortDescription, setShortDescription] = useState(
+    initialProduct?.shortDescription ?? "",
+  );
+  const [fullDescription, setFullDescription] = useState(
+    initialProduct?.fullDescription ?? "",
+  );
+  const [releasedOrder, setReleasedOrder] = useState(
+    String(initialProduct?.releasedOrder ?? 100),
+  );
+  const [isPublished, setIsPublished] = useState(
+    initialProduct ? initialProduct.isPublished : true,
+  );
+  const [featured, setFeatured] = useState(Boolean(initialProduct?.featured));
+  const [newArrival, setNewArrival] = useState(Boolean(initialProduct?.newArrival));
+  const [collectionIds, setCollectionIds] = useState<string[]>(
+    initialProduct?.collectionIds ?? [],
+  );
+  const [images, setImages] = useState<EditableImage[]>(
+    initialProduct && initialProduct.images.length > 0
+      ? initialProduct.images.map((img) => ({
+          url: img.url,
+          alt: img.alt,
+          isPrimary: img.isPrimary,
+        }))
+      : [{ url: "", alt: "", isPrimary: true }],
+  );
+  const [finishes, setFinishes] = useState<EditableFinish[]>(
+    initialProduct && initialProduct.finishes.length > 0
+      ? initialProduct.finishes.map((f) => ({
+          name: f.name,
+          swatchHex: f.swatchHex,
+          isDefault: f.isDefault,
+        }))
+      : [{ name: "Natural Walnut", swatchHex: "#765B46", isDefault: true }],
+  );
+
+  function toggleCollection(id: string) {
+    setCollectionIds((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id],
+    );
+  }
+
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setError(null);
+    setSuccess(null);
+
+    startTransition(async () => {
+      const res = await saveProductAction({
+        id: initialProduct?.id,
+        name,
+        slug: slug || slugify(name),
+        sku,
+        categoryId,
+        priceEtb: Number(priceEtb),
+        originalPriceEtb: originalPriceEtb.trim() ? Number(originalPriceEtb) : null,
+        availability,
+        material,
+        finishSummary,
+        dimensions,
+        shortDescription,
+        fullDescription,
+        featured,
+        newArrival,
+        isPublished,
+        releasedOrder: Number(releasedOrder),
+        collectionIds,
+        images,
+        finishes,
+      });
+
+      if (!res.ok) {
+        setError(res.error || "Unable to save product.");
+      } else {
+        setSuccess(res.message || "Product saved.");
+        router.refresh();
+      }
+    });
+  }
+
+  function handleDelete() {
+    if (!initialProduct) return;
+    if (!window.confirm(`Delete "${initialProduct.name}" permanently?`)) return;
+    startTransition(async () => {
+      const res = await deleteProductAction(initialProduct.id);
+      if (!res.ok) {
+        setError(res.error || "Unable to delete product.");
+      } else {
+        router.push("/products");
+        router.refresh();
+      }
+    });
+  }
+
+  return (
+    <form className={ui.stack} onSubmit={handleSubmit}>
+      {error ? (
+        <div className={ui.alertBanner} role="alert">
+          {error}
+        </div>
+      ) : null}
+      {success ? (
+        <div className={ui.successBanner} role="status">
+          {success}
+        </div>
+      ) : null}
+
+      <div className={ui.card}>
+        <div className={ui.cardHeader}>
+          <h2 className={ui.cardTitle}>Core details</h2>
+        </div>
+
+        <div className={ui.formGrid}>
+          <label className={ui.formField}>
+            <span className={ui.fieldLabel}>Product name *</span>
+            <input
+              className={ui.input}
+              required
+              value={name}
+              onChange={(e) => {
+                setName(e.target.value);
+                if (!slugTouched) setSlug(slugify(e.target.value));
+              }}
+            />
+          </label>
+
+          <label className={ui.formField}>
+            <span className={ui.fieldLabel}>URL slug *</span>
+            <input
+              className={ui.input}
+              required
+              value={slug}
+              onChange={(e) => {
+                setSlugTouched(true);
+                setSlug(e.target.value);
+              }}
+            />
+          </label>
+
+          <label className={ui.formField}>
+            <span className={ui.fieldLabel}>SKU *</span>
+            <input
+              className={ui.input}
+              required
+              placeholder="FRM-SF-001"
+              value={sku}
+              onChange={(e) => setSku(e.target.value)}
+            />
+          </label>
+
+          <label className={ui.formField}>
+            <span className={ui.fieldLabel}>Category *</span>
+            <select
+              className={ui.select}
+              required
+              value={categoryId}
+              onChange={(e) => setCategoryId(e.target.value)}
+            >
+              {categories.map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.name}
+                </option>
+              ))}
+            </select>
+          </label>
+
+          <label className={ui.formField}>
+            <span className={ui.fieldLabel}>Price (ETB) *</span>
+            <input
+              className={ui.input}
+              type="number"
+              min="0"
+              step="1"
+              required
+              value={priceEtb}
+              onChange={(e) => setPriceEtb(e.target.value)}
+            />
+          </label>
+
+          <label className={ui.formField}>
+            <span className={ui.fieldLabel}>Original price (ETB, optional)</span>
+            <input
+              className={ui.input}
+              type="number"
+              min="0"
+              step="1"
+              placeholder="Leave blank if not on sale"
+              value={originalPriceEtb}
+              onChange={(e) => setOriginalPriceEtb(e.target.value)}
+            />
+          </label>
+
+          <label className={ui.formField}>
+            <span className={ui.fieldLabel}>Availability *</span>
+            <select
+              className={ui.select}
+              value={availability}
+              onChange={(e) => setAvailability(e.target.value as AvailabilityStatus)}
+            >
+              <option value="In Stock">In Stock</option>
+              <option value="On Request">On Request</option>
+              <option value="Sold Out">Sold Out</option>
+            </select>
+          </label>
+
+          <label className={ui.formField}>
+            <span className={ui.fieldLabel}>Release / sort order</span>
+            <input
+              className={ui.input}
+              type="number"
+              step="1"
+              value={releasedOrder}
+              onChange={(e) => setReleasedOrder(e.target.value)}
+            />
+          </label>
+
+          <label className={ui.formField}>
+            <span className={ui.fieldLabel}>Material *</span>
+            <input
+              className={ui.input}
+              required
+              placeholder="Solid Walnut & Bouclé"
+              value={material}
+              onChange={(e) => setMaterial(e.target.value)}
+            />
+          </label>
+
+          <label className={ui.formField}>
+            <span className={ui.fieldLabel}>Finish summary *</span>
+            <input
+              className={ui.input}
+              required
+              placeholder="Matte oiled walnut base"
+              value={finishSummary}
+              onChange={(e) => setFinishSummary(e.target.value)}
+            />
+          </label>
+
+          <label className={`${ui.formField} ${ui.formFieldFull}`}>
+            <span className={ui.fieldLabel}>Dimensions *</span>
+            <input
+              className={ui.input}
+              required
+              placeholder="W 232 × D 96 × H 76 cm · Seat H 42 cm"
+              value={dimensions}
+              onChange={(e) => setDimensions(e.target.value)}
+            />
+          </label>
+
+          <label className={`${ui.formField} ${ui.formFieldFull}`}>
+            <span className={ui.fieldLabel}>Short description *</span>
+            <textarea
+              className={ui.textarea}
+              required
+              value={shortDescription}
+              onChange={(e) => setShortDescription(e.target.value)}
+            />
+          </label>
+
+          <label className={`${ui.formField} ${ui.formFieldFull}`}>
+            <span className={ui.fieldLabel}>Full description *</span>
+            <textarea
+              className={ui.textarea}
+              style={{ minHeight: "7.5rem" }}
+              required
+              value={fullDescription}
+              onChange={(e) => setFullDescription(e.target.value)}
+            />
+          </label>
+        </div>
+
+        <div className={ui.checkboxRow} style={{ marginTop: "1.1rem" }}>
+          <label className={ui.checkboxLabel}>
+            <input
+              type="checkbox"
+              checked={isPublished}
+              onChange={(e) => setIsPublished(e.target.checked)}
+            />
+            <span>Published on storefront</span>
+          </label>
+          <label className={ui.checkboxLabel}>
+            <input
+              type="checkbox"
+              checked={featured}
+              onChange={(e) => setFeatured(e.target.checked)}
+            />
+            <span>Featured (Selected pieces)</span>
+          </label>
+          <label className={ui.checkboxLabel}>
+            <input
+              type="checkbox"
+              checked={newArrival}
+              onChange={(e) => setNewArrival(e.target.checked)}
+            />
+            <span>New arrival badge</span>
+          </label>
+        </div>
+      </div>
+
+      <div className={ui.card}>
+        <div className={ui.cardHeader}>
+          <h2 className={ui.cardTitle}>Room collections</h2>
+        </div>
+        <div className={ui.checkboxRow}>
+          {collections.map((col) => (
+            <label key={col.id} className={ui.checkboxLabel}>
+              <input
+                type="checkbox"
+                checked={collectionIds.includes(col.id)}
+                onChange={() => toggleCollection(col.id)}
+              />
+              <span>{col.name}</span>
+            </label>
+          ))}
+        </div>
+      </div>
+
+      <div className={ui.card}>
+        <div className={ui.cardHeader}>
+          <h2 className={ui.cardTitle}>Product images</h2>
+          <button
+            type="button"
+            className={ui.secondaryBtn}
+            onClick={() =>
+              setImages((prev) => [...prev, { url: "", alt: "", isPrimary: false }])
+            }
+          >
+            + Add image
+          </button>
+        </div>
+        <div className={ui.stack} style={{ gap: "0.7rem" }}>
+          {images.map((img, idx) => (
+            <div key={idx} className={`${ui.repeatRow} ${ui.imageRow}`}>
+              <input
+                className={ui.input}
+                placeholder="/images/products/example.jpg"
+                value={img.url}
+                onChange={(e) =>
+                  setImages((prev) =>
+                    prev.map((item, i) =>
+                      i === idx ? { ...item, url: e.target.value } : item,
+                    ),
+                  )
+                }
+              />
+              <input
+                className={ui.input}
+                placeholder="Alt description"
+                value={img.alt}
+                onChange={(e) =>
+                  setImages((prev) =>
+                    prev.map((item, i) =>
+                      i === idx ? { ...item, alt: e.target.value } : item,
+                    ),
+                  )
+                }
+              />
+              <label className={ui.checkboxLabel}>
+                <input
+                  type="radio"
+                  name="primaryImage"
+                  checked={img.isPrimary}
+                  onChange={() =>
+                    setImages((prev) =>
+                      prev.map((item, i) => ({ ...item, isPrimary: i === idx })),
+                    )
+                  }
+                />
+                <span>Primary</span>
+              </label>
+              <button
+                type="button"
+                className={`${ui.smallBtn} ${ui.smallDanger}`}
+                disabled={images.length <= 1}
+                onClick={() =>
+                  setImages((prev) => {
+                    const next = prev.filter((_, i) => i !== idx);
+                    if (next.length > 0 && !next.some((item) => item.isPrimary)) {
+                      next[0].isPrimary = true;
+                    }
+                    return next;
+                  })
+                }
+              >
+                Remove
+              </button>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className={ui.card}>
+        <div className={ui.cardHeader}>
+          <h2 className={ui.cardTitle}>Finish color options</h2>
+          <button
+            type="button"
+            className={ui.secondaryBtn}
+            onClick={() =>
+              setFinishes((prev) => [
+                ...prev,
+                { name: "", swatchHex: "#DCD3C5", isDefault: false },
+              ])
+            }
+          >
+            + Add finish
+          </button>
+        </div>
+        <div className={ui.stack} style={{ gap: "0.7rem" }}>
+          {finishes.map((finish, idx) => (
+            <div key={idx} className={`${ui.repeatRow} ${ui.finishRow}`}>
+              <input
+                className={ui.input}
+                placeholder="Warm Ivory"
+                value={finish.name}
+                onChange={(e) =>
+                  setFinishes((prev) =>
+                    prev.map((item, i) =>
+                      i === idx ? { ...item, name: e.target.value } : item,
+                    ),
+                  )
+                }
+              />
+              <input
+                className={ui.input}
+                placeholder="#F5F2EC"
+                value={finish.swatchHex}
+                onChange={(e) =>
+                  setFinishes((prev) =>
+                    prev.map((item, i) =>
+                      i === idx ? { ...item, swatchHex: e.target.value } : item,
+                    ),
+                  )
+                }
+              />
+              <label className={ui.checkboxLabel}>
+                <input
+                  type="radio"
+                  name="defaultFinish"
+                  checked={finish.isDefault}
+                  onChange={() =>
+                    setFinishes((prev) =>
+                      prev.map((item, i) => ({ ...item, isDefault: i === idx })),
+                    )
+                  }
+                />
+                <span>Default</span>
+              </label>
+              <button
+                type="button"
+                className={`${ui.smallBtn} ${ui.smallDanger}`}
+                onClick={() =>
+                  setFinishes((prev) => prev.filter((_, i) => i !== idx))
+                }
+              >
+                Remove
+              </button>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className={ui.headerActions} style={{ justifyContent: "space-between" }}>
+        <div className={ui.headerActions}>
+          <button type="submit" className={ui.primaryBtn} disabled={isPending}>
+            {isPending
+              ? "Saving…"
+              : initialProduct
+                ? "Save changes"
+                : "Create product"}
+          </button>
+          <Link className={ui.secondaryBtn} href="/products">
+            Back to products
+          </Link>
+        </div>
+
+        {initialProduct ? (
+          <button
+            type="button"
+            className={ui.dangerBtn}
+            disabled={isPending}
+            onClick={handleDelete}
+          >
+            Delete product
+          </button>
+        ) : null}
+      </div>
+    </form>
+  );
+}

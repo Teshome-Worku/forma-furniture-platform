@@ -2,23 +2,24 @@
   width: 100%;
   max-width: 1800px;
   margin-inline: auto;
-  padding: clamp(2.5rem, 5vw, 4.25rem) clamp(1.25rem, 6.2vw, 7rem) clamp(5rem, 8.5vw, 7.5rem);
+  padding: clamp(2.25rem, 4vw, 3.5rem) clamp(1.25rem, 6.2vw, 7rem) clamp(4.5rem, 7.5vw, 6.5rem);
   background: var(--forma-surface-primary);
   color: var(--forma-text-primary);
 }
 
 .header {
-  padding-bottom: clamp(2rem, 3.5vw, 3rem);
+  padding-bottom: clamp(1.75rem, 3vw, 2.5rem);
   border-bottom: 1px solid color-mix(in srgb, var(--forma-border-subtle) 85%, transparent);
 }
 
 .eyebrow {
-  margin: 0 0 0.75rem;
-  color: var(--forma-text-secondary);
+  margin: 0 0 0.55rem;
+  color: var(--forma-color-forest-green);
   font-family: var(--forma-font-ui);
   font-size: 0.68rem;
   font-weight: 600;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.18em;
+  line-height: 1.4;
   text-transform: uppercase;
 }
 
@@ -26,117 +27,224 @@
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 1.5rem 3rem;
+  gap: 1.25rem 2.5rem;
 }
 
 .heading {
-  max-width: 16ch;
+  max-width: 18ch;
   margin: 0;
   color: var(--forma-color-charcoal);
   font-family: var(--forma-font-editorial);
-  font-size: clamp(2.6rem, 4.6vw, 4.25rem);
+  font-size: clamp(2.35rem, 4.2vw, 3.75rem);
   font-weight: 400;
-  letter-spacing: -0.035em;
-  line-height: 0.98;
+  letter-spacing: -0.03em;
+  line-height: 1;
 }
 
 .intro {
-  max-width: 29rem;
+  max-width: 28rem;
   margin: 0;
   color: var(--forma-text-secondary);
   font-family: var(--forma-font-ui);
-  font-size: clamp(0.9rem, 1.05vw, 0.98rem);
-  line-height: 1.65;
+  font-size: clamp(0.88rem, 1vw, 0.96rem);
+  line-height: 1.6;
   text-align: right;
 }
 
-/* Single Featured Showroom Piece */
-.featuredSection {
-  padding-top: clamp(2.25rem, 4vw, 3.5rem);
+.capabilities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1.5rem;
+  margin: 1.4rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.capabilityItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.85rem;
+  border: 1px solid color-mix(in srgb, var(--forma-border-subtle) 92%, transparent);
+  border-radius: 999px;
+  background: #fbfaf7;
+  color: var(--forma-color-charcoal);
+  font-family: var(--forma-font-ui);
+  font-size: 0.76rem;
+  font-weight: 500;
+}
+
+.capabilityItem svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  color: var(--forma-color-forest-green);
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.65;
+}
+
+.gridSection {
+  padding-top: clamp(2rem, 3.2vw, 2.75rem);
+}
+
+.singleGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.gridTwo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.35rem, 2.2vw, 2rem);
+  align-items: stretch;
+}
+
+.gridThree {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.1rem, 1.75vw, 1.65rem);
+  align-items: stretch;
+}
+
+.card {
+  display: flex;
+  min-width: 0;
+  height: 100%;
+  flex-direction: column;
+  padding: clamp(0.9rem, 1.3vw, 1.15rem);
+  border: 1px solid color-mix(in srgb, var(--forma-border-subtle) 92%, transparent);
+  border-radius: 1rem;
+  background: #fbfaf7;
+  transition:
+    border-color 220ms ease,
+    background-color 220ms ease,
+    transform 220ms ease;
+}
+
+.card:hover {
+  border-color: color-mix(in srgb, var(--forma-color-forest-green) 55%, var(--forma-border-subtle));
+  background: var(--forma-color-white);
+  transform: translateY(-2px);
 }
 
 .featuredCard {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: clamp(2rem, 4.5vw, 4.5rem);
-  row-gap: 2rem;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(1.5rem, 3.5vw, 3rem);
   align-items: center;
 }
 
-.featuredMedia {
-  grid-column: 1 / span 7;
+.cardMedia {
   display: block;
   min-width: 0;
+  border-radius: 0.7rem;
 }
 
-.featuredFrame {
+.cardFrame {
   position: relative;
   width: 100%;
-  aspect-ratio: 4 / 5;
-  max-height: 40rem;
+  aspect-ratio: 4 / 3;
   overflow: hidden;
+  border-radius: 0.7rem;
   background: var(--forma-surface-muted);
 }
 
-.featuredImage {
+.cardImage {
   object-fit: cover;
   object-position: center;
-  transition: transform 700ms cubic-bezier(0.2, 0.65, 0.3, 1);
+  transition: transform 600ms cubic-bezier(0.2, 0.65, 0.3, 1);
 }
 
-.featuredMedia:hover .featuredImage,
-.featuredMedia:focus-visible .featuredImage {
-  transform: scale(1.025);
+.card:hover .cardImage {
+  transform: scale(1.03);
 }
 
-.featuredContent {
-  grid-column: 8 / span 5;
-  min-width: 0;
-  max-width: 32rem;
+.viewerBadge {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.34rem 0.75rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--forma-color-charcoal) 76%, transparent);
+  backdrop-filter: blur(6px);
+  color: var(--forma-color-warm-ivory);
+  font-family: var(--forma-font-ui);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.viewerBadge svg {
+  width: 0.85rem;
+  height: 0.85rem;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+
+.cardBody {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  padding: 1.25rem 0.35rem 0.3rem;
 }
 
 .metaRow {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-}
-
-.category,
-.availability {
-  margin: 0;
-  font-family: var(--forma-font-ui);
-  font-size: 0.66rem;
-  font-weight: 600;
-  letter-spacing: 0.17em;
-  text-transform: uppercase;
+  gap: 0.75rem;
 }
 
 .category {
+  margin: 0;
+  color: var(--forma-color-forest-green);
+  font-family: var(--forma-font-ui);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.availability {
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  font-family: var(--forma-font-ui);
+  font-size: 0.62rem;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.statusInStock {
+  background: color-mix(in srgb, var(--forma-color-forest-green) 11%, transparent);
+  color: var(--forma-color-forest-green);
+}
+
+.statusOnRequest {
+  background: color-mix(in srgb, var(--forma-color-walnut) 12%, transparent);
+  color: var(--forma-color-walnut);
+}
+
+.statusSoldOut {
+  background: color-mix(in srgb, var(--forma-color-charcoal) 9%, transparent);
   color: var(--forma-text-secondary);
 }
 
-.inStockText {
-  color: var(--forma-color-charcoal);
-}
-
-.onRequestText {
-  color: var(--forma-text-secondary);
-}
-
-.soldOutText {
-  color: var(--forma-color-charcoal);
-  opacity: 0.72;
-}
-
-.pieceHeading {
-  margin: 0.6rem 0 0;
+.cardHeading {
+  margin: 0.65rem 0 0;
   color: var(--forma-color-charcoal);
   font-family: var(--forma-font-editorial);
-  font-size: clamp(2.15rem, 3.2vw, 2.95rem);
-  font-weight: 400;
-  letter-spacing: -0.025em;
-  line-height: 1.05;
+  font-size: clamp(1.65rem, 2.2vw, 2.1rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
 }
 
 .pieceLink {
@@ -146,178 +254,157 @@
 }
 
 .pieceLink:hover {
-  color: var(--forma-color-walnut);
+  color: var(--forma-color-forest-green);
+}
+
+.description {
+  margin: 0.6rem 0 0;
+  color: var(--forma-text-secondary);
+  font-family: var(--forma-font-ui);
+  font-size: 0.9rem;
+  line-height: 1.62;
+}
+
+.materialLine {
+  margin: 0.5rem 0 0;
+  color: var(--forma-color-charcoal);
+  font-family: var(--forma-font-ui);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.cardFooter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem 1.25rem;
+  margin-top: auto;
+  padding-top: 1.25rem;
 }
 
 .priceRow {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 0.75rem;
-  margin-top: 0.85rem;
-  padding-bottom: 1.15rem;
-  border-bottom: 1px solid color-mix(in srgb, var(--forma-border-subtle) 85%, transparent);
+  gap: 0.5rem;
 }
 
 .price {
   color: var(--forma-color-charcoal);
   font-family: var(--forma-font-ui);
-  font-size: 1.02rem;
-  font-weight: 500;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
 }
 
 .originalPrice {
   color: var(--forma-text-secondary);
   font-family: var(--forma-font-ui);
-  font-size: 0.86rem;
-  text-decoration: line-through;
-}
-
-.description {
-  margin: 1.2rem 0 0;
-  color: var(--forma-text-secondary);
-  font-family: var(--forma-font-ui);
-  font-size: 0.94rem;
-  line-height: 1.7;
-}
-
-.materialLine {
-  margin: 0.9rem 0 0;
-  color: var(--forma-color-charcoal);
-  font-family: var(--forma-font-ui);
   font-size: 0.84rem;
-  line-height: 1.5;
-}
-
-.materialLabel {
-  color: var(--forma-text-secondary);
-  font-size: 0.66rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  margin-right: 0.5rem;
-}
-
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.9rem 1.5rem;
-  margin-top: 1.65rem;
-}
-
-.primaryAction {
-  display: inline-flex;
-  min-height: 3.1rem;
-  align-items: center;
-  justify-content: center;
-  padding: 0.8rem 1.55rem;
-  background: var(--forma-color-charcoal);
-  color: var(--forma-color-warm-ivory);
-  font-family: var(--forma-font-ui);
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.13em;
-  text-decoration: none;
-  text-transform: uppercase;
-  transition: background-color 180ms ease;
-}
-
-.primaryAction:hover {
-  background: var(--forma-color-walnut);
-}
-
-.secondaryLink {
-  padding-bottom: 0.25rem;
-  border-bottom: 1px solid color-mix(in srgb, var(--forma-color-charcoal) 32%, transparent);
-  color: var(--forma-color-charcoal);
-  font-family: var(--forma-font-ui);
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.13em;
-  text-decoration: none;
-  text-transform: uppercase;
-  transition: color 180ms ease, border-color 180ms ease;
-}
-
-.secondaryLink:hover {
-  border-color: var(--forma-color-walnut);
-  color: var(--forma-color-walnut);
-}
-
-.showroomNote {
-  margin: 1.6rem 0 0;
-  padding-top: 1.15rem;
-  border-top: 1px solid color-mix(in srgb, var(--forma-border-subtle) 75%, transparent);
-  color: var(--forma-text-secondary);
-  font-family: var(--forma-font-ui);
-  font-size: 0.82rem;
-  line-height: 1.6;
-}
-
-/* Multi-piece Showroom Grid (automatically used once multiple 3D models exist) */
-.gridSection {
-  padding-top: clamp(2.25rem, 4vw, 3.25rem);
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  column-gap: clamp(1.25rem, 2.2vw, 2.25rem);
-  row-gap: clamp(2.5rem, 4vw, 3.5rem);
-}
-
-.card {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  height: 100%;
-}
-
-.cardMedia {
-  display: block;
-}
-
-.cardFrame {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 3 / 4;
-  overflow: hidden;
-  background: var(--forma-surface-muted);
-}
-
-.cardBody {
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 auto;
-  padding-top: 1rem;
-}
-
-.cardHeading {
-  margin: 0.45rem 0 0;
-  color: var(--forma-color-charcoal);
-  font-family: var(--forma-font-editorial);
-  font-size: clamp(1.4rem, 1.8vw, 1.75rem);
-  font-weight: 500;
-  line-height: 1.15;
-}
-
-.cardPriceRow {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.55rem;
-  margin-top: 0.45rem;
+  text-decoration: line-through;
 }
 
 .cardActions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  gap: 0.75rem 1.1rem;
+}
+
+.primaryAction,
+.bannerButton {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.35rem;
+  border-radius: 0.45rem;
+  background: var(--forma-color-forest-green);
+  color: var(--forma-color-white);
+  font-family: var(--forma-font-ui);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background-color 180ms ease;
+}
+
+.primaryAction svg,
+.bannerButton svg {
+  width: 0.92rem;
+  height: 0.92rem;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+  transition: transform 180ms ease;
+}
+
+.primaryAction:hover,
+.bannerButton:hover {
+  background: var(--forma-color-charcoal);
+}
+
+.primaryAction:hover svg,
+.bannerButton:hover svg {
+  transform: translateX(3px);
+}
+
+.secondaryLink {
+  color: var(--forma-color-charcoal);
+  font-family: var(--forma-font-ui);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  text-transform: uppercase;
+  border-bottom: 1px solid color-mix(in srgb, var(--forma-color-charcoal) 32%, transparent);
+  padding-bottom: 0.2rem;
+  white-space: nowrap;
+  transition: color 180ms ease, border-color 180ms ease;
+}
+
+.secondaryLink:hover {
+  border-color: var(--forma-color-forest-green);
+  color: var(--forma-color-forest-green);
+}
+
+.bottomBanner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
-  gap: 0.85rem 1.25rem;
-  margin-top: auto;
-  padding-top: 1.1rem;
+  gap: 1.25rem 2rem;
+  margin-top: clamp(2.5rem, 4.5vw, 3.75rem);
+  padding: clamp(1.5rem, 2.5vw, 2.25rem) clamp(1.5rem, 3vw, 2.5rem);
+  border: 1px solid color-mix(in srgb, var(--forma-border-subtle) 92%, transparent);
+  border-radius: 1rem;
+  background: #f2ede4;
+}
+
+.bottomCopy {
+  max-width: 36rem;
+}
+
+.bottomHeading {
+  margin: 0;
+  color: var(--forma-color-charcoal);
+  font-family: var(--forma-font-editorial);
+  font-size: clamp(1.4rem, 2vw, 1.75rem);
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.bottomText {
+  margin: 0.4rem 0 0;
+  color: var(--forma-text-secondary);
+  font-family: var(--forma-font-ui);
+  font-size: 0.88rem;
+  line-height: 1.55;
 }
 
 .emptyState {
@@ -341,13 +428,13 @@
   line-height: 1.7;
 }
 
-.featuredMedia:focus-visible,
 .cardMedia:focus-visible,
 .pieceLink:focus-visible,
 .primaryAction:focus-visible,
-.secondaryLink:focus-visible {
-  outline: 2px solid var(--forma-color-walnut);
-  outline-offset: 4px;
+.secondaryLink:focus-visible,
+.bannerButton:focus-visible {
+  outline: 2px solid var(--forma-color-forest-green);
+  outline-offset: 3px;
 }
 
 .visuallyHidden {
@@ -378,45 +465,64 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .featuredMedia,
-  .featuredContent {
-    grid-column: 1;
-    max-width: none;
-  }
-
-  .featuredFrame {
-    max-height: 34rem;
-  }
-
-  .grid {
+  .gridThree {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .gridTwo {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
 @media (max-width: 640px) {
   .page {
-    padding: 2rem 1.25rem 4rem;
+    padding: 1.75rem 1.25rem 3.5rem;
   }
 
-  .featuredFrame {
-    max-height: 28rem;
+  .card {
+    padding: 0.7rem;
+    border-radius: 0.85rem;
   }
 
-  .grid {
-    grid-template-columns: minmax(0, 1fr);
+  .cardBody {
+    padding: 1rem 0.2rem 0.2rem;
+  }
+
+  .cardActions {
+    width: 100%;
+  }
+
+  .primaryAction {
+    flex: 1 1 auto;
+  }
+
+  .bottomBanner {
+    padding: 1.25rem;
+  }
+
+  .bannerButton {
+    width: 100%;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .featuredImage,
+  .card,
+  .cardImage,
   .pieceLink,
   .primaryAction,
-  .secondaryLink {
+  .primaryAction svg,
+  .secondaryLink,
+  .bannerButton,
+  .bannerButton svg {
     transition: none;
   }
 
-  .featuredMedia:hover .featuredImage,
-  .featuredMedia:focus-visible .featuredImage {
+  .card:hover,
+  .card:hover .cardImage,
+  .primaryAction:hover svg,
+  .bannerButton:hover svg {
     transform: none;
   }
 }

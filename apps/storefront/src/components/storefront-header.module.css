@@ -150,7 +150,17 @@
 .iconButton:not(:disabled):hover,
 .menuToggle:hover {
   background: color-mix(in srgb, var(--forma-color-sand) 55%, transparent);
-  color: var(--forma-color-walnut);
+  color: var(--forma-color-forest-green);
+}
+
+.iconButtonActive {
+  background: color-mix(in srgb, var(--forma-color-forest-green) 13%, transparent);
+  color: var(--forma-color-forest-green);
+}
+
+.badgeActive {
+  background: var(--forma-color-forest-green);
+  color: var(--forma-color-white);
 }
 
 .iconButton:disabled {

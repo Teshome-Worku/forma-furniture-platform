@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useStorefrontStore } from "@/components/providers/storefront-store-provider";
 import styles from "./storefront-header.module.css";
 
@@ -35,10 +36,13 @@ function BagIcon() {
 }
 
 export function HeaderActions() {
+  const pathname = usePathname();
   const { isHydrated, wishlistCount, bagItemCount } = useStorefrontStore();
 
   const shownWishlistCount = isHydrated ? wishlistCount : 0;
   const shownBagCount = isHydrated ? bagItemCount : 0;
+  const isWishlistActive = pathname === "/wishlist" || pathname.startsWith("/wishlist/");
+  const isBagActive = pathname === "/bag" || pathname.startsWith("/bag/");
 
   return (
     <>
@@ -54,7 +58,8 @@ export function HeaderActions() {
 
       <Link
         href="/wishlist"
-        className={styles.iconButton}
+        className={`${styles.iconButton} ${isWishlistActive ? styles.iconButtonActive : ""}`}
+        aria-current={isWishlistActive ? "page" : undefined}
         aria-label={
           shownWishlistCount > 0
             ? `Wishlist, ${shownWishlistCount} saved ${
@@ -63,9 +68,12 @@ export function HeaderActions() {
             : "Wishlist"
         }
       >
-        <HeartIcon filled={shownWishlistCount > 0} />
+        <HeartIcon filled={shownWishlistCount > 0 || isWishlistActive} />
         {shownWishlistCount > 0 ? (
-          <span className={styles.badge} aria-hidden="true">
+          <span
+            className={`${styles.badge} ${isWishlistActive ? styles.badgeActive : ""}`}
+            aria-hidden="true"
+          >
             {shownWishlistCount > 99 ? "99+" : shownWishlistCount}
           </span>
         ) : null}
@@ -73,7 +81,8 @@ export function HeaderActions() {
 
       <Link
         href="/bag"
-        className={styles.iconButton}
+        className={`${styles.iconButton} ${isBagActive ? styles.iconButtonActive : ""}`}
+        aria-current={isBagActive ? "page" : undefined}
         aria-label={
           shownBagCount > 0
             ? `Shopping bag, ${shownBagCount} ${
@@ -84,7 +93,10 @@ export function HeaderActions() {
       >
         <BagIcon />
         {shownBagCount > 0 ? (
-          <span className={styles.badge} aria-hidden="true">
+          <span
+            className={`${styles.badge} ${isBagActive ? styles.badgeActive : ""}`}
+            aria-hidden="true"
+          >
             {shownBagCount > 99 ? "99+" : shownBagCount}
           </span>
         ) : null}

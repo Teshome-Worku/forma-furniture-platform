@@ -101,11 +101,7 @@ export function HomeHeroCarousel({ products }: HomeHeroCarouselProps) {
         </h1>
 
         <div className={styles.productStage} aria-live="polite" aria-atomic="true">
-          <Link
-            className={styles.mainProductLink}
-            href={`/shop/${product.slug}`}
-            aria-label={`View ${product.name}`}
-          >
+          <div className={styles.mainProductFrame}>
             <span className={styles.mainProductMedia}>
               <Image
                 key={product.id}
@@ -114,10 +110,10 @@ export function HomeHeroCarousel({ products }: HomeHeroCarouselProps) {
                 alt={product.imageAlt}
                 fill
                 preload={activeIndex === 0}
-                sizes="(max-width: 639px) 135vw, (max-width: 1023px) 90vw, 58vw"
+                sizes="(max-width: 639px) 150vw, (max-width: 1023px) 110vw, 75vw"
               />
             </span>
-          </Link>
+          </div>
         </div>
 
         <div className={styles.intro}>

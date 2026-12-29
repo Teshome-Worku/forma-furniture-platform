@@ -3,7 +3,7 @@
   max-width: 1800px;
   margin-inline: auto;
   overflow-x: clip;
-  padding: 0 1.25rem clamp(2.25rem, 6vw, 3.25rem);
+  padding: 0 1.25rem clamp(2rem, 5vw, 2.75rem);
   background: var(--forma-color-warm-ivory);
 }
 
@@ -11,8 +11,8 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   justify-items: center;
-  row-gap: clamp(1rem, 3vw, 1.5rem);
-  padding-top: clamp(1.75rem, 5vw, 2.75rem);
+  row-gap: clamp(0.9rem, 2.6vw, 1.35rem);
+  padding-top: clamp(1.5rem, 4.5vw, 2.5rem);
   background: var(--forma-color-warm-ivory);
 }
 
@@ -42,38 +42,35 @@
   justify-content: center;
 }
 
-.mainProductLink {
+/*
+ * Non-interactive visual frame sized to the lounge chair subject proportions
+ * (~1.08:1). The source PNG (1672x941) has wide transparent side margins
+ * (24.2% left, 19.1% right; subject center at 52.5%). Expanding the inner
+ * media box to 164% width and shifting by -2.5% removes excess empty side
+ * space while keeping every opaque pixel completely uncropped.
+ */
+.mainProductFrame {
   position: relative;
   display: block;
   width: 100%;
   max-width: 24rem;
-  aspect-ratio: 5 / 4;
+  aspect-ratio: 1.08 / 1;
   overflow: hidden;
+  pointer-events: none;
+  user-select: none;
 }
 
-.mainProductLink:focus-visible {
-  outline: 2px solid var(--forma-color-forest-green);
-  outline-offset: 4px;
-}
-
-/*
- * The isolated lounge chair PNG (1672x941) includes wide transparent side
- * margins (24.2% left, 19.1% right) around the chair (subject center at 52.5%).
- * Expanding the media box width and shifting by -2.5% keeps every opaque pixel
- * completely uncropped while giving the chair proper visual presence on narrow
- * viewports.
- */
 .mainProductMedia {
   position: absolute;
   inset-block: 0;
   left: 50%;
-  width: 142%;
+  width: 164%;
   transform: translateX(-52.5%);
 }
 
 .mainProductImage {
   object-fit: contain;
-  object-position: center center;
+  object-position: center bottom;
   animation: product-arrive 300ms ease both;
 }
 
@@ -84,15 +81,15 @@
   max-width: 26rem;
   flex-direction: column;
   align-items: center;
-  margin-top: clamp(0.25rem, 1.5vw, 0.75rem);
+  margin-top: clamp(0.15rem, 1vw, 0.5rem);
   text-align: center;
 }
 
 .eyebrow {
-  margin: 0 0 0.55rem;
+  margin: 0 0 0.6rem;
   color: var(--forma-color-forest-green);
   font-family: var(--forma-font-ui);
-  font-size: 0.64rem;
+  font-size: 0.69rem;
   font-weight: 600;
   letter-spacing: 0.2em;
   line-height: 1.4;
@@ -100,12 +97,12 @@
 }
 
 .introText {
-  max-width: 22rem;
+  max-width: 23rem;
   margin: 0;
   color: var(--forma-color-charcoal);
   font-family: var(--forma-font-ui);
-  font-size: clamp(0.88rem, 2.4vw, 0.94rem);
-  line-height: 1.65;
+  font-size: clamp(0.95rem, 2.5vw, 1.02rem);
+  line-height: 1.62;
 }
 
 .actions {
@@ -115,19 +112,19 @@
   align-items: stretch;
   justify-content: center;
   gap: 0.65rem;
-  margin-top: 1.25rem;
+  margin-top: 1.3rem;
 }
 
 .primaryAction,
 .secondaryAction {
   display: inline-flex;
-  min-height: 2.95rem;
+  min-height: 3.1rem;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  padding: 0.75rem 1.25rem;
+  gap: 0.55rem;
+  padding: 0.82rem 1.4rem;
   font-family: var(--forma-font-ui);
-  font-size: 0.66rem;
+  font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.1em;
   text-decoration: none;
@@ -154,12 +151,12 @@
 }
 
 .secondaryAction svg {
-  width: 1rem;
-  height: 1rem;
+  width: 1.1rem;
+  height: 1.1rem;
   stroke: currentColor;
   stroke-linecap: round;
   stroke-linejoin: round;
-  stroke-width: 1.4;
+  stroke-width: 1.5;
 }
 
 .primaryAction:focus-visible,
@@ -223,7 +220,7 @@
   }
 
   .primaryAction {
-    padding-inline: 1.5rem;
+    padding-inline: 1.65rem;
   }
 
   .secondaryAction {
@@ -234,12 +231,12 @@
 /* Large phones and portrait tablets: single-line editorial headline */
 @media (min-width: 640px) {
   .hero {
-    padding: 0 clamp(1.25rem, 4.5vw, 3rem) clamp(2.5rem, 5vw, 3.75rem);
+    padding: 0 clamp(1.25rem, 4.5vw, 3rem) clamp(2.25rem, 4.5vw, 3.25rem);
   }
 
   .stage {
-    row-gap: clamp(1.25rem, 2.8vw, 1.75rem);
-    padding-top: clamp(2.25rem, 4.5vw, 3rem);
+    row-gap: clamp(1rem, 2.4vw, 1.5rem);
+    padding-top: clamp(2rem, 4vw, 2.75rem);
   }
 
   .headline {
@@ -253,8 +250,8 @@
     display: inline;
   }
 
-  .mainProductLink {
-    max-width: 30rem;
+  .mainProductFrame {
+    max-width: 28rem;
   }
 
   .intro {
@@ -262,68 +259,86 @@
   }
 
   .introText {
-    max-width: 26rem;
-    font-size: 0.94rem;
+    max-width: 27rem;
+    font-size: 1.02rem;
   }
 }
 
-/* Desktop editorial composition: deliberate 2-column CSS Grid */
+/* Compact desktop (1024px - 1279px): spacious 2-column grid without overlap */
 @media (min-width: 1024px) {
   .hero {
-    padding: 0 clamp(1.25rem, 6.2vw, 7rem) clamp(2rem, 3.5vw, 3rem);
+    padding: 0 clamp(1.25rem, 6.2vw, 7rem) clamp(1.75rem, 2.8vw, 2.5rem);
   }
 
   .stage {
-    grid-template-columns: minmax(17.5rem, 23rem) minmax(0, 1fr);
+    grid-template-columns: minmax(16.5rem, 20rem) minmax(0, 1fr);
     grid-template-rows: auto minmax(0, 1fr);
     align-items: center;
     justify-items: start;
-    column-gap: clamp(1.5rem, 3vw, 3.5rem);
-    row-gap: clamp(0.75rem, 1.6vw, 1.5rem);
-    min-height: clamp(35rem, calc(100svh - var(--forma-header-height, 88px)), 50rem);
-    padding-top: clamp(1.5rem, 3vw, 2.75rem);
-    padding-bottom: clamp(1.25rem, 2.5vw, 2rem);
+    column-gap: clamp(1.5rem, 2.5vw, 3rem);
+    row-gap: clamp(0.5rem, 1vw, 0.9rem);
+    min-height: clamp(36rem, calc(100svh - var(--forma-header-height, 88px)), 52rem);
+    padding-top: clamp(1.25rem, 2.2vw, 2rem);
+    padding-bottom: clamp(1rem, 2vw, 1.75rem);
   }
 
   .headline {
     grid-column: 1 / -1;
     grid-row: 1;
-    font-size: clamp(4.5rem, 8.6vw, 8.75rem);
+    font-size: clamp(4.5rem, 8.2vw, 8.25rem);
     letter-spacing: -0.055em;
-    line-height: 0.9;
+    line-height: 0.88;
     text-align: center;
   }
 
   .intro {
     grid-column: 1;
     grid-row: 2;
+    z-index: 2;
     align-items: flex-start;
     align-self: center;
-    max-width: 22rem;
+    max-width: 18rem;
     margin-top: 0;
     text-align: left;
   }
 
+  .eyebrow {
+    margin-bottom: 0.75rem;
+    font-size: 0.74rem;
+    letter-spacing: 0.19em;
+  }
+
   .introText {
-    max-width: 19rem;
-    font-size: 0.92rem;
-    line-height: 1.7;
+    max-width: 17.5rem;
+    font-size: 1.08rem;
+    line-height: 1.62;
   }
 
   .actions {
+    flex-direction: column;
+    align-items: flex-start;
     justify-content: flex-start;
-    gap: 0.5rem 1.15rem;
-    margin-top: 1.35rem;
+    gap: 0.65rem;
+    margin-top: 1.6rem;
   }
 
   .primaryAction {
-    padding: 0.72rem 1.35rem;
-    font-size: 0.63rem;
+    min-height: 3.3rem;
+    padding: 0.9rem 1.85rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
   }
 
   .secondaryAction {
-    padding: 0.72rem 0.45rem;
-    font-size: 0.63rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 0;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+  }
+
+  .secondaryAction svg {
+    width: 1.15rem;
+    height: 1.15rem;
   }
 
   .productStage {
@@ -336,25 +351,11 @@
     min-height: 0;
   }
 
-  .mainProductLink {
-    width: 100%;
-    max-width: 48rem;
-    height: clamp(23rem, calc(100svh - var(--forma-header-height, 88px) - 13.25rem), 37rem);
-    aspect-ratio: auto;
-    overflow: hidden;
-  }
-
-  .mainProductMedia {
-    position: absolute;
-    inset-block: 0;
-    left: 50%;
-    width: 142%;
-    transform: translateX(-52.5%);
-  }
-
-  .mainProductImage {
-    object-fit: contain;
-    object-position: center bottom;
+  .mainProductFrame {
+    width: auto;
+    max-width: 100%;
+    height: clamp(27rem, calc(100svh - var(--forma-header-height, 88px) - 10rem), 38rem);
+    aspect-ratio: 1.08 / 1;
   }
 
   .pagination {
@@ -362,6 +363,31 @@
     grid-row: 3;
     justify-self: center;
     margin-top: 0.5rem;
+  }
+}
+
+/* Standard & wide desktop (1280px+): centerpiece chair dead-center */
+@media (min-width: 1280px) {
+  .stage {
+    grid-template-columns: minmax(17.5rem, 20rem) minmax(0, 1fr);
+  }
+
+  .productStage {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    z-index: 1;
+    justify-self: center;
+    align-items: flex-end;
+    justify-content: center;
+    width: 100%;
+    pointer-events: none;
+  }
+
+  .mainProductFrame {
+    width: auto;
+    max-width: calc(100% - 37rem);
+    height: clamp(28rem, calc(100svh - var(--forma-header-height, 88px) - 10rem), 39rem);
+    aspect-ratio: 1.08 / 1;
   }
 }
 

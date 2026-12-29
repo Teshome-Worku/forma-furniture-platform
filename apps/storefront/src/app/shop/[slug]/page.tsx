@@ -4,7 +4,11 @@ import { notFound } from "next/navigation";
 import { ProductCard } from "@/components/catalog/product-card";
 import { ProductMediaShowcase } from "@/components/catalog/product-media-showcase";
 import { ProductPurchaseControls } from "@/components/catalog/product-purchase-controls";
-import { getCollectionBySlug, getProductBySlug, getRelatedProducts } from "@/data/catalog.server";
+import {
+  getCollectionBySlug,
+  getProductBySlug,
+  getRelatedProducts,
+} from "@/data/catalog.server";
 import { formatCatalogPrice } from "@/data/products";
 import styles from "./product-detail.module.css";
 
@@ -13,6 +17,23 @@ export const instant = false;
 type ProductPageProps = {
   params: Promise<{ slug: string }>;
 };
+
+function ArrowRightIcon() {
+  return (
+    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      <path d="M3.5 10h12m-5-5 5 5-5 5" />
+    </svg>
+  );
+}
+
+function CubeIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3Z" />
+      <path d="M4 7.5 12 12l8-4.5M12 12v9" />
+    </svg>
+  );
+}
 
 export async function generateMetadata({
   params,
@@ -47,6 +68,12 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
   const isSoldOut = product.availability === "Sold Out";
   const isOnRequest = product.availability === "On Request";
 
+  const availabilityClass = isSoldOut
+    ? styles.statusSoldOut
+    : isOnRequest
+      ? styles.statusOnRequest
+      : styles.statusInStock;
+
   return (
     <main id="main-content" tabIndex={-1} className={styles.page}>
       <nav className={styles.breadcrumb} aria-label="Breadcrumb">
@@ -55,7 +82,9 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
         </Link>
         {primaryCollection ? (
           <>
-            <span aria-hidden="true">/</span>
+            <span className={styles.breadcrumbSep} aria-hidden="true">
+              /
+            </span>
             <Link
               className={styles.breadcrumbLink}
               href={`/collections/${primaryCollection.slug}`}
@@ -64,35 +93,31 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
             </Link>
           </>
         ) : null}
-        <span aria-hidden="true">/</span>
-        <span>{product.name}</span>
+        <span className={styles.breadcrumbSep} aria-hidden="true">
+          /
+        </span>
+        <span className={styles.breadcrumbCurrent}>{product.name}</span>
       </nav>
 
       <div className={styles.mainGrid}>
         <div className={styles.galleryColumn}>
-          <ProductMediaShowcase
-            images={product.images}
-            productName={product.name}
-            fallbackImage={product.image}
-            fallbackAlt={product.imageAlt}
-            model3D={product.model3D}
-          />
+          <div className={styles.mediaCard}>
+            <ProductMediaShowcase
+              images={product.images}
+              productName={product.name}
+              fallbackImage={product.image}
+              fallbackAlt={product.imageAlt}
+              model3D={product.model3D}
+            />
+          </div>
         </div>
 
         <div className={styles.detailsColumn}>
           <div className={styles.metaRow}>
             <p className={styles.category}>{product.category}</p>
-            <p
-              className={`${styles.availability} ${
-                isSoldOut
-                  ? styles.soldOutText
-                  : isOnRequest
-                    ? styles.onRequestText
-                    : styles.inStockText
-              }`}
-            >
+            <span className={`${styles.availability} ${availabilityClass}`}>
               {product.availability}
-            </p>
+            </span>
           </div>
 
           <h1 className={styles.title}>{product.name}</h1>
@@ -101,11 +126,14 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
             <span className={styles.price}>
               {formatCatalogPrice(product.price)}
             </span>
-            {product.originalPrice ? (
+            {product.originalPrice && product.originalPrice > product.price ? (
               <span className={styles.originalPrice}>
                 <span className={styles.visuallyHidden}>Original price: </span>
                 {formatCatalogPrice(product.originalPrice)}
               </span>
+            ) : null}
+            {product.newArrival ? (
+              <span className={styles.newPill}>New Arrival</span>
             ) : null}
           </div>
 
@@ -113,41 +141,61 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
 
           <ProductPurchaseControls product={product} />
 
-          <dl className={styles.specs}>
-            <div className={styles.specItem}>
-              <dt className={styles.specLabel}>Material &amp; finish</dt>
-              <dd className={styles.specValue}>{product.finish}</dd>
-            </div>
-            <div className={styles.specItem}>
-              <dt className={styles.specLabel}>Dimensions</dt>
-              <dd className={styles.specValue}>{product.dimensions}</dd>
-            </div>
-            <div className={styles.specItem}>
-              <dt className={styles.specLabel}>SKU</dt>
-              <dd className={styles.specValue}>{product.sku}</dd>
-            </div>
-          </dl>
+          <section className={styles.specsCard} aria-label="Specifications">
+            <h2 className={styles.specsHeading}>Specifications</h2>
+            <dl className={styles.specs}>
+              <div className={styles.specItem}>
+                <dt className={styles.specLabel}>Material</dt>
+                <dd className={styles.specValue}>{product.material}</dd>
+              </div>
+              <div className={styles.specItem}>
+                <dt className={styles.specLabel}>Finish</dt>
+                <dd className={styles.specValue}>{product.finish}</dd>
+              </div>
+              <div className={styles.specItem}>
+                <dt className={styles.specLabel}>Dimensions</dt>
+                <dd className={styles.specValue}>{product.dimensions}</dd>
+              </div>
+              <div className={styles.specItem}>
+                <dt className={styles.specLabel}>SKU</dt>
+                <dd className={`${styles.specValue} ${styles.skuValue}`}>
+                  {product.sku}
+                </dd>
+              </div>
+            </dl>
+          </section>
 
-          <div className={styles.viewerNotice}>
-            <p className={styles.viewerEyebrow}>
-              {product.model3D
-                ? "3D showroom available"
-                : "3D visualization"}
-            </p>
-            <p className={styles.viewerText}>
-              {product.model3D
-                ? "Inspect this piece from every angle in interactive 3D above or open the dedicated showroom view."
-                : "Static studio photography is currently shown; interactive 3D inspection is not yet available for this piece."}
-            </p>
-            {product.model3D ? (
+          {product.model3D ? (
+            <div className={styles.viewerCard}>
+              <div className={styles.viewerHeader}>
+                <span className={styles.viewerIcon} aria-hidden="true">
+                  <CubeIcon />
+                </span>
+                <div>
+                  <p className={styles.viewerEyebrow}>3D showroom available</p>
+                  <p className={styles.viewerText}>
+                    Rotate and inspect this piece from every angle above or open
+                    the full interactive showroom view.
+                  </p>
+                </div>
+              </div>
               <Link
                 className={styles.viewerLink}
                 href={`/3d-experience/${product.slug}`}
               >
-                View in 3D
+                <span>Open in 3D showroom</span>
+                <ArrowRightIcon />
               </Link>
-            ) : null}
-          </div>
+            </div>
+          ) : (
+            <div className={styles.viewerNotice}>
+              <p className={styles.viewerEyebrowMuted}>Studio photography</p>
+              <p className={styles.viewerText}>
+                High-resolution studio photography is shown for this piece.
+                Interactive 3D inspection is not yet available.
+              </p>
+            </div>
+          )}
         </div>
       </div>
 
@@ -164,7 +212,8 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
               </h2>
             </div>
             <Link className={styles.backToShop} href="/shop">
-              View all furniture
+              <span>View all</span>
+              <ArrowRightIcon />
             </Link>
           </div>
 
@@ -173,7 +222,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
               <ProductCard
                 key={related.id}
                 product={related}
-                sizes="(max-width: 640px) 92vw, (max-width: 1023px) 46vw, 22vw"
+                sizes="(max-width: 640px) 46vw, (max-width: 1023px) 46vw, 22vw"
               />
             ))}
           </div>

@@ -1,49 +1,49 @@
 .showcase {
-  --gallery-viewport-offset: 10.25rem;
+  --gallery-viewport-offset: 13.5rem;
   display: grid;
-  gap: 0.9rem;
+  gap: 1rem;
 }
 
 .modeTabs {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.6rem;
+  gap: 0.5rem;
 }
 
 .modeButton {
   min-height: 2.5rem;
-  padding: 0.5rem 1rem;
-  border: 1px solid color-mix(in srgb, var(--forma-color-charcoal) 24%, transparent);
-  border-radius: 0;
-  background: transparent;
+  padding: 0.5rem 1.1rem;
+  border: 1px solid color-mix(in srgb, var(--forma-border-subtle) 95%, transparent);
+  border-radius: 0.45rem;
+  background: var(--forma-color-white);
   color: var(--forma-text-secondary);
   font-family: var(--forma-font-ui);
-  font-size: 0.66rem;
+  font-size: 0.68rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   cursor: pointer;
   transition: border-color 180ms ease, color 180ms ease, background-color 180ms ease;
 }
 
 .modeButton:hover {
-  border-color: var(--forma-color-walnut);
-  color: var(--forma-color-walnut);
+  border-color: var(--forma-color-forest-green);
+  color: var(--forma-color-forest-green);
 }
 
 .modeActive {
-  border-color: var(--forma-color-charcoal);
-  background: var(--forma-color-charcoal);
-  color: var(--forma-color-warm-ivory);
+  border-color: var(--forma-color-forest-green);
+  background: var(--forma-color-forest-green);
+  color: var(--forma-color-white);
 }
 
 .modeActive:hover {
-  border-color: var(--forma-color-charcoal);
-  color: var(--forma-color-warm-ivory);
+  border-color: var(--forma-color-forest-green);
+  color: var(--forma-color-white);
 }
 
 .modeButton:focus-visible {
-  outline: 2px solid var(--forma-color-walnut);
+  outline: 2px solid var(--forma-color-forest-green);
   outline-offset: 3px;
 }
 

@@ -1,33 +1,35 @@
 .gallery {
   display: grid;
-  gap: 1rem;
+  gap: 0.9rem;
 }
 
 .mainFrame {
   position: relative;
   width: 100%;
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 4 / 3;
   overflow: hidden;
-  background: transparent;
+  border-radius: 0.75rem;
+  background: var(--forma-surface-muted);
 }
 
 .mainImage {
-  object-fit: contain;
+  object-fit: cover;
   object-position: center;
 }
 
 .thumbnails {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
+  gap: 0.65rem;
 }
 
 .thumbnailButton {
   position: relative;
-  width: 4.75rem;
-  aspect-ratio: 3 / 4;
+  width: 4.5rem;
+  aspect-ratio: 1 / 1;
   padding: 0;
-  border: 1px solid transparent;
+  border: 2px solid transparent;
+  border-radius: 0.5rem;
   background: var(--forma-surface-muted);
   overflow: hidden;
   cursor: pointer;
@@ -36,16 +38,16 @@
 }
 
 .thumbnailButton:hover {
-  opacity: 0.92;
+  opacity: 0.95;
 }
 
 .thumbnailActive {
-  border-color: var(--forma-color-charcoal);
+  border-color: var(--forma-color-forest-green);
   opacity: 1;
 }
 
 .thumbnailButton:focus-visible {
-  outline: 2px solid var(--forma-color-walnut);
+  outline: 2px solid var(--forma-color-forest-green);
   outline-offset: 3px;
 }
 
@@ -59,7 +61,7 @@
   }
 
   .galleryWithThumbnails {
-    grid-template-columns: 5.125rem minmax(0, 1fr);
+    grid-template-columns: 5rem minmax(0, 1fr);
     column-gap: 0.9rem;
   }
 
@@ -73,15 +75,15 @@
     grid-row: 1;
     flex-direction: column;
     flex-wrap: nowrap;
-    gap: 0.75rem;
-    padding: 4px;
-    margin: -4px;
+    gap: 0.65rem;
+    padding: 3px;
+    margin: -3px;
     max-height: clamp(
-      22rem,
+      24rem,
       calc(
-        100dvh - var(--forma-header-height, 88px) - var(--gallery-viewport-offset, 6.75rem)
+        100dvh - var(--forma-header-height, 88px) - var(--gallery-viewport-offset, 11rem)
       ),
-      45rem
+      38rem
     );
     overflow-y: auto;
   }
@@ -89,18 +91,18 @@
   .mainFrame {
     width: 100%;
     height: clamp(
-      22rem,
+      24rem,
       calc(
-        100dvh - var(--forma-header-height, 88px) - var(--gallery-viewport-offset, 6.75rem)
+        100dvh - var(--forma-header-height, 88px) - var(--gallery-viewport-offset, 11rem)
       ),
-      45rem
+      38rem
     );
     aspect-ratio: auto;
   }
 
   .mainImage {
-    object-fit: contain;
-    object-position: center top;
+    object-fit: cover;
+    object-position: center;
   }
 
   .thumbnailButton {

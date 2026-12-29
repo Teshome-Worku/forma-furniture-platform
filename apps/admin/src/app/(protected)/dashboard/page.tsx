@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getAdminOverviewData } from "@/lib/catalog-admin";
-import { formatEtb } from "@/lib/catalog-types";
+import { formatEtb, resolveAdminImageUrl } from "@/lib/catalog-types";
 import ui from "../admin-ui.module.css";
 
 export const metadata = { title: "Overview | FORMA Admin" };
@@ -109,7 +109,7 @@ export default async function DashboardPage() {
                           // eslint-disable-next-line @next/next/no-img-element
                           <img
                             className={ui.thumb}
-                            src={product.primaryImageUrl}
+                            src={resolveAdminImageUrl(product.primaryImageUrl)}
                             alt={product.primaryImageAlt}
                           />
                         ) : (

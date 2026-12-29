@@ -98,3 +98,14 @@ export function formatEtb(amount: number): string {
     maximumFractionDigits: 0,
   }).format(amount)} ETB`;
 }
+
+export function resolveAdminImageUrl(url: string): string {
+  if (!url) return "";
+  if (/^(https?:)?\/\//i.test(url) || url.startsWith("data:")) {
+    return url;
+  }
+  const storefrontBase = (
+    process.env.NEXT_PUBLIC_STOREFRONT_URL || "http://localhost:3000"
+  ).replace(/\/$/, "");
+  return `${storefrontBase}${url.startsWith("/") ? url : `/${url}`}`;
+}

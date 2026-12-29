@@ -7,7 +7,11 @@ import {
   saveCollectionAction,
   toggleCollectionPublishedAction,
 } from "@/app/(protected)/catalog-actions";
-import { slugify, type AdminCollection } from "@/lib/catalog-types";
+import {
+  resolveAdminImageUrl,
+  slugify,
+  type AdminCollection,
+} from "@/lib/catalog-types";
 import ui from "../admin-ui.module.css";
 
 type CollectionsManagerProps = {
@@ -288,7 +292,7 @@ export function CollectionsManager({ collections }: CollectionsManagerProps) {
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           className={ui.thumb}
-                          src={col.imageUrl}
+                          src={resolveAdminImageUrl(col.imageUrl)}
                           alt={col.imageAlt}
                         />
                         <div>

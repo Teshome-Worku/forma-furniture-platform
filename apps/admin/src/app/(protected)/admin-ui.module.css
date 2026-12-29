@@ -164,7 +164,7 @@
   font-size: 2.35rem;
   font-weight: 500;
   line-height: 1;
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: lining-nums tabular-nums;
 }
 
 .statMeta {
@@ -319,39 +319,42 @@
 }
 
 .pillGreen {
-  background: color-mix(in srgb, var(--forma-color-forest-green) 12%, transparent);
-  color: var(--forma-color-forest-green);
+  background: #dde8e1;
+  color: #2b4233;
 }
 
 .pillAmber {
-  background: color-mix(in srgb, var(--forma-color-walnut) 14%, transparent);
-  color: var(--forma-color-walnut);
+  background: #f1e5d8;
+  color: #6d4c33;
 }
 
 .pillMuted {
-  background: color-mix(in srgb, var(--forma-color-charcoal) 9%, transparent);
-  color: var(--forma-text-secondary);
+  background: #ebe7e0;
+  color: #5b5750;
 }
 
 .toggleBtn {
-  padding: 0.26rem 0.62rem;
+  padding: 0.28rem 0.68rem;
   border: 1px solid transparent;
   border-radius: 999px;
   font-family: var(--forma-font-ui);
-  font-size: 0.66rem;
+  font-size: 0.68rem;
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
+  transition: opacity 150ms ease, border-color 150ms ease;
 }
 
 .toggleOn {
-  background: color-mix(in srgb, var(--forma-color-forest-green) 13%, transparent);
-  color: var(--forma-color-forest-green);
+  background: #dde8e1;
+  border-color: #bdd0c4;
+  color: #2b4233;
 }
 
 .toggleOff {
-  background: color-mix(in srgb, var(--forma-color-charcoal) 8%, transparent);
-  color: var(--forma-text-secondary);
+  background: #ebe7e0;
+  border-color: #d9d3c9;
+  color: #5b5750;
 }
 
 .rowActions {

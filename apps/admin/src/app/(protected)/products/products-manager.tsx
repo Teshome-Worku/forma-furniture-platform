@@ -10,6 +10,7 @@ import {
 } from "@/app/(protected)/catalog-actions";
 import {
   formatEtb,
+  resolveAdminImageUrl,
   type AdminCategory,
   type AdminProductSummary,
   type AvailabilityStatus,
@@ -134,7 +135,7 @@ export function ProductsManager({ products, categories }: ProductsManagerProps) 
                         // eslint-disable-next-line @next/next/no-img-element
                         <img
                           className={ui.thumb}
-                          src={product.primaryImageUrl}
+                          src={resolveAdminImageUrl(product.primaryImageUrl)}
                           alt={product.primaryImageAlt}
                         />
                       ) : (

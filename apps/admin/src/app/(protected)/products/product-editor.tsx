@@ -8,6 +8,7 @@ import {
   saveProductAction,
 } from "@/app/(protected)/catalog-actions";
 import {
+  resolveAdminImageUrl,
   slugify,
   type AdminCategory,
   type AdminCollection,
@@ -394,7 +395,21 @@ export function ProductEditor({
         </div>
         <div className={ui.stack} style={{ gap: "0.7rem" }}>
           {images.map((img, idx) => (
-            <div key={idx} className={`${ui.repeatRow} ${ui.imageRow}`}>
+            <div
+              key={idx}
+              className={`${ui.repeatRow} ${ui.imageRow}`}
+              style={{ gridTemplateColumns: "3.1rem minmax(0, 1.3fr) minmax(0, 1fr) auto auto" }}
+            >
+              {img.url.trim() ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  className={ui.thumb}
+                  src={resolveAdminImageUrl(img.url.trim())}
+                  alt={img.alt || "Preview"}
+                />
+              ) : (
+                <div className={ui.thumb} />
+              )}
               <input
                 className={ui.input}
                 placeholder="/images/products/example.jpg"
@@ -471,7 +486,23 @@ export function ProductEditor({
         </div>
         <div className={ui.stack} style={{ gap: "0.7rem" }}>
           {finishes.map((finish, idx) => (
-            <div key={idx} className={`${ui.repeatRow} ${ui.finishRow}`}>
+            <div
+              key={idx}
+              className={`${ui.repeatRow} ${ui.finishRow}`}
+              style={{ gridTemplateColumns: "2.1rem minmax(0, 1fr) 8.5rem auto auto" }}
+            >
+              <span
+                aria-hidden="true"
+                style={{
+                  width: "2rem",
+                  height: "2rem",
+                  borderRadius: "0.4rem",
+                  border: "1px solid #d9d3c9",
+                  backgroundColor: /^#[0-9A-Fa-f]{6}$/.test(finish.swatchHex)
+                    ? finish.swatchHex
+                    : "transparent",
+                }}
+              />
               <input
                 className={ui.input}
                 placeholder="Warm Ivory"

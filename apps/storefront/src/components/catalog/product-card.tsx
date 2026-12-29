@@ -26,45 +26,14 @@ export function ProductCard({
   const resolvedSizes =
     sizes ??
     (isList
-      ? "(max-width: 640px) 120px, 184px"
+      ? "(max-width: 640px) 128px, 210px"
       : "(max-width: 1023px) 46vw, 24vw");
 
-  const metaAndDetails = (
-    <>
-      <div className={styles.metaRow}>
-        <p className={styles.category}>{product.category}</p>
-        <p
-          className={`${styles.availability} ${
-            isSoldOut
-              ? styles.soldOutText
-              : isOnRequest
-                ? styles.onRequestText
-                : styles.inStockText
-          }`}
-        >
-          {product.availability}
-        </p>
-      </div>
-
-      <h3 className={styles.name}>
-        <Link className={styles.nameLink} href={`/shop/${product.slug}`}>
-          {product.name}
-        </Link>
-      </h3>
-
-      <div className={styles.priceRow}>
-        <span className={styles.price}>
-          {formatCatalogPrice(product.price)}
-        </span>
-        {product.originalPrice ? (
-          <span className={styles.originalPrice}>
-            <span className={styles.visuallyHidden}>Original price: </span>
-            {formatCatalogPrice(product.originalPrice)}
-          </span>
-        ) : null}
-      </div>
-    </>
-  );
+  const availabilityClass = isSoldOut
+    ? styles.statusSoldOut
+    : isOnRequest
+      ? styles.statusOnRequest
+      : styles.statusInStock;
 
   return (
     <article
@@ -72,63 +41,96 @@ export function ProductCard({
         isSoldOut ? styles.soldOutCard : ""
       }`}
     >
-      <figure className={`${styles.figure} ${isList ? styles.figureList : ""}`}>
-        <div className={styles.mediaWrapper}>
-          <Link
-            className={styles.imageLink}
-            href={`/shop/${product.slug}`}
-            aria-label={`View ${product.name}`}
-          >
-            <div className={styles.imageFrame}>
+      <div className={styles.mediaWrapper}>
+        <Link
+          className={styles.imageLink}
+          href={`/shop/${product.slug}`}
+          aria-label={`View ${product.name}`}
+        >
+          <div className={styles.imageFrame}>
+            <Image
+              className={`${styles.image} ${styles.primaryImage}`}
+              src={product.image}
+              alt={product.imageAlt}
+              fill
+              sizes={resolvedSizes}
+            />
+            {secondaryImage ? (
               <Image
-                className={`${styles.image} ${styles.primaryImage}`}
-                src={product.image}
-                alt={product.imageAlt}
+                className={`${styles.image} ${styles.secondaryImage}`}
+                src={secondaryImage.src}
+                alt=""
+                aria-hidden="true"
                 fill
                 sizes={resolvedSizes}
               />
-              {secondaryImage ? (
-                <Image
-                  className={`${styles.image} ${styles.secondaryImage}`}
-                  src={secondaryImage.src}
-                  alt=""
-                  aria-hidden="true"
-                  fill
-                  sizes={resolvedSizes}
-                />
-              ) : null}
-            </div>
-          </Link>
+            ) : null}
+          </div>
+        </Link>
 
-          {!isList ? (
-            <div className={styles.wishlistSlot}>
-              <WishlistButton
-                productId={product.id}
-                productName={product.name}
-                variant="icon"
-              />
-            </div>
-          ) : null}
+        {product.newArrival || product.has3DModel ? (
+          <div className={styles.badges} aria-hidden="true">
+            {product.newArrival ? (
+              <span className={styles.newBadge}>New</span>
+            ) : null}
+            {product.has3DModel ? (
+              <span className={styles.modelBadge}>3D</span>
+            ) : null}
+          </div>
+        ) : null}
+
+        {!isList ? (
+          <div className={styles.wishlistSlot}>
+            <WishlistButton
+              productId={product.id}
+              productName={product.name}
+              variant="icon"
+            />
+          </div>
+        ) : null}
+      </div>
+
+      <div className={`${styles.body} ${isList ? styles.bodyList : ""}`}>
+        <div className={styles.metaRow}>
+          <p className={styles.category}>{product.category}</p>
+          <span className={`${styles.availability} ${availabilityClass}`}>
+            {product.availability}
+          </span>
         </div>
 
-        <figcaption
-          className={`${styles.caption} ${isList ? styles.captionList : ""}`}
-        >
-          <div className={styles.captionBody}>{metaAndDetails}</div>
+        <h3 className={styles.name}>
+          <Link className={styles.nameLink} href={`/shop/${product.slug}`}>
+            {product.name}
+          </Link>
+        </h3>
 
-          <div
-            className={
-              isList ? styles.listFooter : styles.cardFooter
-            }
-          >
+        <p className={styles.material}>{product.material}</p>
+
+        {isList ? (
+          <p className={styles.shortDescription}>{product.shortDescription}</p>
+        ) : null}
+
+        <div className={isList ? styles.listFooter : styles.footer}>
+          <div className={styles.priceRow}>
+            <span className={styles.price}>
+              {formatCatalogPrice(product.price)}
+            </span>
+            {product.originalPrice && product.originalPrice > product.price ? (
+              <span className={styles.originalPrice}>
+                <span className={styles.visuallyHidden}>Original price: </span>
+                {formatCatalogPrice(product.originalPrice)}
+              </span>
+            ) : null}
+          </div>
+
+          <div className={isList ? styles.listActions : styles.gridActions}>
             <Link
-              className={styles.viewProductLink}
+              className={styles.detailsButton}
               href={`/shop/${product.slug}`}
-              aria-label={`View product: ${product.name}`}
+              aria-label={`View details for ${product.name}`}
             >
-              View product
+              View details
             </Link>
-
             {isList ? (
               <WishlistButton
                 productId={product.id}
@@ -137,8 +139,8 @@ export function ProductCard({
               />
             ) : null}
           </div>
-        </figcaption>
-      </figure>
+        </div>
+      </div>
     </article>
   );
 }

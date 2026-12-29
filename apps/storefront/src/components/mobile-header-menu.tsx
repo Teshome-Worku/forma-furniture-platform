@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
+import { isNavItemActive } from "./desktop-header-nav";
 import styles from "./storefront-header.module.css";
 
 type NavigationItem = {
@@ -79,13 +80,21 @@ export function MobileHeaderMenu({ items }: MobileHeaderMenuProps) {
       </summary>
       <nav className={styles.mobileNavigation} aria-label="Mobile navigation">
         <ul className={styles.mobileLinks}>
-          {items.map(({ label, href }) => (
-            <li key={href}>
-              <Link href={href} onClick={closeMenu}>
-                {label}
-              </Link>
-            </li>
-          ))}
+          {items.map(({ label, href }) => {
+            const active = isNavItemActive(pathname, href);
+            return (
+              <li key={href}>
+                <Link
+                  href={href}
+                  className={active ? styles.activeMobileLink : undefined}
+                  aria-current={active ? "page" : undefined}
+                  onClick={closeMenu}
+                >
+                  {label}
+                </Link>
+              </li>
+            );
+          })}
         </ul>
       </nav>
     </details>

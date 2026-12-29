@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { FormaWordmark } from "@forma/ui";
+import { DesktopHeaderNav } from "./desktop-header-nav";
 import { HeaderActions } from "./header-actions";
 import { MobileHeaderMenu } from "./mobile-header-menu";
 import styles from "./storefront-header.module.css";
@@ -19,15 +20,7 @@ export function StorefrontHeader() {
           <FormaWordmark />
         </Link>
 
-        <nav className={styles.desktopNavigation} aria-label="Main navigation">
-          <ul className={styles.desktopLinks}>
-            {navigation.map(({ label, href }) => (
-              <li key={href}>
-                <Link href={href}>{label}</Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <DesktopHeaderNav items={navigation} />
 
         <div className={styles.actions}>
           <HeaderActions />

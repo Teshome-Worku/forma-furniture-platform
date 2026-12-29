@@ -18,8 +18,15 @@ export default async function ShopPage() {
   return (
     <main id="main-content" tabIndex={-1} className={styles.page}>
       <header className={styles.header}>
-        <p className={styles.eyebrow}>Catalog</p>
-        <h1 className={styles.heading}>Shop all furniture</h1>
+        <div className={styles.headerRow}>
+          <div>
+            <p className={styles.eyebrow}>Catalog</p>
+            <h1 className={styles.heading}>Shop all furniture</h1>
+          </div>
+          <p className={styles.description}>
+            Thoughtfully crafted pieces in solid walnut, natural oak, woven bouclé, and stone.
+          </p>
+        </div>
       </header>
 
       <CatalogBrowser products={products} categories={categories} contextLabel="all furniture" />

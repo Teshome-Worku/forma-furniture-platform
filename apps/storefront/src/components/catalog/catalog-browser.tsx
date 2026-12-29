@@ -15,13 +15,30 @@ import styles from "./catalog-browser.module.css";
 const VIEW_STORAGE_KEY = "forma.catalog.view.v1";
 const VIEW_CHANGE_EVENT = "forma:catalog-view-change";
 
+function SearchIcon() {
+  return (
+    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      <circle cx="9" cy="9" r="5.5" />
+      <path d="m13.2 13.2 3.8 3.8" />
+    </svg>
+  );
+}
+
+function FilterIcon() {
+  return (
+    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      <path d="M3 5h14M6 10h8M8.5 15h3" />
+    </svg>
+  );
+}
+
 function GridViewIcon() {
   return (
     <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-      <rect x="3" y="3" width="5.5" height="5.5" />
-      <rect x="11.5" y="3" width="5.5" height="5.5" />
-      <rect x="3" y="11.5" width="5.5" height="5.5" />
-      <rect x="11.5" y="11.5" width="5.5" height="5.5" />
+      <rect x="3" y="3" width="5.5" height="5.5" rx="0.8" />
+      <rect x="11.5" y="3" width="5.5" height="5.5" rx="0.8" />
+      <rect x="3" y="11.5" width="5.5" height="5.5" rx="0.8" />
+      <rect x="11.5" y="11.5" width="5.5" height="5.5" rx="0.8" />
     </svg>
   );
 }
@@ -29,9 +46,9 @@ function GridViewIcon() {
 function ListViewIcon() {
   return (
     <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-      <rect x="3" y="4" width="3.5" height="3.5" />
+      <rect x="3" y="4" width="3.5" height="3.5" rx="0.5" />
       <path d="M9 5.75h8" />
-      <rect x="3" y="12.5" width="3.5" height="3.5" />
+      <rect x="3" y="12.5" width="3.5" height="3.5" rx="0.5" />
       <path d="M9 14.25h8" />
     </svg>
   );
@@ -103,7 +120,7 @@ const SORT_OPTIONS: { value: CatalogSortOption; label: string }[] = [
   { value: "name-asc", label: "Name: A–Z" },
 ];
 
-const PAGE_SIZE = 9;
+const PAGE_SIZE = 12;
 
 function toggleValue<T extends string>(list: T[], value: T): T[] {
   return list.includes(value)
@@ -132,6 +149,7 @@ export function CatalogBrowser({
   const [selectedMaterials, setSelectedMaterials] = useState<string[]>([]);
   const [selectedColors, setSelectedColors] = useState<string[]>([]);
   const [priceRange, setPriceRange] = useState<PriceRangeKey>("all");
+  const [sidebarOpen, setSidebarOpen] = useState(true);
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
   const viewMode = useSyncExternalStore(
@@ -145,7 +163,9 @@ export function CatalogBrowser({
     for (const product of products) {
       map.set(product.category, (map.get(product.category) ?? 0) + 1);
     }
-    const ordered = categories?.filter((category) => map.has(category)).map((category) => [category, map.get(category)!] as [ProductCategory, number]);
+    const ordered = categories
+      ?.filter((category) => map.has(category))
+      .map((category) => [category, map.get(category)!] as [ProductCategory, number]);
     return ordered ?? Array.from(map.entries());
   }, [products, categories]);
 
@@ -160,11 +180,13 @@ export function CatalogBrowser({
   const availableColors = useMemo(() => {
     const map = new Map<string, number>();
     for (const product of products) {
-      const finishes = new Set([
-        product.finish,
-        product.color,
-        ...product.colorOptions.map((option) => option.name),
-      ].filter(Boolean));
+      const finishes = new Set(
+        [
+          product.finish,
+          product.color,
+          ...product.colorOptions.map((option) => option.name),
+        ].filter(Boolean),
+      );
       for (const finish of finishes) {
         map.set(finish, (map.get(finish) ?? 0) + 1);
       }
@@ -215,7 +237,11 @@ export function CatalogBrowser({
       if (
         selectedColors.length > 0 &&
         !selectedColors.some((finish) =>
-          [product.finish, product.color, ...product.colorOptions.map((option) => option.name)].includes(finish),
+          [
+            product.finish,
+            product.color,
+            ...product.colorOptions.map((option) => option.name),
+          ].includes(finish),
         )
       ) {
         return false;
@@ -293,9 +319,12 @@ export function CatalogBrowser({
   const priceCounts = useMemo(() => {
     const counts = new Map<PriceRangeKey, number>();
     for (const range of PRICE_RANGES) {
-      counts.set(range.key, range.key === "all"
-        ? products.length
-        : products.filter((product) => matchesPriceRange(product.price, range.key)).length);
+      counts.set(
+        range.key,
+        range.key === "all"
+          ? products.length
+          : products.filter((product) => matchesPriceRange(product.price, range.key)).length,
+      );
     }
     return counts;
   }, [products]);
@@ -470,6 +499,31 @@ export function CatalogBrowser({
     <div className={styles.browser}>
       <div className={styles.toolbar}>
         <div className={styles.toolbarLeft}>
+          <button
+            type="button"
+            className={`${styles.desktopFilterToggle} ${
+              sidebarOpen ? styles.filterToggleActive : ""
+            }`}
+            onClick={() => setSidebarOpen((open) => !open)}
+            aria-expanded={sidebarOpen}
+          >
+            <FilterIcon />
+            <span>
+              {sidebarOpen ? "Hide filters" : "Filters"}
+              {activeFilterCount > 0 ? ` (${activeFilterCount})` : ""}
+            </span>
+          </button>
+
+          <button
+            type="button"
+            className={styles.mobileFilterButton}
+            onClick={() => setMobileFiltersOpen(true)}
+            aria-expanded={mobileFiltersOpen}
+          >
+            <FilterIcon />
+            <span>Filters{activeFilterCount > 0 ? ` (${activeFilterCount})` : ""}</span>
+          </button>
+
           <p className={styles.resultCount} aria-live="polite">
             {filteredProducts.length
               ? `Showing ${rangeStart}–${rangeEnd} of ${filteredProducts.length} pieces`
@@ -479,6 +533,9 @@ export function CatalogBrowser({
 
         <div className={styles.toolbarControls}>
           <div className={styles.searchField}>
+            <span className={styles.searchIcon} aria-hidden="true">
+              <SearchIcon />
+            </span>
             <label className={styles.visuallyHidden} htmlFor={searchInputId}>
               Search {contextLabel}
             </label>
@@ -486,7 +543,7 @@ export function CatalogBrowser({
               id={searchInputId}
               className={styles.searchInput}
               type="search"
-              placeholder="Search furniture, SKU, material..."
+              placeholder="Search furniture, material, SKU..."
               value={searchQuery}
               onChange={(event) => updateFilter(setSearchQuery, event.target.value)}
             />
@@ -497,23 +554,14 @@ export function CatalogBrowser({
                 onClick={() => updateFilter<string>(setSearchQuery, "")}
                 aria-label="Clear search"
               >
-                Clear
+                ×
               </button>
             ) : null}
           </div>
 
-          <button
-            type="button"
-            className={styles.mobileFilterButton}
-            onClick={() => setMobileFiltersOpen(true)}
-            aria-expanded={mobileFiltersOpen}
-          >
-            Filters{activeFilterCount > 0 ? ` (${activeFilterCount})` : ""}
-          </button>
-
           <div className={styles.sortField}>
             <label className={styles.sortLabel} htmlFor={sortSelectId}>
-              Sort
+              Sort:
             </label>
             <select
               id={sortSelectId}
@@ -648,26 +696,50 @@ export function CatalogBrowser({
         </div>
       ) : null}
 
-      <div className={styles.layout}>
-        <aside className={styles.sidebar} aria-label="Filter catalog">
-          <div className={styles.sidebarHeader}>
-            <h2 className={styles.sidebarTitle}>Refine</h2>
-            {activeFilterCount > 0 ? (
-              <button
-                type="button"
-                className={styles.clearAllButton}
-                onClick={clearAllFilters}
-              >
-                Clear all
-              </button>
-            ) : null}
-          </div>
-          {filterPanels}
-        </aside>
+      <div
+        className={`${styles.layout} ${
+          sidebarOpen ? styles.layoutWithSidebar : styles.layoutFullWidth
+        }`}
+      >
+        {sidebarOpen ? (
+          <aside className={styles.sidebar} aria-label="Filter catalog">
+            <div className={styles.sidebarHeader}>
+              <h2 className={styles.sidebarTitle}>Filters</h2>
+              <div className={styles.sidebarHeaderActions}>
+                {activeFilterCount > 0 ? (
+                  <button
+                    type="button"
+                    className={styles.clearAllButton}
+                    onClick={clearAllFilters}
+                  >
+                    Clear
+                  </button>
+                ) : null}
+                <button
+                  type="button"
+                  className={styles.sidebarCollapseButton}
+                  onClick={() => setSidebarOpen(false)}
+                  aria-label="Close filter sidebar"
+                >
+                  ×
+                </button>
+              </div>
+            </div>
+            {filterPanels}
+          </aside>
+        ) : null}
 
         <div className={styles.resultsArea}>
           {filteredProducts.length > 0 ? (
-            <div className={viewMode === "list" ? styles.list : styles.grid}>
+            <div
+              className={
+                viewMode === "list"
+                  ? styles.list
+                  : sidebarOpen
+                    ? styles.gridThree
+                    : styles.gridFour
+              }
+            >
               {pageProducts.map((product) => (
                 <ProductCard
                   key={product.id}
@@ -675,8 +747,10 @@ export function CatalogBrowser({
                   view={viewMode}
                   sizes={
                     viewMode === "list"
-                      ? "(max-width: 640px) 120px, 184px"
-                      : "(max-width: 1023px) 46vw, 24vw"
+                      ? "(max-width: 640px) 128px, 210px"
+                      : sidebarOpen
+                        ? "(max-width: 1023px) 46vw, 24vw"
+                        : "(max-width: 1023px) 46vw, 21vw"
                   }
                 />
               ))}
@@ -700,7 +774,7 @@ export function CatalogBrowser({
             </div>
           )}
 
-          {filteredProducts.length > 0 ? (
+          {filteredProducts.length > 0 && pageCount > 1 ? (
             <nav className={styles.pagination} aria-label="Product pages">
               <button
                 type="button"
@@ -751,7 +825,7 @@ export function CatalogBrowser({
             onClick={(event) => event.stopPropagation()}
           >
             <div className={styles.drawerHeader}>
-              <h2 className={styles.sidebarTitle}>Refine</h2>
+              <h2 className={styles.sidebarTitle}>Filters</h2>
               <button
                 type="button"
                 className={styles.drawerClose}

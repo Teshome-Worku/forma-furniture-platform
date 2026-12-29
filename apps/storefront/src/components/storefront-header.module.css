@@ -42,6 +42,7 @@
 
 .desktopLinks a,
 .mobileLinks a {
+  position: relative;
   color: var(--forma-text-primary);
   font-size: 0.7rem;
   font-weight: 500;
@@ -51,9 +52,38 @@
   transition: color 160ms ease;
 }
 
+.desktopLinks a::after {
+  position: absolute;
+  right: 0;
+  bottom: -0.42rem;
+  left: 0;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--forma-color-forest-green);
+  content: "";
+  opacity: 0;
+  transform: scaleX(0.4);
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
 .desktopLinks a:hover,
 .mobileLinks a:hover {
-  color: var(--forma-color-walnut);
+  color: var(--forma-color-forest-green);
+}
+
+.activeLink {
+  color: var(--forma-color-forest-green) !important;
+  font-weight: 700 !important;
+}
+
+.activeLink::after {
+  opacity: 1 !important;
+  transform: scaleX(1) !important;
+}
+
+.activeMobileLink {
+  color: var(--forma-color-forest-green) !important;
+  font-weight: 700 !important;
 }
 
 .desktopLinks a:focus-visible,
@@ -62,7 +92,7 @@
 .iconButton:focus-visible,
 .menuToggle:focus-visible {
   border-radius: 2px;
-  outline: 2px solid var(--forma-color-walnut);
+  outline: 2px solid var(--forma-color-forest-green);
   outline-offset: 4px;
 }
 

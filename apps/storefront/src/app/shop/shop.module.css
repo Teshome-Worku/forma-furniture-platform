@@ -2,22 +2,22 @@
   width: 100%;
   max-width: 1800px;
   margin-inline: auto;
-  padding: clamp(2.5rem, 5vw, 4.5rem) clamp(1.25rem, 6.2vw, 7rem) clamp(5rem, 8.5vw, 7.5rem);
+  padding: clamp(2.25rem, 4vw, 3.5rem) clamp(1.25rem, 6.2vw, 7rem) clamp(4.5rem, 7.5vw, 6.5rem);
   background: var(--forma-surface-primary);
   color: var(--forma-text-primary);
 }
 
 .header {
-  padding-bottom: clamp(2rem, 3.5vw, 3rem);
+  padding-bottom: clamp(1.5rem, 2.8vw, 2.25rem);
 }
 
 .eyebrow {
-  margin: 0 0 0.75rem;
-  color: var(--forma-text-secondary);
+  margin: 0 0 0.55rem;
+  color: var(--forma-color-forest-green);
   font-family: var(--forma-font-ui);
   font-size: 0.68rem;
   font-weight: 600;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.18em;
   line-height: 1.4;
   text-transform: uppercase;
 }
@@ -26,26 +26,26 @@
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 1.5rem 3rem;
+  gap: 1.25rem 2.5rem;
 }
 
 .heading {
   margin: 0;
   color: var(--forma-color-charcoal);
   font-family: var(--forma-font-editorial);
-  font-size: clamp(2.75rem, 5vw, 4.5rem);
+  font-size: clamp(2.35rem, 4.2vw, 3.75rem);
   font-weight: 400;
-  letter-spacing: -0.035em;
-  line-height: 0.96;
+  letter-spacing: -0.03em;
+  line-height: 1;
 }
 
 .description {
-  max-width: 28rem;
+  max-width: 26rem;
   margin: 0;
   color: var(--forma-text-secondary);
   font-family: var(--forma-font-ui);
-  font-size: clamp(0.9rem, 1.05vw, 0.98rem);
-  line-height: 1.65;
+  font-size: clamp(0.88rem, 1vw, 0.96rem);
+  line-height: 1.6;
   text-align: right;
 }
 
@@ -66,6 +66,6 @@
 
 @media (max-width: 640px) {
   .page {
-    padding: 2rem 1.25rem 4rem;
+    padding: 1.75rem 1.25rem 3.5rem;
   }
 }

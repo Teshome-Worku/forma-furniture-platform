@@ -8,7 +8,7 @@ export type SignInState = { error: string } | null;
 
 export async function signInAction(_: SignInState, formData: FormData): Promise<SignInState> {
   const email = String(formData.get("email") ?? "").trim().toLowerCase();
-  const password = String(formData.get("password") ?? "");
+  const password = String(formData.get("password") ?? "").trim();
   if (!email || !password) return { error: "Enter your email and password." };
 
   let supabase;
@@ -20,12 +20,18 @@ export async function signInAction(_: SignInState, formData: FormData): Promise<
 
   const { error } = await supabase.auth.signInWithPassword({ email, password });
   if (error) {
+    console.error("[admin sign-in] Supabase auth error:", error.status ?? "unknown", error.code ?? error.name);
     if (error.code === "email_not_confirmed") {
       return {
         error: "Your administrator email is not confirmed yet. Run `npm run seed:admin` and try again.",
       };
     }
-    return { error: "Sign-in failed. Check your email and password and try again." };
+    if (error.code === "invalid_credentials") {
+      return {
+        error: "Invalid email or password. Use the exact FORMA_ADMIN_EMAIL and FORMA_ADMIN_PASSWORD values from apps/admin/.env.local.",
+      };
+    }
+    return { error: "Sign-in failed. Check your connection and credentials, then try again." };
   }
 
   const identity = await getAdminIdentity();

@@ -1,6 +1,7 @@
 import styles from "./dashboard.module.css";
 
 export const metadata = { title: "Overview | FORMA Admin" };
+export const instant = false;
 
 export default function DashboardPage() {
   return (

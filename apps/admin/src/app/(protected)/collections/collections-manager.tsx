@@ -1,12 +1,14 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState, useTransition, type FormEvent } from "react";
+import { useEffect, useState, useTransition, type FormEvent } from "react";
 import {
   deleteCollectionAction,
   saveCollectionAction,
   toggleCollectionPublishedAction,
 } from "@/app/(protected)/catalog-actions";
+import modalStyles from "@/components/admin-modal.module.css";
+import { ConfirmModal } from "@/components/confirm-modal";
 import {
   resolveAdminImageUrl,
   slugify,
@@ -36,7 +38,17 @@ export function CollectionsManager({ collections }: CollectionsManagerProps) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
   const [editing, setEditing] = useState<typeof EMPTY_FORM | null>(null);
+  const [deleteTarget, setDeleteTarget] = useState<AdminCollection | null>(null);
   const [feedback, setFeedback] = useState<{ type: "ok" | "err"; text: string } | null>(null);
+
+  useEffect(() => {
+    if (!editing) return;
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape" && !isPending) setEditing(null);
+    }
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [editing, isPending]);
 
   function startEdit(col: AdminCollection) {
     setFeedback(null);
@@ -84,174 +96,6 @@ export function CollectionsManager({ collections }: CollectionsManagerProps) {
         >
           {feedback.text}
         </div>
-      ) : null}
-
-      {editing ? (
-        <form className={ui.card} onSubmit={handleSave}>
-          <div className={ui.cardHeader}>
-            <h2 className={ui.cardTitle}>
-              {editing.id ? `Edit ${editing.name}` : "New collection"}
-            </h2>
-            <button
-              type="button"
-              className={ui.secondaryBtn}
-              onClick={() => setEditing(null)}
-            >
-              Cancel
-            </button>
-          </div>
-
-          <div className={ui.formGrid}>
-            <label className={ui.formField}>
-              <span className={ui.fieldLabel}>Collection name *</span>
-              <input
-                className={ui.input}
-                required
-                value={editing.name}
-                onChange={(e) =>
-                  setEditing((prev) =>
-                    prev
-                      ? {
-                          ...prev,
-                          name: e.target.value,
-                          slug: prev.id ? prev.slug : slugify(e.target.value),
-                        }
-                      : null,
-                  )
-                }
-              />
-            </label>
-
-            <label className={ui.formField}>
-              <span className={ui.fieldLabel}>Slug *</span>
-              <input
-                className={ui.input}
-                required
-                value={editing.slug}
-                onChange={(e) =>
-                  setEditing((prev) => (prev ? { ...prev, slug: e.target.value } : null))
-                }
-              />
-            </label>
-
-            <label className={ui.formField}>
-              <span className={ui.fieldLabel}>Subtitle</span>
-              <input
-                className={ui.input}
-                value={editing.subtitle}
-                onChange={(e) =>
-                  setEditing((prev) => (prev ? { ...prev, subtitle: e.target.value } : null))
-                }
-              />
-            </label>
-
-            <label className={ui.formField}>
-              <span className={ui.fieldLabel}>Sort order</span>
-              <input
-                className={ui.input}
-                type="number"
-                value={editing.sortOrder}
-                onChange={(e) =>
-                  setEditing((prev) =>
-                    prev ? { ...prev, sortOrder: Number(e.target.value) } : null,
-                  )
-                }
-              />
-            </label>
-
-            <label className={ui.formField}>
-              <span className={ui.fieldLabel}>Image URL *</span>
-              <input
-                className={ui.input}
-                required
-                placeholder="/images/collections/living-room.jpg"
-                value={editing.imageUrl}
-                onChange={(e) =>
-                  setEditing((prev) => (prev ? { ...prev, imageUrl: e.target.value } : null))
-                }
-              />
-            </label>
-
-            <label className={ui.formField}>
-              <span className={ui.fieldLabel}>Image alt text</span>
-              <input
-                className={ui.input}
-                value={editing.imageAlt}
-                onChange={(e) =>
-                  setEditing((prev) => (prev ? { ...prev, imageAlt: e.target.value } : null))
-                }
-              />
-            </label>
-
-            <label className={ui.formField}>
-              <span className={ui.fieldLabel}>Orientation</span>
-              <select
-                className={ui.select}
-                value={editing.orientation}
-                onChange={(e) =>
-                  setEditing((prev) =>
-                    prev
-                      ? {
-                          ...prev,
-                          orientation: e.target.value as "landscape" | "portrait",
-                        }
-                      : null,
-                  )
-                }
-              >
-                <option value="landscape">Landscape</option>
-                <option value="portrait">Portrait</option>
-              </select>
-            </label>
-
-            <div className={ui.checkboxRow} style={{ alignItems: "end", paddingBottom: "0.55rem" }}>
-              <label className={ui.checkboxLabel}>
-                <input
-                  type="checkbox"
-                  checked={editing.isPublished}
-                  onChange={(e) =>
-                    setEditing((prev) =>
-                      prev ? { ...prev, isPublished: e.target.checked } : null,
-                    )
-                  }
-                />
-                <span>Published</span>
-              </label>
-            </div>
-
-            <label className={`${ui.formField} ${ui.formFieldFull}`}>
-              <span className={ui.fieldLabel}>Short description</span>
-              <textarea
-                className={ui.textarea}
-                value={editing.description}
-                onChange={(e) =>
-                  setEditing((prev) =>
-                    prev ? { ...prev, description: e.target.value } : null,
-                  )
-                }
-              />
-            </label>
-
-            <label className={`${ui.formField} ${ui.formFieldFull}`}>
-              <span className={ui.fieldLabel}>Editorial intro</span>
-              <textarea
-                className={ui.textarea}
-                value={editing.editorialIntro}
-                onChange={(e) =>
-                  setEditing((prev) =>
-                    prev ? { ...prev, editorialIntro: e.target.value } : null,
-                  )
-                }
-              />
-            </label>
-          </div>
-
-          <div className={ui.headerActions} style={{ marginTop: "1.25rem" }}>
-            <button type="submit" className={ui.primaryBtn} disabled={isPending}>
-              {isPending ? "Saving…" : "Save collection"}
-            </button>
-          </div>
-        </form>
       ) : null}
 
       <div className={ui.card}>
@@ -343,29 +187,7 @@ export function CollectionsManager({ collections }: CollectionsManagerProps) {
                           type="button"
                           disabled={isPending}
                           className={`${ui.smallBtn} ${ui.smallDanger}`}
-                          onClick={() => {
-                            if (
-                              window.confirm(
-                                `Delete "${col.name}"? Products linked to it will stay in the catalog.`,
-                              )
-                            ) {
-                              startTransition(async () => {
-                                const res = await deleteCollectionAction(col.id);
-                                if (!res.ok) {
-                                  setFeedback({
-                                    type: "err",
-                                    text: res.error || "Delete failed.",
-                                  });
-                                } else {
-                                  setFeedback({
-                                    type: "ok",
-                                    text: res.message || "Collection deleted.",
-                                  });
-                                }
-                                router.refresh();
-                              });
-                            }
-                          }}
+                          onClick={() => setDeleteTarget(col)}
                         >
                           Delete
                         </button>
@@ -378,6 +200,240 @@ export function CollectionsManager({ collections }: CollectionsManagerProps) {
           </div>
         )}
       </div>
+
+      {editing ? (
+        <div
+          className={modalStyles.backdrop}
+          role="presentation"
+          onClick={() => {
+            if (!isPending) setEditing(null);
+          }}
+        >
+          <div
+            className={`${modalStyles.dialog} ${modalStyles.dialogWide}`}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="collection-modal-title"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className={modalStyles.header}>
+              <div>
+                <p className={modalStyles.eyebrow}>
+                  {editing.id ? "Edit collection" : "New collection"}
+                </p>
+                <h2 className={modalStyles.title} id="collection-modal-title">
+                  {editing.id ? editing.name : "Add room collection"}
+                </h2>
+              </div>
+              <button
+                type="button"
+                className={modalStyles.closeBtn}
+                disabled={isPending}
+                onClick={() => setEditing(null)}
+                aria-label="Close dialog"
+              >
+                ×
+              </button>
+            </div>
+
+            <form id="collection-editor-form" className={modalStyles.body} onSubmit={handleSave}>
+              <div className={ui.formGrid}>
+                <label className={ui.formField}>
+                  <span className={ui.fieldLabel}>Collection name *</span>
+                  <input
+                    className={ui.input}
+                    required
+                    value={editing.name}
+                    onChange={(e) =>
+                      setEditing((prev) =>
+                        prev
+                          ? {
+                              ...prev,
+                              name: e.target.value,
+                              slug: prev.id ? prev.slug : slugify(e.target.value),
+                            }
+                          : null,
+                      )
+                    }
+                  />
+                </label>
+
+                <label className={ui.formField}>
+                  <span className={ui.fieldLabel}>Slug *</span>
+                  <input
+                    className={ui.input}
+                    required
+                    value={editing.slug}
+                    onChange={(e) =>
+                      setEditing((prev) => (prev ? { ...prev, slug: e.target.value } : null))
+                    }
+                  />
+                </label>
+
+                <label className={ui.formField}>
+                  <span className={ui.fieldLabel}>Subtitle</span>
+                  <input
+                    className={ui.input}
+                    value={editing.subtitle}
+                    onChange={(e) =>
+                      setEditing((prev) => (prev ? { ...prev, subtitle: e.target.value } : null))
+                    }
+                  />
+                </label>
+
+                <label className={ui.formField}>
+                  <span className={ui.fieldLabel}>Sort order</span>
+                  <input
+                    className={ui.input}
+                    type="number"
+                    value={editing.sortOrder}
+                    onChange={(e) =>
+                      setEditing((prev) =>
+                        prev ? { ...prev, sortOrder: Number(e.target.value) } : null,
+                      )
+                    }
+                  />
+                </label>
+
+                <label className={ui.formField}>
+                  <span className={ui.fieldLabel}>Image URL *</span>
+                  <input
+                    className={ui.input}
+                    required
+                    placeholder="/images/collections/living-room.jpg"
+                    value={editing.imageUrl}
+                    onChange={(e) =>
+                      setEditing((prev) => (prev ? { ...prev, imageUrl: e.target.value } : null))
+                    }
+                  />
+                </label>
+
+                <label className={ui.formField}>
+                  <span className={ui.fieldLabel}>Image alt text</span>
+                  <input
+                    className={ui.input}
+                    value={editing.imageAlt}
+                    onChange={(e) =>
+                      setEditing((prev) => (prev ? { ...prev, imageAlt: e.target.value } : null))
+                    }
+                  />
+                </label>
+
+                <label className={ui.formField}>
+                  <span className={ui.fieldLabel}>Orientation</span>
+                  <select
+                    className={ui.select}
+                    value={editing.orientation}
+                    onChange={(e) =>
+                      setEditing((prev) =>
+                        prev
+                          ? {
+                              ...prev,
+                              orientation: e.target.value as "landscape" | "portrait",
+                            }
+                          : null,
+                      )
+                    }
+                  >
+                    <option value="landscape">Landscape</option>
+                    <option value="portrait">Portrait</option>
+                  </select>
+                </label>
+
+                <div className={ui.checkboxRow} style={{ alignItems: "end", paddingBottom: "0.55rem" }}>
+                  <label className={ui.checkboxLabel}>
+                    <input
+                      type="checkbox"
+                      checked={editing.isPublished}
+                      onChange={(e) =>
+                        setEditing((prev) =>
+                          prev ? { ...prev, isPublished: e.target.checked } : null,
+                        )
+                      }
+                    />
+                    <span>Published</span>
+                  </label>
+                </div>
+
+                <label className={`${ui.formField} ${ui.formFieldFull}`}>
+                  <span className={ui.fieldLabel}>Short description</span>
+                  <textarea
+                    className={ui.textarea}
+                    value={editing.description}
+                    onChange={(e) =>
+                      setEditing((prev) =>
+                        prev ? { ...prev, description: e.target.value } : null,
+                      )
+                    }
+                  />
+                </label>
+
+                <label className={`${ui.formField} ${ui.formFieldFull}`}>
+                  <span className={ui.fieldLabel}>Editorial intro</span>
+                  <textarea
+                    className={ui.textarea}
+                    value={editing.editorialIntro}
+                    onChange={(e) =>
+                      setEditing((prev) =>
+                        prev ? { ...prev, editorialIntro: e.target.value } : null,
+                      )
+                    }
+                  />
+                </label>
+              </div>
+            </form>
+
+            <div className={modalStyles.footer}>
+              <button
+                type="button"
+                className={modalStyles.cancelBtn}
+                disabled={isPending}
+                onClick={() => setEditing(null)}
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                form="collection-editor-form"
+                className={modalStyles.confirmBtn}
+                disabled={isPending}
+              >
+                {isPending ? "Saving…" : "Save collection"}
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : null}
+
+      <ConfirmModal
+        open={Boolean(deleteTarget)}
+        title="Delete collection?"
+        itemName={deleteTarget?.name}
+        description="Products currently linked to this collection will remain in the catalog, but the room collection page itself will be removed."
+        confirmLabel="Delete collection"
+        pending={isPending}
+        onCancel={() => setDeleteTarget(null)}
+        onConfirm={() => {
+          if (!deleteTarget) return;
+          const targetId = deleteTarget.id;
+          startTransition(async () => {
+            const res = await deleteCollectionAction(targetId);
+            setDeleteTarget(null);
+            if (!res.ok) {
+              setFeedback({
+                type: "err",
+                text: res.error || "Delete failed.",
+              });
+            } else {
+              setFeedback({
+                type: "ok",
+                text: res.message || "Collection deleted.",
+              });
+            }
+            router.refresh();
+          });
+        }}
+      />
     </div>
   );
 }

@@ -7,6 +7,7 @@ import {
   deleteProductAction,
   saveProductAction,
 } from "@/app/(protected)/catalog-actions";
+import { ConfirmModal } from "@/components/confirm-modal";
 import {
   resolveAdminImageUrl,
   slugify,
@@ -39,6 +40,7 @@ export function ProductEditor({
   const [success, setSuccess] = useState<string | null>(
     savedBanner ? "Product created successfully." : null,
   );
+  const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
 
   const [name, setName] = useState(initialProduct?.name ?? "");
   const [slug, setSlug] = useState(initialProduct?.slug ?? "");
@@ -145,10 +147,10 @@ export function ProductEditor({
 
   function handleDelete() {
     if (!initialProduct) return;
-    if (!window.confirm(`Delete "${initialProduct.name}" permanently?`)) return;
     startTransition(async () => {
       const res = await deleteProductAction(initialProduct.id);
       if (!res.ok) {
+        setConfirmDeleteOpen(false);
         setError(res.error || "Unable to delete product.");
       } else {
         router.push("/products");
@@ -573,12 +575,23 @@ export function ProductEditor({
             type="button"
             className={ui.dangerBtn}
             disabled={isPending}
-            onClick={handleDelete}
+            onClick={() => setConfirmDeleteOpen(true)}
           >
             Delete product
           </button>
         ) : null}
       </div>
+
+      <ConfirmModal
+        open={confirmDeleteOpen}
+        title="Delete product?"
+        itemName={initialProduct?.name}
+        description="This will permanently remove the product, its images, finishes, and collection links from the catalog. This action cannot be undone."
+        confirmLabel="Delete product"
+        pending={isPending}
+        onCancel={() => setConfirmDeleteOpen(false)}
+        onConfirm={handleDelete}
+      />
     </form>
   );
 }

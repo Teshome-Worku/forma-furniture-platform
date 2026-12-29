@@ -8,6 +8,7 @@ import {
   toggleProductFieldAction,
   updateProductAvailabilityAction,
 } from "@/app/(protected)/catalog-actions";
+import { ConfirmModal } from "@/components/confirm-modal";
 import {
   formatEtb,
   resolveAdminImageUrl,
@@ -29,6 +30,7 @@ export function ProductsManager({ products, categories }: ProductsManagerProps) 
   const [categoryFilter, setCategoryFilter] = useState("all");
   const [statusFilter, setStatusFilter] = useState("all");
   const [feedback, setFeedback] = useState<{ type: "ok" | "err"; text: string } | null>(null);
+  const [deleteTarget, setDeleteTarget] = useState<AdminProductSummary | null>(null);
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -226,15 +228,7 @@ export function ProductsManager({ products, categories }: ProductsManagerProps) 
                         type="button"
                         disabled={isPending}
                         className={`${ui.smallBtn} ${ui.smallDanger}`}
-                        onClick={() => {
-                          if (
-                            window.confirm(
-                              `Delete "${product.name}"? This cannot be undone.`,
-                            )
-                          ) {
-                            runAction(() => deleteProductAction(product.id));
-                          }
-                        }}
+                        onClick={() => setDeleteTarget(product)}
                       >
                         Delete
                       </button>
@@ -246,6 +240,31 @@ export function ProductsManager({ products, categories }: ProductsManagerProps) 
           </table>
         </div>
       )}
+
+      <ConfirmModal
+        open={Boolean(deleteTarget)}
+        title="Delete product?"
+        itemName={deleteTarget?.name}
+        description="This will permanently remove the product, its images, finishes, and collection links. This action cannot be undone."
+        confirmLabel="Delete product"
+        pending={isPending}
+        onCancel={() => setDeleteTarget(null)}
+        onConfirm={() => {
+          if (!deleteTarget) return;
+          const targetId = deleteTarget.id;
+          setFeedback(null);
+          startTransition(async () => {
+            const res = await deleteProductAction(targetId);
+            setDeleteTarget(null);
+            if (!res.ok) {
+              setFeedback({ type: "err", text: res.error || "Action failed." });
+            } else if (res.message) {
+              setFeedback({ type: "ok", text: res.message });
+            }
+            router.refresh();
+          });
+        }}
+      />
     </div>
   );
 }

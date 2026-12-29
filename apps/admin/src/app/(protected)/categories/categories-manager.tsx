@@ -7,6 +7,7 @@ import {
   deleteCategoryAction,
   updateCategoryAction,
 } from "@/app/(protected)/catalog-actions";
+import { ConfirmModal } from "@/components/confirm-modal";
 import type { AdminCategory } from "@/lib/catalog-types";
 import ui from "../admin-ui.module.css";
 
@@ -23,6 +24,7 @@ export function CategoriesManager({ categories }: CategoriesManagerProps) {
   const [editName, setEditName] = useState("");
   const [editOrder, setEditOrder] = useState("0");
   const [feedback, setFeedback] = useState<{ type: "ok" | "err"; text: string } | null>(null);
+  const [deleteTarget, setDeleteTarget] = useState<AdminCategory | null>(null);
 
   function handleCreate(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -184,25 +186,7 @@ export function CategoriesManager({ categories }: CategoriesManagerProps) {
                                     : undefined
                                 }
                                 className={`${ui.smallBtn} ${ui.smallDanger}`}
-                                onClick={() => {
-                                  if (window.confirm(`Delete category "${cat.name}"?`)) {
-                                    startTransition(async () => {
-                                      const res = await deleteCategoryAction(cat.id);
-                                      if (!res.ok) {
-                                        setFeedback({
-                                          type: "err",
-                                          text: res.error || "Delete failed.",
-                                        });
-                                      } else {
-                                        setFeedback({
-                                          type: "ok",
-                                          text: res.message || "Category deleted.",
-                                        });
-                                      }
-                                      router.refresh();
-                                    });
-                                  }
-                                }}
+                                onClick={() => setDeleteTarget(cat)}
                               >
                                 Delete
                               </button>
@@ -218,6 +202,36 @@ export function CategoriesManager({ categories }: CategoriesManagerProps) {
           </div>
         )}
       </div>
+
+      <ConfirmModal
+        open={Boolean(deleteTarget)}
+        title="Delete category?"
+        itemName={deleteTarget?.name}
+        description="This permanently removes the category from the catalog. This action cannot be undone."
+        confirmLabel="Delete category"
+        pending={isPending}
+        onCancel={() => setDeleteTarget(null)}
+        onConfirm={() => {
+          if (!deleteTarget) return;
+          const targetId = deleteTarget.id;
+          startTransition(async () => {
+            const res = await deleteCategoryAction(targetId);
+            setDeleteTarget(null);
+            if (!res.ok) {
+              setFeedback({
+                type: "err",
+                text: res.error || "Delete failed.",
+              });
+            } else {
+              setFeedback({
+                type: "ok",
+                text: res.message || "Category deleted.",
+              });
+            }
+            router.refresh();
+          });
+        }}
+      />
     </div>
   );
 }

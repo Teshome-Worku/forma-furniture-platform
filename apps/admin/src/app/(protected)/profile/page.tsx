@@ -39,6 +39,7 @@ export default async function ProfilePage() {
         initialName={fullName}
         initialAvatarUrl={avatarUrl}
         email={admin.email}
+        pendingEmail={user?.new_email ?? null}
         createdAt={user?.created_at ?? null}
         lastSignInAt={user?.last_sign_in_at ?? null}
       />

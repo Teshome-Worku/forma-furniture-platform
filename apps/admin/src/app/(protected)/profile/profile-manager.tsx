@@ -6,6 +6,7 @@ import { ConfirmModal } from "@/components/confirm-modal";
 import ui from "../admin-ui.module.css";
 import {
   changePasswordAction,
+  requestEmailChangeAction,
   updateProfileAvatarAction,
   updateProfileNameAction,
 } from "./profile-actions";
@@ -14,6 +15,7 @@ type ProfileManagerProps = {
   initialName: string;
   initialAvatarUrl: string | null;
   email: string;
+  pendingEmail: string | null;
   createdAt: string | null;
   lastSignInAt: string | null;
 };
@@ -44,12 +46,14 @@ export function ProfileManager({
   initialName,
   initialAvatarUrl,
   email,
+  pendingEmail,
   createdAt,
   lastSignInAt,
 }: ProfileManagerProps) {
   const router = useRouter();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [isPendingName, startNameTransition] = useTransition();
+  const [isPendingEmail, startEmailTransition] = useTransition();
   const [isPendingPw, startPwTransition] = useTransition();
   const [isPendingAvatar, startAvatarTransition] = useTransition();
   const [isUploadingAvatar, setIsUploadingAvatar] = useState(false);
@@ -63,6 +67,13 @@ export function ProfileManager({
 
   const [fullName, setFullName] = useState(initialName);
   const [nameFeedback, setNameFeedback] = useState<{
+    type: "ok" | "err";
+    text: string;
+  } | null>(null);
+
+  const [newEmail, setNewEmail] = useState("");
+  const [emailPassword, setEmailPassword] = useState("");
+  const [emailFeedback, setEmailFeedback] = useState<{
     type: "ok" | "err";
     text: string;
   } | null>(null);
@@ -162,6 +173,28 @@ export function ProfileManager({
         setNameFeedback({ type: "err", text: res.error || "Update failed." });
       } else {
         setNameFeedback({ type: "ok", text: res.message || "Saved." });
+        router.refresh();
+      }
+    });
+  }
+
+  function handleEmailSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setEmailFeedback(null);
+    startEmailTransition(async () => {
+      const res = await requestEmailChangeAction({
+        newEmail,
+        currentPassword: emailPassword,
+      });
+      if (!res.ok) {
+        setEmailFeedback({ type: "err", text: res.error || "Update failed." });
+      } else {
+        setNewEmail("");
+        setEmailPassword("");
+        setEmailFeedback({
+          type: "ok",
+          text: res.message || "Verification email sent.",
+        });
         router.refresh();
       }
     });
@@ -395,6 +428,74 @@ export function ProfileManager({
             disabled={isPendingName}
           >
             {isPendingName ? "Saving…" : "Save profile"}
+          </button>
+        </div>
+      </form>
+
+      <form className={ui.card} onSubmit={handleEmailSubmit}>
+        <div className={ui.cardHeader}>
+          <div>
+            <h2 className={ui.cardTitle}>Change email address</h2>
+            <p className={ui.productMeta}>
+              Your email only updates after you click the verification link sent by Supabase Auth.
+            </p>
+          </div>
+        </div>
+
+        {pendingEmail ? (
+          <div className={ui.alertBanner} role="status">
+            <p className={ui.alertTitle}>Verification pending</p>
+            <p style={{ margin: 0 }}>
+              A change to <strong>{pendingEmail}</strong> is awaiting confirmation. Check both your current and new email inboxes to complete it.
+            </p>
+          </div>
+        ) : null}
+
+        {emailFeedback ? (
+          <div
+            className={
+              emailFeedback.type === "err" ? ui.alertBanner : ui.successBanner
+            }
+            role={emailFeedback.type === "err" ? "alert" : "status"}
+          >
+            {emailFeedback.text}
+          </div>
+        ) : null}
+
+        <div className={ui.formGrid}>
+          <label className={ui.formField}>
+            <span className={ui.fieldLabel}>New email address</span>
+            <input
+              className={ui.input}
+              type="email"
+              autoComplete="email"
+              required
+              placeholder="new-owner@example.com"
+              value={newEmail}
+              onChange={(e) => setNewEmail(e.target.value)}
+            />
+          </label>
+
+          <label className={ui.formField}>
+            <span className={ui.fieldLabel}>Current password</span>
+            <input
+              className={ui.input}
+              type="password"
+              autoComplete="current-password"
+              required
+              value={emailPassword}
+              onChange={(e) => setEmailPassword(e.target.value)}
+            />
+          </label>
+        </div>
+
+        <div className={ui.headerActions} style={{ marginTop: "1.25rem" }}>
+          <button
+            type="submit"
+            className={ui.primaryBtn}
+            disabled={isPendingEmail}
+          >
+            {isPendingEmail ? "Sending verification…" : "Send verification link"}
           </button>
         </div>
       </form>

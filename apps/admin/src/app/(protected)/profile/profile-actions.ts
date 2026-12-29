@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { headers } from "next/headers";
 import { requireAdmin } from "@/lib/admin-auth";
 import { createAdminServiceClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
@@ -154,4 +155,60 @@ export async function changePasswordAction(input: {
   }
 
   return { ok: true, message: "Password changed successfully." };
+}
+
+export async function requestEmailChangeAction(input: {
+  newEmail: string;
+  currentPassword: string;
+}): Promise<ProfileActionResult> {
+  const admin = await requireAdmin();
+  const newEmail = input.newEmail.trim().toLowerCase();
+  const currentPassword = input.currentPassword;
+
+  if (!newEmail || !currentPassword) {
+    return { ok: false, error: "Enter both your new email address and current password." };
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(newEmail)) {
+    return { ok: false, error: "Enter a valid email address." };
+  }
+  if (newEmail === admin.email.trim().toLowerCase()) {
+    return { ok: false, error: "New email address must be different from your current email." };
+  }
+
+  // Re-authenticate with the current password before initiating an email change.
+  const supabase = await createClient();
+  const { error: verifyError } = await supabase.auth.signInWithPassword({
+    email: admin.email,
+    password: currentPassword,
+  });
+
+  if (verifyError) {
+    return { ok: false, error: "Current password is incorrect." };
+  }
+
+  const headerStore = await headers();
+  const host = headerStore.get("x-forwarded-host") || headerStore.get("host");
+  const proto = headerStore.get("x-forwarded-proto") || (host?.startsWith("localhost") ? "http" : "https");
+  const emailRedirectTo = host
+    ? `${proto}://${host}/auth/callback?next=/profile`
+    : undefined;
+
+  const { error: updateError } = await supabase.auth.updateUser(
+    { email: newEmail },
+    emailRedirectTo ? { emailRedirectTo } : undefined,
+  );
+
+  if (updateError) {
+    return {
+      ok: false,
+      error: updateError.message || "Could not start the email change request.",
+    };
+  }
+
+  revalidatePath("/profile");
+  return {
+    ok: true,
+    message:
+      "Verification email sent. Check your inbox (and your current email inbox if double confirmation is enabled in Supabase) to confirm the change.",
+  };
 }

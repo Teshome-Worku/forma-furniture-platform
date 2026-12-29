@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useStorefrontStore } from "@/components/providers/storefront-store-provider";
 import styles from "./storefront-header.module.css";
 
@@ -10,6 +11,14 @@ function SearchIcon() {
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <circle cx="10.8" cy="10.8" r="6.3" />
       <path d="m15.5 15.5 4.2 4.2" />
+    </svg>
+  );
+}
+
+function CloseIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="m6 6 12 12M18 6 6 18" />
     </svg>
   );
 }
@@ -37,24 +46,119 @@ function BagIcon() {
 
 export function HeaderActions() {
   const pathname = usePathname();
+  const router = useRouter();
   const { isHydrated, wishlistCount, bagItemCount } = useStorefrontStore();
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [query, setQuery] = useState("");
+  const inputRef = useRef<HTMLInputElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
 
   const shownWishlistCount = isHydrated ? wishlistCount : 0;
   const shownBagCount = isHydrated ? bagItemCount : 0;
   const isWishlistActive = pathname === "/wishlist" || pathname.startsWith("/wishlist/");
   const isBagActive = pathname === "/bag" || pathname.startsWith("/bag/");
 
+  useEffect(() => {
+    if (!searchOpen) return;
+    inputRef.current?.focus();
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setSearchOpen(false);
+        toggleRef.current?.focus();
+      }
+    }
+
+    function handlePointerDown(event: PointerEvent) {
+      const target = event.target;
+      if (!(target instanceof Node)) return;
+      if (
+        panelRef.current &&
+        !panelRef.current.contains(target) &&
+        toggleRef.current &&
+        !toggleRef.current.contains(target)
+      ) {
+        setSearchOpen(false);
+      }
+    }
+
+    window.addEventListener("keydown", handleKeyDown);
+    document.addEventListener("pointerdown", handlePointerDown);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("pointerdown", handlePointerDown);
+    };
+  }, [searchOpen]);
+
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const trimmed = query.trim();
+    setSearchOpen(false);
+    if (trimmed) {
+      router.push(`/shop?q=${encodeURIComponent(trimmed)}`);
+    } else {
+      router.push("/shop");
+    }
+  }
+
   return (
     <>
       <button
-        className={styles.iconButton}
+        ref={toggleRef}
+        className={`${styles.iconButton} ${searchOpen ? styles.iconButtonActive : ""}`}
         type="button"
-        disabled
-        aria-label="Search (coming soon)"
-        title="Search is not yet available"
+        aria-label={searchOpen ? "Close search" : "Search furniture"}
+        aria-expanded={searchOpen}
+        aria-controls="header-search-panel"
+        onClick={() => setSearchOpen((open) => !open)}
       >
-        <SearchIcon />
+        {searchOpen ? <CloseIcon /> : <SearchIcon />}
       </button>
+
+      {searchOpen ? (
+        <div
+          id="header-search-panel"
+          ref={panelRef}
+          className={styles.searchPanel}
+          role="search"
+          aria-label="Search catalog"
+        >
+          <form className={styles.searchForm} onSubmit={handleSubmit}>
+            <span className={styles.searchFormIcon} aria-hidden="true">
+              <SearchIcon />
+            </span>
+            <label className={styles.visuallyHidden} htmlFor="header-search-input">
+              Search furniture, material, or SKU
+            </label>
+            <input
+              ref={inputRef}
+              id="header-search-input"
+              className={styles.searchInput}
+              type="search"
+              placeholder="Search sofas, walnut tables, chairs, SKU…"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+            />
+            {query ? (
+              <button
+                type="button"
+                className={styles.searchClear}
+                onClick={() => {
+                  setQuery("");
+                  inputRef.current?.focus();
+                }}
+                aria-label="Clear search query"
+              >
+                ×
+              </button>
+            ) : null}
+            <button type="submit" className={styles.searchSubmit}>
+              Search
+            </button>
+          </form>
+        </div>
+      ) : null}
 
       <Link
         href="/wishlist"

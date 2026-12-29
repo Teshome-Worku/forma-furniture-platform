@@ -96,6 +96,7 @@ type CatalogBrowserProps = {
   products: Product[];
   categories?: ProductCategory[];
   contextLabel?: string;
+  initialSearchQuery?: string;
 };
 
 const PRICE_RANGES: { key: PriceRangeKey; label: string; min: number; max: number }[] = [
@@ -138,11 +139,12 @@ export function CatalogBrowser({
   products,
   categories,
   contextLabel = "furniture",
+  initialSearchQuery = "",
 }: CatalogBrowserProps) {
   const searchInputId = useId();
   const sortSelectId = useId();
 
-  const [searchQuery, setSearchQuery] = useState("");
+  const [searchQuery, setSearchQuery] = useState(initialSearchQuery);
   const [sortBy, setSortBy] = useState<CatalogSortOption>("featured");
   const [selectedCategories, setSelectedCategories] = useState<ProductCategory[]>([]);
   const [selectedAvailability, setSelectedAvailability] = useState<ProductAvailability[]>([]);

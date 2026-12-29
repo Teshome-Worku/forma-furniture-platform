@@ -168,6 +168,119 @@
   cursor: default;
 }
 
+.searchPanel {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  z-index: 35;
+  padding: 0.85rem clamp(1.25rem, 6.2vw, 7rem);
+  border-bottom: 1px solid color-mix(in srgb, var(--forma-border-subtle) 92%, transparent);
+  background: #fbfaf7;
+  box-shadow: 0 10px 28px color-mix(in srgb, var(--forma-color-charcoal) 8%, transparent);
+}
+
+.searchForm {
+  position: relative;
+  display: flex;
+  width: 100%;
+  max-width: 48rem;
+  align-items: center;
+  gap: 0.65rem;
+  margin-inline: auto;
+}
+
+.searchFormIcon {
+  position: absolute;
+  left: 0.85rem;
+  display: grid;
+  place-items: center;
+  color: var(--forma-text-secondary);
+  pointer-events: none;
+}
+
+.searchFormIcon svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.6;
+}
+
+.searchInput {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 2.85rem;
+  padding: 0.5rem 2.2rem 0.5rem 2.55rem;
+  border: 1px solid color-mix(in srgb, var(--forma-border-subtle) 95%, transparent);
+  border-radius: 0.5rem;
+  background: var(--forma-color-white);
+  color: var(--forma-color-charcoal);
+  font-family: var(--forma-font-ui);
+  font-size: 0.9rem;
+  transition: border-color 180ms ease;
+}
+
+.searchInput::placeholder {
+  color: var(--forma-text-secondary);
+  opacity: 1;
+}
+
+.searchInput:focus-visible {
+  outline: none;
+  border-color: var(--forma-color-forest-green);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--forma-color-forest-green) 14%, transparent);
+}
+
+.searchClear {
+  position: absolute;
+  right: 6.4rem;
+  display: grid;
+  width: 1.85rem;
+  height: 1.85rem;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--forma-text-secondary);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.searchClear:hover {
+  background: color-mix(in srgb, var(--forma-color-sand) 45%, transparent);
+  color: var(--forma-color-charcoal);
+}
+
+.searchSubmit {
+  flex: 0 0 auto;
+  min-height: 2.85rem;
+  padding: 0.65rem 1.35rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: var(--forma-color-forest-green);
+  color: var(--forma-color-white);
+  font-family: var(--forma-font-ui);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 180ms ease;
+}
+
+.searchSubmit:hover {
+  background: var(--forma-color-charcoal);
+}
+
+.searchSubmit:focus-visible,
+.searchClear:focus-visible {
+  outline: 2px solid var(--forma-color-forest-green);
+  outline-offset: 2px;
+}
+
 .mobileMenu {
   position: static;
 }

@@ -6,6 +6,8 @@ import styles from "./sign-in.module.css";
 
 export function SignInForm() {
   const [state, action, pending] = useActionState(signInAction, null);
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
 
   return (
@@ -19,6 +21,8 @@ export function SignInForm() {
         name="email"
         type="email"
         autoComplete="username"
+        value={email}
+        onChange={(event) => setEmail(event.target.value)}
         required
       />
 
@@ -32,6 +36,8 @@ export function SignInForm() {
           name="password"
           type={showPassword ? "text" : "password"}
           autoComplete="current-password"
+          value={password}
+          onChange={(event) => setPassword(event.target.value)}
           required
         />
         <button

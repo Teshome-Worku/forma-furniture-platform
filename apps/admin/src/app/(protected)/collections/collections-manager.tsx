@@ -37,6 +37,7 @@ const EMPTY_FORM = {
 export function CollectionsManager({ collections }: CollectionsManagerProps) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
+  const [isUploading, setIsUploading] = useState(false);
   const [editing, setEditing] = useState<typeof EMPTY_FORM | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<AdminCollection | null>(null);
   const [feedback, setFeedback] = useState<{ type: "ok" | "err"; text: string } | null>(null);
@@ -295,18 +296,90 @@ export function CollectionsManager({ collections }: CollectionsManagerProps) {
                   />
                 </label>
 
-                <label className={ui.formField}>
-                  <span className={ui.fieldLabel}>Image URL *</span>
-                  <input
-                    className={ui.input}
-                    required
-                    placeholder="/images/collections/living-room.jpg"
-                    value={editing.imageUrl}
-                    onChange={(e) =>
-                      setEditing((prev) => (prev ? { ...prev, imageUrl: e.target.value } : null))
-                    }
-                  />
-                </label>
+                <div className={`${ui.formField} ${ui.formFieldFull}`}>
+                  <span className={ui.fieldLabel}>Collection cover image *</span>
+                  <div
+                    style={{
+                      display: "grid",
+                      gridTemplateColumns: "3.6rem minmax(0, 1fr) auto",
+                      gap: "0.65rem",
+                      alignItems: "center",
+                    }}
+                  >
+                    {editing.imageUrl.trim() ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        className={ui.thumb}
+                        src={resolveAdminImageUrl(editing.imageUrl.trim())}
+                        alt={editing.imageAlt || "Collection preview"}
+                      />
+                    ) : (
+                      <div className={ui.thumb} />
+                    )}
+                    <input
+                      className={ui.input}
+                      required
+                      placeholder="Upload an image or paste /images/collections/..."
+                      value={editing.imageUrl}
+                      onChange={(e) =>
+                        setEditing((prev) =>
+                          prev ? { ...prev, imageUrl: e.target.value } : null,
+                        )
+                      }
+                    />
+                    <label
+                      className={ui.secondaryBtn}
+                      style={{ cursor: isUploading ? "wait" : "pointer" }}
+                    >
+                      {isUploading ? "Uploading…" : "Upload"}
+                      <input
+                        type="file"
+                        accept="image/jpeg,image/png,image/webp,image/avif"
+                        hidden
+                        disabled={isUploading}
+                        onChange={async (e) => {
+                          const file = e.target.files?.[0];
+                          e.target.value = "";
+                          if (!file) return;
+                          setFeedback(null);
+                          setIsUploading(true);
+                          try {
+                            const formData = new FormData();
+                            formData.append("file", file);
+                            formData.append("folder", "collections");
+                            const res = await fetch("/api/upload", {
+                              method: "POST",
+                              body: formData,
+                            });
+                            const data = (await res.json().catch(() => ({}))) as {
+                              url?: string;
+                              error?: string;
+                            };
+                            if (!res.ok || !data.url) {
+                              throw new Error(data.error || "Upload failed.");
+                            }
+                            setEditing((prev) =>
+                              prev
+                                ? {
+                                    ...prev,
+                                    imageUrl: data.url!,
+                                    imageAlt: prev.imageAlt.trim() || prev.name,
+                                  }
+                                : null,
+                            );
+                          } catch (err) {
+                            setFeedback({
+                              type: "err",
+                              text: err instanceof Error ? err.message : "Upload failed.",
+                            });
+                          } finally {
+                            setIsUploading(false);
+                          }
+                        }}
+                      />
+                    </label>
+                  </div>
+                </div>
 
                 <label className={ui.formField}>
                   <span className={ui.fieldLabel}>Image alt text</span>

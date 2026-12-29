@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState, useTransition, type FormEvent } from "react";
+import { useRef, useState, useTransition, type FormEvent } from "react";
 import {
   deleteProductAction,
   saveProductAction,
@@ -28,6 +28,25 @@ type ProductEditorProps = {
 type EditableImage = { url: string; alt: string; isPrimary: boolean };
 type EditableFinish = { name: string; swatchHex: string; isDefault: boolean };
 
+async function uploadCatalogImage(file: File, folder: "products" | "collections") {
+  const formData = new FormData();
+  formData.append("file", file);
+  formData.append("folder", folder);
+
+  const response = await fetch("/api/upload", {
+    method: "POST",
+    body: formData,
+  });
+  const payload = (await response.json().catch(() => ({}))) as {
+    url?: string;
+    error?: string;
+  };
+  if (!response.ok || !payload.url) {
+    throw new Error(payload.error || "Image upload failed.");
+  }
+  return payload.url;
+}
+
 export function ProductEditor({
   initialProduct,
   categories,
@@ -35,7 +54,9 @@ export function ProductEditor({
   savedBanner = false,
 }: ProductEditorProps) {
   const router = useRouter();
+  const multiUploadRef = useRef<HTMLInputElement>(null);
   const [isPending, startTransition] = useTransition();
+  const [isUploading, setIsUploading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(
     savedBanner ? "Product created successfully." : null,
@@ -107,6 +128,82 @@ export function ProductEditor({
     );
   }
 
+  async function handleMultiUpload(files: FileList | null) {
+    if (!files || files.length === 0) return;
+    setError(null);
+    setSuccess(null);
+    setIsUploading(true);
+
+    try {
+      const uploaded: EditableImage[] = [];
+      for (const file of Array.from(files)) {
+        const url = await uploadCatalogImage(file, "products");
+        uploaded.push({
+          url,
+          alt: name.trim() || file.name.replace(/\.[^.]+$/, ""),
+          isPrimary: false,
+        });
+      }
+
+      setImages((prev) => {
+        const existing = prev.filter((item) => item.url.trim().length > 0);
+        const merged = [...existing, ...uploaded];
+        if (merged.length > 0 && !merged.some((item) => item.isPrimary)) {
+          merged[0].isPrimary = true;
+        }
+        return merged;
+      });
+      setSuccess(
+        uploaded.length === 1
+          ? "Image uploaded."
+          : `${uploaded.length} images uploaded.`,
+      );
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Image upload failed.");
+    } finally {
+      setIsUploading(false);
+      if (multiUploadRef.current) multiUploadRef.current.value = "";
+    }
+  }
+
+  async function handleSingleRowUpload(index: number, file: File | undefined) {
+    if (!file) return;
+    setError(null);
+    setSuccess(null);
+    setIsUploading(true);
+
+    try {
+      const url = await uploadCatalogImage(file, "products");
+      setImages((prev) =>
+        prev.map((item, i) =>
+          i === index
+            ? {
+                ...item,
+                url,
+                alt: item.alt.trim() || name.trim() || file.name.replace(/\.[^.]+$/, ""),
+              }
+            : item,
+        ),
+      );
+      setSuccess("Image uploaded.");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Image upload failed.");
+    } finally {
+      setIsUploading(false);
+    }
+  }
+
+  function moveImage(index: number, direction: -1 | 1) {
+    setImages((prev) => {
+      const nextIndex = index + direction;
+      if (nextIndex < 0 || nextIndex >= prev.length) return prev;
+      const copy = [...prev];
+      const [item] = copy.splice(index, 1);
+      copy.splice(nextIndex, 0, item);
+      return copy;
+    });
+  }
+
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError(null);
@@ -158,6 +255,8 @@ export function ProductEditor({
       }
     });
   }
+
+  const busy = isPending || isUploading;
 
   return (
     <form className={ui.stack} onSubmit={handleSubmit}>
@@ -384,23 +483,50 @@ export function ProductEditor({
 
       <div className={ui.card}>
         <div className={ui.cardHeader}>
-          <h2 className={ui.cardTitle}>Product images</h2>
-          <button
-            type="button"
-            className={ui.secondaryBtn}
-            onClick={() =>
-              setImages((prev) => [...prev, { url: "", alt: "", isPrimary: false }])
-            }
-          >
-            + Add image
-          </button>
+          <div>
+            <h2 className={ui.cardTitle}>Product images</h2>
+            <p className={ui.productMeta}>
+              Upload JPG, PNG, WebP, or AVIF files (max 10 MB each), or paste an image URL.
+            </p>
+          </div>
+          <div className={ui.headerActions}>
+            <input
+              ref={multiUploadRef}
+              type="file"
+              accept="image/jpeg,image/png,image/webp,image/avif"
+              multiple
+              hidden
+              onChange={(e) => void handleMultiUpload(e.target.files)}
+            />
+            <button
+              type="button"
+              className={ui.primaryBtn}
+              disabled={isUploading}
+              onClick={() => multiUploadRef.current?.click()}
+            >
+              {isUploading ? "Uploading…" : "+ Upload images"}
+            </button>
+            <button
+              type="button"
+              className={ui.secondaryBtn}
+              onClick={() =>
+                setImages((prev) => [...prev, { url: "", alt: "", isPrimary: false }])
+              }
+            >
+              + Add URL row
+            </button>
+          </div>
         </div>
+
         <div className={ui.stack} style={{ gap: "0.7rem" }}>
           {images.map((img, idx) => (
             <div
               key={idx}
               className={`${ui.repeatRow} ${ui.imageRow}`}
-              style={{ gridTemplateColumns: "3.1rem minmax(0, 1.3fr) minmax(0, 1fr) auto auto" }}
+              style={{
+                gridTemplateColumns:
+                  "3.4rem minmax(0, 1.2fr) minmax(0, 0.9fr) auto auto auto",
+              }}
             >
               {img.url.trim() ? (
                 // eslint-disable-next-line @next/next/no-img-element
@@ -412,9 +538,10 @@ export function ProductEditor({
               ) : (
                 <div className={ui.thumb} />
               )}
+
               <input
                 className={ui.input}
-                placeholder="/images/products/example.jpg"
+                placeholder="Uploaded image URL or /images/products/..."
                 value={img.url}
                 onChange={(e) =>
                   setImages((prev) =>
@@ -424,6 +551,7 @@ export function ProductEditor({
                   )
                 }
               />
+
               <input
                 className={ui.input}
                 placeholder="Alt description"
@@ -436,6 +564,24 @@ export function ProductEditor({
                   )
                 }
               />
+
+              <label
+                className={ui.smallBtn}
+                style={{ cursor: isUploading ? "wait" : "pointer" }}
+              >
+                {isUploading ? "…" : "Upload"}
+                <input
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp,image/avif"
+                  hidden
+                  disabled={isUploading}
+                  onChange={(e) => {
+                    void handleSingleRowUpload(idx, e.target.files?.[0]);
+                    e.target.value = "";
+                  }}
+                />
+              </label>
+
               <label className={ui.checkboxLabel}>
                 <input
                   type="radio"
@@ -449,22 +595,43 @@ export function ProductEditor({
                 />
                 <span>Primary</span>
               </label>
-              <button
-                type="button"
-                className={`${ui.smallBtn} ${ui.smallDanger}`}
-                disabled={images.length <= 1}
-                onClick={() =>
-                  setImages((prev) => {
-                    const next = prev.filter((_, i) => i !== idx);
-                    if (next.length > 0 && !next.some((item) => item.isPrimary)) {
-                      next[0].isPrimary = true;
-                    }
-                    return next;
-                  })
-                }
-              >
-                Remove
-              </button>
+
+              <div className={ui.rowActions}>
+                <button
+                  type="button"
+                  className={ui.smallBtn}
+                  disabled={idx === 0}
+                  aria-label="Move image up"
+                  onClick={() => moveImage(idx, -1)}
+                >
+                  ↑
+                </button>
+                <button
+                  type="button"
+                  className={ui.smallBtn}
+                  disabled={idx === images.length - 1}
+                  aria-label="Move image down"
+                  onClick={() => moveImage(idx, 1)}
+                >
+                  ↓
+                </button>
+                <button
+                  type="button"
+                  className={`${ui.smallBtn} ${ui.smallDanger}`}
+                  disabled={images.length <= 1}
+                  onClick={() =>
+                    setImages((prev) => {
+                      const next = prev.filter((_, i) => i !== idx);
+                      if (next.length > 0 && !next.some((item) => item.isPrimary)) {
+                        next[0].isPrimary = true;
+                      }
+                      return next;
+                    })
+                  }
+                >
+                  Remove
+                </button>
+              </div>
             </div>
           ))}
         </div>
@@ -472,7 +639,12 @@ export function ProductEditor({
 
       <div className={ui.card}>
         <div className={ui.cardHeader}>
-          <h2 className={ui.cardTitle}>Finish color options</h2>
+          <div>
+            <h2 className={ui.cardTitle}>Finish color options</h2>
+            <p className={ui.productMeta}>
+              Click any swatch to pick a color visually, or type a hex code.
+            </p>
+          </div>
           <button
             type="button"
             className={ui.secondaryBtn}
@@ -491,18 +663,33 @@ export function ProductEditor({
             <div
               key={idx}
               className={`${ui.repeatRow} ${ui.finishRow}`}
-              style={{ gridTemplateColumns: "2.1rem minmax(0, 1fr) 8.5rem auto auto" }}
+              style={{ gridTemplateColumns: "2.4rem minmax(0, 1fr) 8.5rem auto auto" }}
             >
-              <span
-                aria-hidden="true"
-                style={{
-                  width: "2rem",
-                  height: "2rem",
-                  borderRadius: "0.4rem",
-                  border: "1px solid #d9d3c9",
-                  backgroundColor: /^#[0-9A-Fa-f]{6}$/.test(finish.swatchHex)
+              <input
+                type="color"
+                aria-label={`Pick color for ${finish.name || `finish ${idx + 1}`}`}
+                value={
+                  /^#[0-9A-Fa-f]{6}$/.test(finish.swatchHex)
                     ? finish.swatchHex
-                    : "transparent",
+                    : "#765B46"
+                }
+                onChange={(e) =>
+                  setFinishes((prev) =>
+                    prev.map((item, i) =>
+                      i === idx
+                        ? { ...item, swatchHex: e.target.value.toUpperCase() }
+                        : item,
+                    ),
+                  )
+                }
+                style={{
+                  width: "2.25rem",
+                  height: "2.25rem",
+                  padding: "0.1rem",
+                  border: "1px solid #d9d3c9",
+                  borderRadius: "0.4rem",
+                  background: "#fff",
+                  cursor: "pointer",
                 }}
               />
               <input
@@ -558,7 +745,7 @@ export function ProductEditor({
 
       <div className={ui.headerActions} style={{ justifyContent: "space-between" }}>
         <div className={ui.headerActions}>
-          <button type="submit" className={ui.primaryBtn} disabled={isPending}>
+          <button type="submit" className={ui.primaryBtn} disabled={busy}>
             {isPending
               ? "Saving…"
               : initialProduct
@@ -574,7 +761,7 @@ export function ProductEditor({
           <button
             type="button"
             className={ui.dangerBtn}
-            disabled={isPending}
+            disabled={busy}
             onClick={() => setConfirmDeleteOpen(true)}
           >
             Delete product

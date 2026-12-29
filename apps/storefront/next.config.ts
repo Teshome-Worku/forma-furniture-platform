@@ -5,6 +5,15 @@ const nextConfig: NextConfig = {
     agentFeedback: true,
   },
   transpilePackages: ["@forma/brand", "@forma/ui", "@forma/types"],
+  images: {
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "**.supabase.co",
+        pathname: "/storage/v1/object/public/**",
+      },
+    ],
+  },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

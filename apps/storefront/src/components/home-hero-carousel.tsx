@@ -106,15 +106,17 @@ export function HomeHeroCarousel({ products }: HomeHeroCarouselProps) {
             href={`/shop/${product.slug}`}
             aria-label={`View ${product.name}`}
           >
-            <Image
-              key={product.id}
-              className={styles.mainProductImage}
-              src={product.heroImage}
-              alt={product.imageAlt}
-              fill
-              preload={activeIndex === 0}
-              sizes="(max-width: 640px) 100vw, (max-width: 1023px) 78vw, 62vw"
-            />
+            <span className={styles.mainProductMedia}>
+              <Image
+                key={product.id}
+                className={styles.mainProductImage}
+                src={product.heroImage}
+                alt={product.imageAlt}
+                fill
+                preload={activeIndex === 0}
+                sizes="(max-width: 639px) 135vw, (max-width: 1023px) 90vw, 58vw"
+              />
+            </span>
           </Link>
         </div>
 

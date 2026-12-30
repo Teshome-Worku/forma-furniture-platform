@@ -18,7 +18,16 @@ export async function getAdminIdentity() {
   const meta = (user.user_metadata ?? {}) as Record<string, unknown>;
   const fullName = typeof meta.full_name === "string" ? meta.full_name : "";
   const avatarUrl = typeof meta.avatar_url === "string" ? meta.avatar_url : null;
-  return { id: user.id, email: user.email ?? "Administrator", fullName, avatarUrl };
+  const phone = typeof meta.phone === "string" ? meta.phone : "";
+  const jobTitle = typeof meta.job_title === "string" ? meta.job_title : "";
+  return {
+    id: user.id,
+    email: user.email ?? "Administrator",
+    fullName,
+    avatarUrl,
+    phone,
+    jobTitle,
+  };
 }
 
 export async function requireAdmin() {
@@ -35,5 +44,14 @@ export async function requireAdmin() {
   const meta = (user.user_metadata ?? {}) as Record<string, unknown>;
   const fullName = typeof meta.full_name === "string" ? meta.full_name : "";
   const avatarUrl = typeof meta.avatar_url === "string" ? meta.avatar_url : null;
-  return { id: user.id, email: user.email ?? "Administrator", fullName, avatarUrl };
+  const phone = typeof meta.phone === "string" ? meta.phone : "";
+  const jobTitle = typeof meta.job_title === "string" ? meta.job_title : "";
+  return {
+    id: user.id,
+    email: user.email ?? "Administrator",
+    fullName,
+    avatarUrl,
+    phone,
+    jobTitle,
+  };
 }

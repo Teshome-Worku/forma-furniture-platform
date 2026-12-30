@@ -12,17 +12,30 @@ export type ProfileActionResult = {
   error?: string;
 };
 
-export async function updateProfileNameAction(
-  fullName: string,
-): Promise<ProfileActionResult> {
+export async function updateProfileDetailsAction(input: {
+  fullName: string;
+  phone: string;
+  jobTitle: string;
+}): Promise<ProfileActionResult> {
   const admin = await requireAdmin();
-  const cleanName = fullName.trim();
+  const cleanName = input.fullName.trim();
+  const cleanPhone = input.phone.trim();
+  const cleanJobTitle = input.jobTitle.trim();
 
   if (cleanName.length < 2) {
     return { ok: false, error: "Display name must be at least 2 characters." };
   }
   if (cleanName.length > 80) {
     return { ok: false, error: "Display name must be 80 characters or fewer." };
+  }
+  if (cleanPhone && !/^[+\d][\d\s().-]{5,22}$/.test(cleanPhone)) {
+    return {
+      ok: false,
+      error: "Enter a valid phone number (e.g. +251 911 234 567).",
+    };
+  }
+  if (cleanJobTitle.length > 60) {
+    return { ok: false, error: "Role or title must be 60 characters or fewer." };
   }
 
   const service = createAdminServiceClient();
@@ -37,17 +50,19 @@ export async function updateProfileNameAction(
     user_metadata: {
       ...existing.user.user_metadata,
       full_name: cleanName,
+      phone: cleanPhone,
+      job_title: cleanJobTitle,
     },
   });
 
   if (error) {
-    return { ok: false, error: error.message || "Could not update display name." };
+    return { ok: false, error: error.message || "Could not update profile details." };
   }
 
   revalidatePath("/profile");
   revalidatePath("/dashboard");
   revalidatePath("/", "layout");
-  return { ok: true, message: "Display name updated." };
+  return { ok: true, message: "Profile details updated." };
 }
 
 export async function updateProfileAvatarAction(

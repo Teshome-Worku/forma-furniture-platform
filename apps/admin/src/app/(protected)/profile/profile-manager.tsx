@@ -8,17 +8,28 @@ import {
   changePasswordAction,
   requestEmailChangeAction,
   updateProfileAvatarAction,
-  updateProfileNameAction,
+  updateProfileDetailsAction,
 } from "./profile-actions";
 
 type ProfileManagerProps = {
   initialName: string;
+  initialPhone: string;
+  initialJobTitle: string;
   initialAvatarUrl: string | null;
   email: string;
   pendingEmail: string | null;
   createdAt: string | null;
   lastSignInAt: string | null;
 };
+
+const ROLE_SUGGESTIONS = [
+  "Founder",
+  "Founder & Creative Director",
+  "Store Manager",
+  "Operations Manager",
+  "Catalog Manager",
+  "Showroom Lead",
+];
 
 function formatDate(value: string | null): string {
   if (!value) return "—";
@@ -44,6 +55,8 @@ function getInitials(name: string, email: string): string {
 
 export function ProfileManager({
   initialName,
+  initialPhone,
+  initialJobTitle,
   initialAvatarUrl,
   email,
   pendingEmail,
@@ -66,6 +79,8 @@ export function ProfileManager({
   } | null>(null);
 
   const [fullName, setFullName] = useState(initialName);
+  const [phone, setPhone] = useState(initialPhone);
+  const [jobTitle, setJobTitle] = useState(initialJobTitle);
   const [nameFeedback, setNameFeedback] = useState<{
     type: "ok" | "err";
     text: string;
@@ -168,7 +183,11 @@ export function ProfileManager({
     event.preventDefault();
     setNameFeedback(null);
     startNameTransition(async () => {
-      const res = await updateProfileNameAction(fullName);
+      const res = await updateProfileDetailsAction({
+        fullName,
+        phone,
+        jobTitle,
+      });
       if (!res.ok) {
         setNameFeedback({ type: "err", text: res.error || "Update failed." });
       } else {
@@ -304,7 +323,7 @@ export function ProfileManager({
                   {fullName.trim() || "Administrator"}
                 </h2>
                 <span className={`${ui.pill} ${ui.pillGreen}`}>
-                  Administrator
+                  {jobTitle.trim() || "Administrator"}
                 </span>
               </div>
               <p
@@ -312,6 +331,7 @@ export function ProfileManager({
                 style={{ marginTop: "0.25rem", fontSize: "0.84rem" }}
               >
                 {email}
+                {phone.trim() ? ` · ${phone.trim()}` : ""}
               </p>
               <p
                 className={ui.productMeta}
@@ -410,6 +430,35 @@ export function ProfileManager({
           </label>
 
           <label className={ui.formField}>
+            <span className={ui.fieldLabel}>Role / title</span>
+            <input
+              className={ui.input}
+              list="forma-role-suggestions"
+              maxLength={60}
+              placeholder="e.g. Founder, Store Manager"
+              value={jobTitle}
+              onChange={(e) => setJobTitle(e.target.value)}
+            />
+            <datalist id="forma-role-suggestions">
+              {ROLE_SUGGESTIONS.map((role) => (
+                <option key={role} value={role} />
+              ))}
+            </datalist>
+          </label>
+
+          <label className={ui.formField}>
+            <span className={ui.fieldLabel}>Phone number</span>
+            <input
+              className={ui.input}
+              type="tel"
+              autoComplete="tel"
+              placeholder="+251 911 234 567"
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
+            />
+          </label>
+
+          <label className={ui.formField}>
             <span className={ui.fieldLabel}>Email address (read-only)</span>
             <input
               className={ui.input}
@@ -420,6 +469,10 @@ export function ProfileManager({
             />
           </label>
         </div>
+
+        <p className={ui.productMeta} style={{ marginTop: "0.75rem" }}>
+          Role/title is a display label only and does not change workspace permissions.
+        </p>
 
         <div className={ui.headerActions} style={{ marginTop: "1.25rem" }}>
           <button

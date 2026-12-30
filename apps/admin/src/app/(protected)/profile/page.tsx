@@ -20,6 +20,14 @@ export default async function ProfilePage() {
     typeof user?.user_metadata?.avatar_url === "string"
       ? user.user_metadata.avatar_url
       : null;
+  const phone =
+    typeof user?.user_metadata?.phone === "string"
+      ? user.user_metadata.phone
+      : "";
+  const jobTitle =
+    typeof user?.user_metadata?.job_title === "string"
+      ? user.user_metadata.job_title
+      : "";
 
   return (
     <section aria-labelledby="profile-title">
@@ -30,13 +38,15 @@ export default async function ProfilePage() {
             Profile
           </h1>
           <p className={ui.subtitle}>
-            Manage your profile picture, display name, and password.
+            Manage your profile picture, contact details, role title, email, and password.
           </p>
         </div>
       </header>
 
       <ProfileManager
         initialName={fullName}
+        initialPhone={phone}
+        initialJobTitle={jobTitle}
         initialAvatarUrl={avatarUrl}
         email={admin.email}
         pendingEmail={user?.new_email ?? null}

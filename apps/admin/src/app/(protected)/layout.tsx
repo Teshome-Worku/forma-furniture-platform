@@ -79,6 +79,7 @@ export default async function ProtectedAdminLayout({ children }: { children: Rea
             <div>
               <p className={styles.headerLabel}>
                 {admin.fullName.trim() || "Admin workspace"}
+                {admin.jobTitle.trim() ? ` · ${admin.jobTitle.trim()}` : ""}
               </p>
               <p className={styles.email}>{admin.email}</p>
             </div>

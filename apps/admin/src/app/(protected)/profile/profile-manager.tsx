@@ -7,6 +7,8 @@ import ui from "../admin-ui.module.css";
 import {
   changePasswordAction,
   requestEmailChangeAction,
+  signOutAllDevicesAction,
+  signOutOtherDevicesAction,
   updateProfileAvatarAction,
   updateProfileDetailsAction,
 } from "./profile-actions";
@@ -20,6 +22,8 @@ type ProfileManagerProps = {
   pendingEmail: string | null;
   createdAt: string | null;
   lastSignInAt: string | null;
+  currentDevice: string;
+  sessionExpiresAt: string | null;
 };
 
 const ROLE_SUGGESTIONS = [
@@ -62,6 +66,8 @@ export function ProfileManager({
   pendingEmail,
   createdAt,
   lastSignInAt,
+  currentDevice,
+  sessionExpiresAt,
 }: ProfileManagerProps) {
   const router = useRouter();
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -69,8 +75,15 @@ export function ProfileManager({
   const [isPendingEmail, startEmailTransition] = useTransition();
   const [isPendingPw, startPwTransition] = useTransition();
   const [isPendingAvatar, startAvatarTransition] = useTransition();
+  const [isPendingSession, startSessionTransition] = useTransition();
   const [isUploadingAvatar, setIsUploadingAvatar] = useState(false);
   const [confirmRemoveOpen, setConfirmRemoveOpen] = useState(false);
+  const [confirmSignOutOthersOpen, setConfirmSignOutOthersOpen] = useState(false);
+  const [confirmSignOutAllOpen, setConfirmSignOutAllOpen] = useState(false);
+  const [sessionFeedback, setSessionFeedback] = useState<{
+    type: "ok" | "err";
+    text: string;
+  } | null>(null);
 
   const [avatarUrl, setAvatarUrl] = useState<string | null>(initialAvatarUrl);
   const [avatarFeedback, setAvatarFeedback] = useState<{
@@ -238,6 +251,43 @@ export function ProfileManager({
           type: "ok",
           text: res.message || "Password updated.",
         });
+      }
+    });
+  }
+
+  function handleSignOutOthers() {
+    setSessionFeedback(null);
+    startSessionTransition(async () => {
+      const res = await signOutOtherDevicesAction();
+      setConfirmSignOutOthersOpen(false);
+      if (!res.ok) {
+        setSessionFeedback({
+          type: "err",
+          text: res.error || "Could not sign out other devices.",
+        });
+      } else {
+        setSessionFeedback({
+          type: "ok",
+          text: res.message || "Signed out other devices.",
+        });
+        router.refresh();
+      }
+    });
+  }
+
+  function handleSignOutAll() {
+    setSessionFeedback(null);
+    startSessionTransition(async () => {
+      const res = await signOutAllDevicesAction();
+      setConfirmSignOutAllOpen(false);
+      if (!res.ok) {
+        setSessionFeedback({
+          type: "err",
+          text: res.error || "Could not sign out all devices.",
+        });
+      } else {
+        router.push("/sign-in");
+        router.refresh();
       }
     });
   }
@@ -633,6 +683,81 @@ export function ProfileManager({
         </div>
       </form>
 
+      <section className={ui.card} aria-labelledby="sessions-title">
+        <div className={ui.cardHeader}>
+          <div>
+            <h2 className={ui.cardTitle} id="sessions-title">
+              Sessions &amp; security
+            </h2>
+            <p className={ui.productMeta}>
+              Review your current signed-in session and revoke access on other devices.
+            </p>
+          </div>
+          <span className={`${ui.pill} ${ui.pillGreen}`}>Active now</span>
+        </div>
+
+        {sessionFeedback ? (
+          <div
+            className={
+              sessionFeedback.type === "err" ? ui.alertBanner : ui.successBanner
+            }
+            role={sessionFeedback.type === "err" ? "alert" : "status"}
+          >
+            {sessionFeedback.text}
+          </div>
+        ) : null}
+
+        <div
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: "1rem",
+            padding: "1rem 1.15rem",
+            border: "1px solid color-mix(in srgb, var(--forma-border-subtle) 90%, transparent)",
+            borderRadius: "0.65rem",
+            background: "var(--forma-color-white)",
+          }}
+        >
+          <div style={{ minWidth: 0 }}>
+            <p style={{ margin: 0, fontWeight: 600, fontSize: "0.9rem" }}>
+              {currentDevice}
+            </p>
+            <p className={ui.productMeta} style={{ marginTop: "0.25rem", fontSize: "0.78rem" }}>
+              Last sign-in: {formatDate(lastSignInAt)}
+              {sessionExpiresAt
+                ? ` · Session token refreshes by ${formatDate(sessionExpiresAt)}`
+                : ""}
+            </p>
+          </div>
+          <span className={`${ui.pill} ${ui.pillGreen}`}>This device</span>
+        </div>
+
+        <p className={ui.productMeta} style={{ marginTop: "0.85rem", fontSize: "0.76rem" }}>
+          If you suspect unauthorized access or used a shared computer, sign out all other devices immediately and update your password.
+        </p>
+
+        <div className={ui.headerActions} style={{ marginTop: "1.25rem" }}>
+          <button
+            type="button"
+            className={ui.secondaryBtn}
+            disabled={isPendingSession}
+            onClick={() => setConfirmSignOutOthersOpen(true)}
+          >
+            Sign out other devices
+          </button>
+          <button
+            type="button"
+            className={ui.dangerBtn}
+            disabled={isPendingSession}
+            onClick={() => setConfirmSignOutAllOpen(true)}
+          >
+            Sign out all devices
+          </button>
+        </div>
+      </section>
+
       <ConfirmModal
         open={confirmRemoveOpen}
         title="Remove profile picture?"
@@ -641,6 +766,26 @@ export function ProfileManager({
         pending={isPendingAvatar}
         onCancel={() => setConfirmRemoveOpen(false)}
         onConfirm={handleAvatarRemove}
+      />
+
+      <ConfirmModal
+        open={confirmSignOutOthersOpen}
+        title="Sign out all other devices?"
+        description="Every other browser or device signed into this administrator account will be signed out. Your current session will stay active."
+        confirmLabel="Sign out others"
+        pending={isPendingSession}
+        onCancel={() => setConfirmSignOutOthersOpen(false)}
+        onConfirm={handleSignOutOthers}
+      />
+
+      <ConfirmModal
+        open={confirmSignOutAllOpen}
+        title="Sign out all devices?"
+        description="Every device including this browser will be signed out immediately, and you will be returned to the sign-in screen."
+        confirmLabel="Sign out all"
+        pending={isPendingSession}
+        onCancel={() => setConfirmSignOutAllOpen(false)}
+        onConfirm={handleSignOutAll}
       />
     </div>
   );

@@ -227,3 +227,37 @@ export async function requestEmailChangeAction(input: {
       "Verification email sent. Check your inbox (and your current email inbox if double confirmation is enabled in Supabase) to confirm the change.",
   };
 }
+
+export async function signOutOtherDevicesAction(): Promise<ProfileActionResult> {
+  await requireAdmin();
+  const supabase = await createClient();
+
+  const { error } = await supabase.auth.signOut({ scope: "others" });
+  if (error) {
+    return {
+      ok: false,
+      error: error.message || "Could not sign out other devices.",
+    };
+  }
+
+  revalidatePath("/profile");
+  return {
+    ok: true,
+    message: "All other signed-in devices have been signed out. This session remains active.",
+  };
+}
+
+export async function signOutAllDevicesAction(): Promise<ProfileActionResult> {
+  await requireAdmin();
+  const supabase = await createClient();
+
+  const { error } = await supabase.auth.signOut({ scope: "global" });
+  if (error) {
+    return {
+      ok: false,
+      error: error.message || "Could not sign out all devices.",
+    };
+  }
+
+  return { ok: true, message: "Signed out of all devices." };
+}

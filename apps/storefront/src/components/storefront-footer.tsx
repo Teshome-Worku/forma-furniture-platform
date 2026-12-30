@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { cacheLife } from "next/cache";
 import { FormaWordmark } from "@forma/ui";
+import { CopyrightYear } from "./copyright-year";
 import { NewsletterForm } from "./newsletter-form";
 import styles from "./storefront-footer.module.css";
 
@@ -41,15 +41,7 @@ const footerColumns: FooterColumn[] = [
   },
 ];
 
-async function getCurrentYear() {
-  "use cache";
-  cacheLife("days");
-  return new Date().getFullYear();
-}
-
-export async function StorefrontFooter() {
-  const year = await getCurrentYear();
-
+export function StorefrontFooter() {
   return (
     <footer className={styles.footer}>
       <div className={styles.inner}>
@@ -100,7 +92,7 @@ export async function StorefrontFooter() {
 
         <div className={styles.bottom}>
           <p className={styles.copyright}>
-            &copy; {year} FORMA. All rights reserved.
+            &copy; <CopyrightYear /> FORMA. All rights reserved.
           </p>
           <p className={styles.statement}>Designed for considered living</p>
         </div>

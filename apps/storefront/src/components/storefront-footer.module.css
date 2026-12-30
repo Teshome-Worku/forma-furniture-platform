@@ -153,6 +153,22 @@
   line-height: 1.5;
 }
 
+.newsletterFeedbackSuccess {
+  color: var(--forma-color-forest-green);
+  font-weight: 500;
+}
+
+.newsletterFeedbackError {
+  color: #8f3524;
+  font-weight: 500;
+}
+
+.newsletterButton:disabled,
+.newsletterInput:disabled {
+  opacity: 0.68;
+  cursor: wait;
+}
+
 .newsletterInput {
   flex: 1 1 auto;
   min-width: 0;

@@ -5,22 +5,66 @@ import styles from "./storefront-footer.module.css";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+type FeedbackState = {
+  type: "success" | "error";
+  text: string;
+} | null;
+
 export function NewsletterForm() {
   const [email, setEmail] = useState("");
-  const [feedback, setFeedback] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
+  const [feedback, setFeedback] = useState<FeedbackState>(null);
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const trimmed = email.trim();
+    const trimmed = email.trim().toLowerCase();
 
     if (!EMAIL_PATTERN.test(trimmed)) {
-      setFeedback("Please enter a valid email address.");
+      setFeedback({
+        type: "error",
+        text: "Please enter a valid email address.",
+      });
       return;
     }
 
-    setFeedback(
-      "Newsletter registration is not yet available. Thank you for your interest in FORMA.",
-    );
+    setSubmitting(true);
+    setFeedback(null);
+
+    try {
+      const response = await fetch("/api/newsletter", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: trimmed }),
+      });
+
+      const payload = (await response.json().catch(() => ({}))) as {
+        message?: string;
+        error?: string;
+      };
+
+      if (!response.ok) {
+        setFeedback({
+          type: "error",
+          text:
+            payload.error ||
+            "Could not subscribe right now. Please try again later.",
+        });
+        return;
+      }
+
+      setEmail("");
+      setFeedback({
+        type: "success",
+        text: payload.message || "Thank you for subscribing to FORMA updates.",
+      });
+    } catch {
+      setFeedback({
+        type: "error",
+        text: "Network error. Please check your connection and try again.",
+      });
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (
@@ -28,7 +72,7 @@ export function NewsletterForm() {
       className={styles.newsletterFormWrapper}
       aria-label="Newsletter signup"
       noValidate
-      onSubmit={handleSubmit}
+      onSubmit={(event) => void handleSubmit(event)}
     >
       <div className={styles.newsletterForm}>
         <label className={styles.visuallyHidden} htmlFor="footer-newsletter-email">
@@ -41,19 +85,32 @@ export function NewsletterForm() {
           name="email"
           autoComplete="email"
           placeholder="Email address"
+          disabled={submitting}
           value={email}
           onChange={(event) => {
             setEmail(event.target.value);
             if (feedback) setFeedback(null);
           }}
         />
-        <button className={styles.newsletterButton} type="submit">
-          Subscribe
+        <button
+          className={styles.newsletterButton}
+          type="submit"
+          disabled={submitting}
+        >
+          {submitting ? "Saving…" : "Subscribe"}
         </button>
       </div>
       {feedback ? (
-        <p className={styles.newsletterFeedback} role="status" aria-live="polite">
-          {feedback}
+        <p
+          className={`${styles.newsletterFeedback} ${
+            feedback.type === "error"
+              ? styles.newsletterFeedbackError
+              : styles.newsletterFeedbackSuccess
+          }`}
+          role={feedback.type === "error" ? "alert" : "status"}
+          aria-live="polite"
+        >
+          {feedback.text}
         </p>
       ) : null}
     </form>

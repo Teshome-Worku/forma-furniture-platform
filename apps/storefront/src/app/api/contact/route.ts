@@ -51,9 +51,14 @@ export async function POST(request: Request) {
 
   const supabaseUrl =
     process.env.NEXT_PUBLIC_SUPABASE_URL || process.env.SUPABASE_URL;
-  const supabaseKey =
-    process.env.SUPABASE_SERVICE_ROLE_KEY ||
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  const rawServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim() ?? "";
+  const isRealServiceKey =
+    rawServiceKey.length > 0 &&
+    !rawServiceKey.includes("YOUR_") &&
+    !rawServiceKey.includes("REPLACE");
+  const supabaseKey = isRealServiceKey
+    ? rawServiceKey
+    : process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim();
 
   if (!supabaseUrl || !supabaseKey) {
     return NextResponse.json(

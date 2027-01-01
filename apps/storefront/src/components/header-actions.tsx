@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import { useStorefrontStore } from "@/components/providers/storefront-store-provider";
 import styles from "./storefront-header.module.css";
 
@@ -54,8 +54,13 @@ export function HeaderActions() {
   const panelRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
 
-  const shownWishlistCount = isHydrated ? wishlistCount : 0;
-  const shownBagCount = isHydrated ? bagItemCount : 0;
+  const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  );
+  const shownWishlistCount = mounted && isHydrated ? wishlistCount : 0;
+  const shownBagCount = mounted && isHydrated ? bagItemCount : 0;
   const isWishlistActive = pathname === "/wishlist" || pathname.startsWith("/wishlist/");
   const isBagActive = pathname === "/bag" || pathname.startsWith("/bag/");
 

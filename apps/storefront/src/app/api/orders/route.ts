@@ -101,9 +101,14 @@ export async function POST(request: Request) {
 
   const supabaseUrl =
     process.env.NEXT_PUBLIC_SUPABASE_URL || process.env.SUPABASE_URL;
-  const supabaseKey =
-    process.env.SUPABASE_SERVICE_ROLE_KEY ||
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  const rawServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim() ?? "";
+  const isRealServiceKey =
+    rawServiceKey.length > 0 &&
+    !rawServiceKey.includes("YOUR_") &&
+    !rawServiceKey.includes("REPLACE");
+  const supabaseKey = isRealServiceKey
+    ? rawServiceKey
+    : process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim();
 
   if (!supabaseUrl || !supabaseKey) {
     return NextResponse.json(
@@ -176,27 +181,25 @@ export async function POST(request: Request) {
     0,
   );
   const itemCount = orderItemsToInsert.reduce((sum, item) => sum + item.quantity, 0);
+  const orderId = crypto.randomUUID();
   const orderNumber = generateOrderNumber();
 
-  const { data: createdOrder, error: orderError } = await supabase
-    .from("orders")
-    .insert({
-      order_number: orderNumber,
-      customer_name: customerName,
-      customer_email: customerEmail,
-      customer_phone: customerPhone,
-      delivery_city: deliveryCity,
-      delivery_address: deliveryAddress,
-      notes,
-      status: "Pending",
-      subtotal_etb: subtotalEtb,
-      item_count: itemCount,
-    })
-    .select("id, order_number")
-    .single();
+  const { error: orderError } = await supabase.from("orders").insert({
+    id: orderId,
+    order_number: orderNumber,
+    customer_name: customerName,
+    customer_email: customerEmail,
+    customer_phone: customerPhone,
+    delivery_city: deliveryCity,
+    delivery_address: deliveryAddress,
+    notes,
+    status: "Pending",
+    subtotal_etb: subtotalEtb,
+    item_count: itemCount,
+  });
 
-  if (orderError || !createdOrder) {
-    if (orderError?.code === "PGRST205" || orderError?.code === "42P01") {
+  if (orderError) {
+    if (orderError.code === "PGRST205" || orderError.code === "42P01") {
       return NextResponse.json(
         {
           error:
@@ -205,7 +208,7 @@ export async function POST(request: Request) {
         { status: 503 },
       );
     }
-    console.error("[orders] Insert error:", orderError?.code, orderError?.message);
+    console.error("[orders] Insert error:", orderError.code, orderError.message);
     return NextResponse.json(
       { error: "Could not submit your order right now. Please try again." },
       { status: 500 },
@@ -215,13 +218,15 @@ export async function POST(request: Request) {
   const { error: itemsError } = await supabase.from("order_items").insert(
     orderItemsToInsert.map((item) => ({
       ...item,
-      order_id: createdOrder.id,
+      order_id: orderId,
     })),
   );
 
   if (itemsError) {
     console.error("[orders] Items insert error:", itemsError.code, itemsError.message);
-    await supabase.from("orders").delete().eq("id", createdOrder.id);
+    if (isRealServiceKey) {
+      await supabase.from("orders").delete().eq("id", orderId);
+    }
     return NextResponse.json(
       { error: "Could not save your order items. Please try again." },
       { status: 500 },
@@ -230,7 +235,7 @@ export async function POST(request: Request) {
 
   return NextResponse.json({
     ok: true,
-    orderNumber: String(createdOrder.order_number),
+    orderNumber,
     subtotalEtb,
     itemCount,
   });

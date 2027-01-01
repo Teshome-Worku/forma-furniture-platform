@@ -143,6 +143,24 @@ export function AdminShell({
             FORMA · ADMIN
           </p>
         </div>
+
+        <button
+          type="button"
+          className={styles.collapseButton}
+          onClick={() => setSidebarCollapsed(!collapsed)}
+          aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+          aria-pressed={collapsed}
+          title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+        >
+          <svg
+            className={`${styles.collapseChevron} ${collapsed ? styles.collapseChevronFlipped : ""}`}
+            viewBox="0 0 16 16"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path d="M10 3.5L5.5 8 10 12.5" />
+          </svg>
+        </button>
       </aside>
 
       <div
@@ -150,20 +168,6 @@ export function AdminShell({
       >
         <header className={styles.header}>
           <div className={styles.headerLeft}>
-            <button
-              type="button"
-              className={styles.collapseButton}
-              onClick={() => setSidebarCollapsed(!collapsed)}
-              aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-              aria-pressed={collapsed}
-              title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-            >
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <rect x="3" y="4" width="18" height="16" rx="2" />
-                <path d="M9 4v16" />
-              </svg>
-            </button>
-
             <button
               type="button"
               className={styles.menuButton}

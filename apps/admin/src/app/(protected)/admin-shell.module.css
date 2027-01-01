@@ -78,22 +78,27 @@
 }
 
 .collapseButton {
+  position: absolute;
+  top: 4.75rem;
+  right: -0.82rem;
+  z-index: 25;
   display: grid;
-  width: 2.25rem;
-  height: 2.25rem;
-  flex: 0 0 auto;
+  width: 1.65rem;
+  height: 1.65rem;
   place-items: center;
-  border: 1px solid color-mix(in srgb, var(--forma-border-subtle) 90%, transparent);
-  border-radius: 0.5rem;
+  border: 1px solid color-mix(in srgb, var(--forma-border-subtle) 95%, transparent);
+  border-radius: 999px;
   background: var(--forma-color-white);
   color: var(--forma-text-secondary);
+  box-shadow: 0 2px 6px rgb(41 39 35 / 0.08);
   cursor: pointer;
-  transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease;
+  transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
 }
 
 .collapseButton:hover {
   border-color: var(--forma-color-forest-green);
   color: var(--forma-color-forest-green);
+  box-shadow: 0 4px 10px rgb(41 39 35 / 0.12);
 }
 
 .collapseButton:focus-visible {
@@ -101,9 +106,22 @@
   outline-offset: 2px;
 }
 
+.collapseChevron {
+  width: 0.85rem;
+  height: 0.85rem;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.collapseChevronFlipped {
+  transform: rotate(180deg);
+}
+
 .drawerClose svg,
-.menuButton svg,
-.collapseButton svg {
+.menuButton svg {
   width: 1.12rem;
   height: 1.12rem;
   stroke: currentColor;

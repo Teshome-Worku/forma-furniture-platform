@@ -160,10 +160,11 @@ export function AdminNotifications() {
     };
   }, [open]);
 
-  const unreadCount = items.filter((item) => {
+  const unreadItems = items.filter((item) => {
     const ts = new Date(item.createdAt).getTime();
     return Number.isFinite(ts) && ts > lastReadAt;
-  }).length;
+  });
+  const unreadCount = unreadItems.length;
 
   function markAllRead() {
     const now = Date.now();
@@ -224,58 +225,52 @@ export function AdminNotifications() {
 
             {!loaded ? (
               <p className={styles.notifEmpty}>Loading recent activity…</p>
-            ) : items.length === 0 ? (
+            ) : unreadItems.length === 0 ? (
               <p className={styles.notifEmpty}>
-                No recent orders, inquiries, or subscribers yet.
+                All caught up. No new notifications.
               </p>
             ) : (
               <ul className={styles.notifList}>
-                {items.map((item) => {
-                  const ts = new Date(item.createdAt).getTime();
-                  const isUnread = Number.isFinite(ts) && ts > lastReadAt;
-                  return (
-                    <li key={item.id}>
-                      <Link
-                        href={item.href}
-                        role="menuitem"
-                        className={`${styles.notifItem} ${isUnread ? styles.notifItemUnread : ""}`}
-                        onClick={() => {
-                          setOpen(false);
-                          markAllRead();
-                        }}
+                {unreadItems.map((item) => (
+                  <li key={item.id}>
+                    <Link
+                      href={item.href}
+                      role="menuitem"
+                      className={`${styles.notifItem} ${styles.notifItemUnread}`}
+                      onClick={() => {
+                        setOpen(false);
+                        markAllRead();
+                      }}
+                    >
+                      <span
+                        className={`${styles.notifIconWrap} ${
+                          item.type === "order"
+                            ? styles.notifIconOrder
+                            : item.type === "inquiry"
+                              ? styles.notifIconInquiry
+                              : styles.notifIconSub
+                        }`}
                       >
-                        <span
-                          className={`${styles.notifIconWrap} ${
-                            item.type === "order"
-                              ? styles.notifIconOrder
-                              : item.type === "inquiry"
-                                ? styles.notifIconInquiry
-                                : styles.notifIconSub
-                          }`}
-                        >
-                          <NotificationIcon type={item.type} />
+                        <NotificationIcon type={item.type} />
+                      </span>
+                      <span className={styles.notifBody}>
+                        <span className={styles.notifTitleRow}>
+                          <span className={styles.notifTitle}>{item.title}</span>
+                          <span
+                            className={styles.notifUnreadDot}
+                            aria-label="Unread"
+                          />
                         </span>
-                        <span className={styles.notifBody}>
-                          <span className={styles.notifTitleRow}>
-                            <span className={styles.notifTitle}>{item.title}</span>
-                            {isUnread ? (
-                              <span
-                                className={styles.notifUnreadDot}
-                                aria-label="Unread"
-                              />
-                            ) : null}
-                          </span>
-                          <span className={styles.notifSubtitle}>
-                            {item.subtitle}
-                          </span>
-                          <span className={styles.notifTime}>
-                            {formatRelativeTime(item.createdAt)}
-                          </span>
+                        <span className={styles.notifSubtitle}>
+                          {item.subtitle}
                         </span>
-                      </Link>
-                    </li>
-                  );
-                })}
+                        <span className={styles.notifTime}>
+                          {formatRelativeTime(item.createdAt)}
+                        </span>
+                      </span>
+                    </Link>
+                  </li>
+                ))}
               </ul>
             )}
           </div>

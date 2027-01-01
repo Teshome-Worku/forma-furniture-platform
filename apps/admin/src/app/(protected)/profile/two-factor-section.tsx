@@ -70,7 +70,39 @@ export function TwoFactorSection() {
   }
 
   useEffect(() => {
-    void loadFactors();
+    let active = true;
+    async function init() {
+      try {
+        const supabase = createClient();
+        const { data, error } = await supabase.auth.mfa.listFactors();
+        if (!active) return;
+        if (error) {
+          setFeedback({ type: "err", text: error.message });
+          return;
+        }
+        const verified = (data?.totp ?? [])
+          .filter((f) => f.status === "verified")
+          .map((f) => ({
+            id: f.id,
+            friendlyName: f.friendly_name || "Authenticator app",
+            createdAt: f.created_at,
+            status: f.status,
+          }));
+        setFactors(verified);
+      } catch {
+        if (!active) return;
+        setFeedback({
+          type: "err",
+          text: "Could not load two-factor authentication status.",
+        });
+      } finally {
+        if (active) setLoading(false);
+      }
+    }
+    void init();
+    return () => {
+      active = false;
+    };
   }, []);
 
   async function handleStartEnrollment() {

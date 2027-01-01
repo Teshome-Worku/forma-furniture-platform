@@ -377,12 +377,20 @@
   white-space: nowrap;
 }
 
-.smallBtn:hover {
+.smallBtn:hover:not(:disabled) {
   border-color: var(--forma-color-forest-green);
   color: var(--forma-color-forest-green);
 }
 
-.smallDanger:hover {
+.smallBtn:disabled {
+  opacity: 0.4;
+  background: #f3efe8;
+  color: var(--forma-text-secondary);
+  border-color: color-mix(in srgb, var(--forma-border-subtle) 75%, transparent);
+  cursor: not-allowed;
+}
+
+.smallDanger:hover:not(:disabled) {
   border-color: #8f3524;
   color: #8f3524;
 }

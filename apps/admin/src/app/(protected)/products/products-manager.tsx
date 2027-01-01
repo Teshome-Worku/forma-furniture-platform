@@ -59,6 +59,16 @@ export function ProductsManager({ products, categories }: ProductsManagerProps) 
   const showingStart = filtered.length === 0 ? 0 : startIndex + 1;
   const showingEnd = Math.min(startIndex + PAGE_SIZE, filtered.length);
 
+  const hasActiveFilters =
+    search.trim().length > 0 || categoryFilter !== "all" || statusFilter !== "all";
+
+  function clearFilters() {
+    setSearch("");
+    setCategoryFilter("all");
+    setStatusFilter("all");
+    setCurrentPage(1);
+  }
+
   function runAction(task: () => Promise<{ ok: boolean; error?: string; message?: string }>) {
     setFeedback(null);
     startTransition(async () => {
@@ -129,10 +139,40 @@ export function ProductsManager({ products, categories }: ProductsManagerProps) 
           <option value="On Request">On Request</option>
           <option value="Sold Out">Sold Out</option>
         </select>
+
+        {hasActiveFilters ? (
+          <button
+            type="button"
+            className={ui.secondaryBtn}
+            onClick={clearFilters}
+          >
+            Reset filters
+          </button>
+        ) : null}
       </div>
 
       {filtered.length === 0 ? (
-        <p className={ui.emptyState}>No products match your current filter.</p>
+        <div
+          style={{
+            display: "grid",
+            justifyItems: "center",
+            gap: "0.85rem",
+            padding: "2rem 1rem",
+          }}
+        >
+          <p className={ui.emptyState} style={{ margin: 0, padding: 0 }}>
+            No products match your current filter.
+          </p>
+          {hasActiveFilters ? (
+            <button
+              type="button"
+              className={ui.secondaryBtn}
+              onClick={clearFilters}
+            >
+              Clear filters
+            </button>
+          ) : null}
+        </div>
       ) : (
         <>
           <div className={ui.tableWrap}>

@@ -23,6 +23,7 @@ type ProductEditorProps = {
   categories: AdminCategory[];
   collections: AdminCollection[];
   savedBanner?: boolean;
+  defaultReleasedOrder?: number;
 };
 
 type EditableImage = { url: string; alt: string; isPrimary: boolean };
@@ -52,6 +53,7 @@ export function ProductEditor({
   categories,
   collections,
   savedBanner = false,
+  defaultReleasedOrder = 100,
 }: ProductEditorProps) {
   const router = useRouter();
   const multiUploadRef = useRef<HTMLInputElement>(null);
@@ -93,13 +95,15 @@ export function ProductEditor({
     initialProduct?.fullDescription ?? "",
   );
   const [releasedOrder, setReleasedOrder] = useState(
-    String(initialProduct?.releasedOrder ?? 100),
+    String(initialProduct?.releasedOrder ?? defaultReleasedOrder),
   );
   const [isPublished, setIsPublished] = useState(
     initialProduct ? initialProduct.isPublished : true,
   );
   const [featured, setFeatured] = useState(Boolean(initialProduct?.featured));
-  const [newArrival, setNewArrival] = useState(Boolean(initialProduct?.newArrival));
+  const [newArrival, setNewArrival] = useState(
+    initialProduct ? Boolean(initialProduct.newArrival) : true,
+  );
   const [collectionIds, setCollectionIds] = useState<string[]>(
     initialProduct?.collectionIds ?? [],
   );

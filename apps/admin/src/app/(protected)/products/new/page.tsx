@@ -1,5 +1,9 @@
 import Link from "next/link";
-import { getAdminCategories, getAdminCollections } from "@/lib/catalog-admin";
+import {
+  getAdminCategories,
+  getAdminCollections,
+  getAdminProducts,
+} from "@/lib/catalog-admin";
 import ui from "../../admin-ui.module.css";
 import { ProductEditor } from "../product-editor";
 
@@ -7,12 +11,22 @@ export const metadata = { title: "Add Product | FORMA Admin" };
 export const instant = false;
 
 export default async function NewProductPage() {
-  const [categoriesRes, collectionsRes] = await Promise.all([
+  const [categoriesRes, collectionsRes, productsRes] = await Promise.all([
     getAdminCategories(),
     getAdminCollections(),
+    getAdminProducts(),
   ]);
 
-  const permissionError = categoriesRes.permissionError || collectionsRes.permissionError;
+  const maxReleaseOrder = productsRes.data.reduce(
+    (max, product) => Math.max(max, product.releasedOrder),
+    0,
+  );
+  const nextReleaseOrder = maxReleaseOrder + 1;
+
+  const permissionError =
+    categoriesRes.permissionError ||
+    collectionsRes.permissionError ||
+    productsRes.permissionError;
 
   return (
     <section aria-labelledby="new-product-title">
@@ -41,6 +55,7 @@ export default async function NewProductPage() {
       <ProductEditor
         categories={categoriesRes.data}
         collections={collectionsRes.data}
+        defaultReleasedOrder={nextReleaseOrder}
       />
     </section>
   );

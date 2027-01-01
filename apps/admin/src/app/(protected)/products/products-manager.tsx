@@ -23,12 +23,15 @@ type ProductsManagerProps = {
   categories: AdminCategory[];
 };
 
+const PAGE_SIZE = 10;
+
 export function ProductsManager({ products, categories }: ProductsManagerProps) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
   const [search, setSearch] = useState("");
   const [categoryFilter, setCategoryFilter] = useState("all");
   const [statusFilter, setStatusFilter] = useState("all");
+  const [currentPage, setCurrentPage] = useState(1);
   const [feedback, setFeedback] = useState<{ type: "ok" | "err"; text: string } | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<AdminProductSummary | null>(null);
 
@@ -48,6 +51,13 @@ export function ProductsManager({ products, categories }: ProductsManagerProps) 
       return true;
     });
   }, [products, search, categoryFilter, statusFilter]);
+
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const safePage = Math.min(currentPage, totalPages);
+  const startIndex = (safePage - 1) * PAGE_SIZE;
+  const paginatedProducts = filtered.slice(startIndex, startIndex + PAGE_SIZE);
+  const showingStart = filtered.length === 0 ? 0 : startIndex + 1;
+  const showingEnd = Math.min(startIndex + PAGE_SIZE, filtered.length);
 
   function runAction(task: () => Promise<{ ok: boolean; error?: string; message?: string }>) {
     setFeedback(null);
@@ -79,14 +89,20 @@ export function ProductsManager({ products, categories }: ProductsManagerProps) 
           className={ui.searchInput}
           placeholder="Search name, SKU, material…"
           value={search}
-          onChange={(e) => setSearch(e.target.value)}
+          onChange={(e) => {
+            setSearch(e.target.value);
+            setCurrentPage(1);
+          }}
           aria-label="Search products"
         />
 
         <select
           className={ui.select}
           value={categoryFilter}
-          onChange={(e) => setCategoryFilter(e.target.value)}
+          onChange={(e) => {
+            setCategoryFilter(e.target.value);
+            setCurrentPage(1);
+          }}
           aria-label="Filter by category"
         >
           <option value="all">All categories</option>
@@ -100,7 +116,10 @@ export function ProductsManager({ products, categories }: ProductsManagerProps) 
         <select
           className={ui.select}
           value={statusFilter}
-          onChange={(e) => setStatusFilter(e.target.value)}
+          onChange={(e) => {
+            setStatusFilter(e.target.value);
+            setCurrentPage(1);
+          }}
           aria-label="Filter by status"
         >
           <option value="all">All statuses</option>
@@ -115,21 +134,22 @@ export function ProductsManager({ products, categories }: ProductsManagerProps) 
       {filtered.length === 0 ? (
         <p className={ui.emptyState}>No products match your current filter.</p>
       ) : (
-        <div className={ui.tableWrap}>
-          <table className={ui.table}>
-            <thead>
-              <tr>
-                <th>Product</th>
-                <th>Category</th>
-                <th>Price</th>
-                <th>Availability</th>
-                <th>Featured</th>
-                <th>Published</th>
-                <th>Actions</th>
-              </tr>
-            </thead>
-            <tbody>
-              {filtered.map((product) => (
+        <>
+          <div className={ui.tableWrap}>
+            <table className={ui.table}>
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th>Category</th>
+                  <th>Price</th>
+                  <th>Availability</th>
+                  <th>Featured</th>
+                  <th>Published</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                {paginatedProducts.map((product) => (
                 <tr key={product.id}>
                   <td>
                     <div className={ui.productCell}>
@@ -239,6 +259,70 @@ export function ProductsManager({ products, categories }: ProductsManagerProps) 
             </tbody>
           </table>
         </div>
+
+          <div
+            style={{
+              display: "flex",
+              flexWrap: "wrap",
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: "0.75rem",
+              marginTop: "1.15rem",
+              paddingTop: "1rem",
+              borderTop: "1px solid color-mix(in srgb, var(--forma-border-subtle) 80%, transparent)",
+            }}
+          >
+            <p className={ui.productMeta} style={{ margin: 0 }}>
+              Showing <strong>{showingStart}</strong>–<strong>{showingEnd}</strong> of{" "}
+              <strong>{filtered.length}</strong>{" "}
+              {filtered.length === 1 ? "product" : "products"}
+            </p>
+
+            {totalPages > 1 ? (
+              <nav
+                aria-label="Products pagination"
+                style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "0.4rem" }}
+              >
+                <button
+                  type="button"
+                  className={ui.smallBtn}
+                  disabled={safePage <= 1}
+                  onClick={() => setCurrentPage(safePage - 1)}
+                >
+                  Previous
+                </button>
+                {Array.from({ length: totalPages }, (_, index) => index + 1).map((pageNum) => (
+                  <button
+                    key={pageNum}
+                    type="button"
+                    className={ui.smallBtn}
+                    aria-current={pageNum === safePage ? "page" : undefined}
+                    onClick={() => setCurrentPage(pageNum)}
+                    style={
+                      pageNum === safePage
+                        ? {
+                            background: "var(--forma-color-forest-green)",
+                            borderColor: "var(--forma-color-forest-green)",
+                            color: "var(--forma-color-white)",
+                          }
+                        : undefined
+                    }
+                  >
+                    {pageNum}
+                  </button>
+                ))}
+                <button
+                  type="button"
+                  className={ui.smallBtn}
+                  disabled={safePage >= totalPages}
+                  onClick={() => setCurrentPage(safePage + 1)}
+                >
+                  Next
+                </button>
+              </nav>
+            ) : null}
+          </div>
+        </>
       )}
 
       <ConfirmModal

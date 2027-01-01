@@ -72,7 +72,7 @@ function NavIcon({ name }: { name: (typeof NAV_ITEMS)[number]["icon"] }) {
   }
 }
 
-export function AdminSidebarNav() {
+export function AdminSidebarNav({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname();
 
   return (
@@ -87,6 +87,7 @@ export function AdminSidebarNav() {
             className={`${styles.navLink} ${isActive ? styles.navLinkActive : ""}`}
             href={item.href}
             aria-current={isActive ? "page" : undefined}
+            onClick={onNavigate}
           >
             <NavIcon name={item.icon} />
             <span>{item.label}</span>

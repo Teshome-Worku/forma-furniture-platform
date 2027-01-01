@@ -482,8 +482,29 @@
 }
 
 @media (max-width: 720px) {
-  .statsGrid {
-    grid-template-columns: minmax(0, 1fr);
+  .pageHeader {
+    align-items: flex-start;
+    margin-bottom: 1.25rem;
+  }
+
+  .headerActions {
+    width: 100%;
+  }
+
+  .card {
+    padding: 1.1rem 1rem;
+  }
+
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .searchInput,
+  .select {
+    width: 100%;
+    min-width: 0;
+    flex: 1 1 auto;
   }
 
   .formGrid {
@@ -493,5 +514,19 @@
   .imageRow,
   .finishRow {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .statsGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .statCard {
+    padding: 1rem 1.1rem;
+  }
+
+  .statValue {
+    font-size: 2rem;
   }
 }

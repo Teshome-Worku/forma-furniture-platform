@@ -293,10 +293,10 @@ export function TwoFactorSection() {
         <div
           style={{
             marginTop: "1.1rem",
-            display: "grid",
-            gridTemplateColumns: "auto minmax(0, 1fr)",
+            display: "flex",
+            flexWrap: "wrap",
             gap: "1.5rem",
-            alignItems: "start",
+            alignItems: "flex-start",
             padding: "1.15rem",
             borderRadius: "0.75rem",
             border: "1px solid color-mix(in srgb, var(--forma-border-subtle) 92%, transparent)",

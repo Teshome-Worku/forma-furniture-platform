@@ -185,20 +185,20 @@ export function BagView() {
             </dl>
 
             <div className={styles.checkoutNotice}>
-              <p className={styles.noticeTitle}>Demonstration bag preview</p>
+              <p className={styles.noticeTitle}>Ready to reserve your pieces?</p>
               <p className={styles.noticeText}>
-                Prices shown in ETB are demonstration values. Online checkout
-                and payment processing are not yet active, and no order has been
-                submitted.
+                Prices shown in ETB are demonstration values. Submit your order
+                request without online payment—our team will confirm delivery
+                and payment directly.
               </p>
             </div>
 
             <div className={styles.summaryLinks}>
-              <Link className={styles.primaryAction} href="/shop">
-                Continue shopping
+              <Link className={styles.primaryAction} href="/checkout">
+                Proceed to checkout
               </Link>
-              <Link className={styles.secondaryAction} href="/wishlist">
-                View wishlist
+              <Link className={styles.secondaryAction} href="/shop">
+                Continue shopping
               </Link>
             </div>
           </aside>

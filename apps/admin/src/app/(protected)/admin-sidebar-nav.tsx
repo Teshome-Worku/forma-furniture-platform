@@ -6,6 +6,7 @@ import styles from "./admin-shell.module.css";
 
 const NAV_ITEMS = [
   { label: "Overview", href: "/dashboard", icon: "grid" },
+  { label: "Orders", href: "/orders", icon: "bag" },
   { label: "Products", href: "/products", icon: "box" },
   { label: "Collections", href: "/collections", icon: "layers" },
   { label: "Categories", href: "/categories", icon: "tag" },
@@ -23,6 +24,13 @@ function NavIcon({ name }: { name: (typeof NAV_ITEMS)[number]["icon"] }) {
           <rect x="11.5" y="3" width="5.5" height="5.5" rx="1" />
           <rect x="3" y="11.5" width="5.5" height="5.5" rx="1" />
           <rect x="11.5" y="11.5" width="5.5" height="5.5" rx="1" />
+        </svg>
+      );
+    case "bag":
+      return (
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M4.25 6.5h11.5l-1 10.25H5.25L4.25 6.5Z" />
+          <path d="M7.25 6.5V5.25a2.75 2.75 0 0 1 5.5 0V6.5" />
         </svg>
       );
     case "box":

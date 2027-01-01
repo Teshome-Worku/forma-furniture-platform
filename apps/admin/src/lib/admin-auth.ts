@@ -1,6 +1,7 @@
 import "server-only";
 
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 
 export async function getAdminIdentity() {
@@ -42,6 +43,7 @@ export async function getAdminMfaStatus() {
 }
 
 export async function requireAdmin() {
+  await connection();
   const supabase = await createClient();
   const { data: { user }, error } = await supabase.auth.getUser();
   if (error || !user) redirect("/sign-in");

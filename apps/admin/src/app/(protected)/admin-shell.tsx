@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import { FormaWordmark } from "@forma/ui";
 import { getStorefrontUrl } from "@/lib/catalog-types";
+import { AdminNotifications } from "./admin-notifications";
 import { AdminProfileMenu } from "./admin-profile-menu";
 import { AdminSidebarNav } from "./admin-sidebar-nav";
 import styles from "./admin-shell.module.css";
@@ -189,12 +190,15 @@ export function AdminShell({
             </div>
           </div>
 
-          <AdminProfileMenu
-            fullName={fullName}
-            email={email}
-            jobTitle={jobTitle}
-            avatarUrl={avatarUrl}
-          />
+          <div className={styles.headerRight}>
+            <AdminNotifications />
+            <AdminProfileMenu
+              fullName={fullName}
+              email={email}
+              jobTitle={jobTitle}
+              avatarUrl={avatarUrl}
+            />
+          </div>
         </header>
 
         <main className={styles.content}>{children}</main>

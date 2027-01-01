@@ -33,7 +33,7 @@ export async function signInAction(_: SignInState, formData: FormData): Promise<
     }
     if (error.code === "invalid_credentials") {
       return {
-        error: `Invalid email or password (received ${email.length} chars for email, ${password.length} chars for password). Verify against FORMA_ADMIN_EMAIL and FORMA_ADMIN_PASSWORD in apps/admin/.env.local.`,
+        error: "Invalid email or password.",
       };
     }
     return { error: "Sign-in failed. Check your connection and credentials, then try again." };

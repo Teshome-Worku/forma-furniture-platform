@@ -5,6 +5,7 @@ import {
   getAdminCollections,
   getAdminProductById,
 } from "@/lib/catalog-admin";
+import { getStorefrontUrl, has3DModelSlug } from "@/lib/catalog-types";
 import ui from "../../admin-ui.module.css";
 import { ProductEditor } from "../product-editor";
 
@@ -52,10 +53,20 @@ export default async function EditProductPage({
         </div>
 
         <div className={ui.headerActions}>
+          {productRes.data && has3DModelSlug(productRes.data.slug) ? (
+            <a
+              className={ui.secondaryBtn}
+              href={getStorefrontUrl(`/3d-experience/${productRes.data.slug}`)}
+              target="_blank"
+              rel="noreferrer"
+            >
+              View in 3D ↗
+            </a>
+          ) : null}
           {productRes.data ? (
             <a
               className={ui.secondaryBtn}
-              href={`http://localhost:3000/shop/${productRes.data.slug}`}
+              href={getStorefrontUrl(`/shop/${productRes.data.slug}`)}
               target="_blank"
               rel="noreferrer"
             >

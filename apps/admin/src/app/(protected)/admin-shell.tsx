@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import { FormaWordmark } from "@forma/ui";
+import { getStorefrontUrl } from "@/lib/catalog-types";
 import { AdminProfileMenu } from "./admin-profile-menu";
 import { AdminSidebarNav } from "./admin-sidebar-nav";
 import styles from "./admin-shell.module.css";
@@ -131,7 +132,7 @@ export function AdminShell({
         <div className={`${styles.sidebarFooter} ${collapsed ? styles.sidebarFooterCollapsed : ""}`}>
           <a
             className={styles.storefrontLink}
-            href="http://localhost:3000"
+            href={getStorefrontUrl()}
             target="_blank"
             rel="noreferrer"
             title="View storefront"

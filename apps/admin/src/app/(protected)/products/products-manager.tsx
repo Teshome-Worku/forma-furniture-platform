@@ -11,6 +11,8 @@ import {
 import { ConfirmModal } from "@/components/confirm-modal";
 import {
   formatEtb,
+  getStorefrontUrl,
+  has3DModelSlug,
   resolveAdminImageUrl,
   type AdminCategory,
   type AdminProductSummary,
@@ -204,12 +206,37 @@ export function ProductsManager({ products, categories }: ProductsManagerProps) 
                         <div className={ui.thumb} />
                       )}
                       <div>
-                        <Link
-                          className={ui.productName}
-                          href={`/products/${product.id}`}
+                        <div
+                          style={{
+                            display: "flex",
+                            flexWrap: "wrap",
+                            alignItems: "center",
+                            gap: "0.4rem",
+                          }}
                         >
-                          {product.name}
-                        </Link>
+                          <Link
+                            className={ui.productName}
+                            href={`/products/${product.id}`}
+                          >
+                            {product.name}
+                          </Link>
+                          {has3DModelSlug(product.slug) ? (
+                            <a
+                              href={getStorefrontUrl(`/3d-experience/${product.slug}`)}
+                              target="_blank"
+                              rel="noreferrer"
+                              className={`${ui.pill} ${ui.pillGreen}`}
+                              title="Open interactive 3D showroom"
+                              style={{
+                                textDecoration: "none",
+                                fontSize: "0.62rem",
+                                padding: "0.14rem 0.48rem",
+                              }}
+                            >
+                              3D ↗
+                            </a>
+                          ) : null}
+                        </div>
                         <p className={ui.productMeta}>
                           {product.sku} · {product.material}
                         </p>

@@ -99,13 +99,27 @@ export function formatEtb(amount: number): string {
   }).format(amount)} ETB`;
 }
 
+export const STOREFRONT_3D_MODEL_SLUGS: ReadonlySet<string> = new Set([
+  "contemporary-sofa",
+  "sculpted-lounge-chair",
+]);
+
+export function has3DModelSlug(slug: string): boolean {
+  return STOREFRONT_3D_MODEL_SLUGS.has(slug);
+}
+
+export function getStorefrontUrl(path = ""): string {
+  const storefrontBase = (
+    process.env.NEXT_PUBLIC_STOREFRONT_URL || "http://localhost:3000"
+  ).replace(/\/$/, "");
+  if (!path) return storefrontBase;
+  return `${storefrontBase}${path.startsWith("/") ? path : `/${path}`}`;
+}
+
 export function resolveAdminImageUrl(url: string): string {
   if (!url) return "";
   if (/^(https?:)?\/\//i.test(url) || url.startsWith("data:")) {
     return url;
   }
-  const storefrontBase = (
-    process.env.NEXT_PUBLIC_STOREFRONT_URL || "http://localhost:3000"
-  ).replace(/\/$/, "");
-  return `${storefrontBase}${url.startsWith("/") ? url : `/${url}`}`;
+  return getStorefrontUrl(url);
 }

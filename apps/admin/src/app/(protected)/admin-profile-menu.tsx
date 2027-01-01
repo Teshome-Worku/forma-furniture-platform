@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { signOutAction } from "@/app/auth-actions";
+import { getStorefrontUrl } from "@/lib/catalog-types";
 import styles from "./admin-shell.module.css";
 
 interface AdminProfileMenuProps {
@@ -133,7 +134,7 @@ export function AdminProfileMenu({
               <span>Team &amp; admins</span>
             </Link>
             <a
-              href="http://localhost:3000"
+              href={getStorefrontUrl()}
               target="_blank"
               rel="noreferrer"
               role="menuitem"

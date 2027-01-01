@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 import { FormaWordmark } from "@forma/ui";
-import { getAdminIdentity } from "@/lib/admin-auth";
+import { getAdminIdentity, getAdminMfaStatus } from "@/lib/admin-auth";
 import { SignInForm } from "./sign-in-form";
 import styles from "./sign-in.module.css";
 
@@ -8,7 +8,10 @@ export const metadata = { title: "Sign in | FORMA Admin" };
 export const instant = false;
 
 export default async function SignInPage() {
-  if (await getAdminIdentity()) redirect("/dashboard");
+  if (await getAdminIdentity()) {
+    const mfa = await getAdminMfaStatus();
+    redirect(mfa.requiresMfa ? "/sign-in/verify-mfa" : "/dashboard");
+  }
   return (
     <main className={styles.page}>
       <section className={styles.panel} aria-labelledby="sign-in-title">

@@ -44,6 +44,53 @@ export async function signInAction(_: SignInState, formData: FormData): Promise<
     await supabase.auth.signOut();
     redirect("/unauthorized");
   }
+
+  const { data: aal } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+  if (aal?.nextLevel === "aal2" && aal?.currentLevel !== "aal2") {
+    redirect("/sign-in/verify-mfa");
+  }
+
+  redirect("/dashboard");
+}
+
+export async function verifyMfaAction(
+  _: SignInState,
+  formData: FormData,
+): Promise<SignInState> {
+  const code = String(formData.get("code") ?? "").replace(/\s+/g, "");
+  if (!/^\d{6}$/.test(code)) {
+    return { error: "Enter the 6-digit code from your authenticator app." };
+  }
+
+  const supabase = await createClient();
+  const { data: factorsData, error: factorsError } =
+    await supabase.auth.mfa.listFactors();
+
+  if (factorsError) {
+    return { error: factorsError.message || "Could not load authenticator factors." };
+  }
+
+  const verifiedTotp = factorsData.totp.find((factor) => factor.status === "verified");
+  if (!verifiedTotp) {
+    redirect("/dashboard");
+  }
+
+  const { data: challenge, error: challengeError } =
+    await supabase.auth.mfa.challenge({ factorId: verifiedTotp.id });
+  if (challengeError || !challenge) {
+    return { error: challengeError?.message || "Could not start verification challenge." };
+  }
+
+  const { error: verifyError } = await supabase.auth.mfa.verify({
+    factorId: verifiedTotp.id,
+    challengeId: challenge.id,
+    code,
+  });
+
+  if (verifyError) {
+    return { error: "Invalid or expired code. Check your authenticator app and try again." };
+  }
+
   redirect("/dashboard");
 }
 

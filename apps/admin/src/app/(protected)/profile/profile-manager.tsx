@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useRef, useState, useTransition, type FormEvent } from "react";
 import { ConfirmModal } from "@/components/confirm-modal";
 import ui from "../admin-ui.module.css";
+import { TwoFactorSection } from "./two-factor-section";
 import {
   changePasswordAction,
   requestEmailChangeAction,
@@ -757,6 +758,8 @@ export function ProfileManager({
           </button>
         </div>
       </section>
+
+      <TwoFactorSection />
 
       <ConfirmModal
         open={confirmRemoveOpen}

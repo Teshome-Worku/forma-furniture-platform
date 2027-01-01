@@ -2,12 +2,24 @@ import Link from "next/link";
 import { getAdminOverviewData } from "@/lib/catalog-admin";
 import { formatEtb, resolveAdminImageUrl } from "@/lib/catalog-types";
 import ui from "../admin-ui.module.css";
+import {
+  AvailabilityDonutChart,
+  CategoryBarChart,
+  PriceDistributionChart,
+} from "./dashboard-charts";
+import styles from "./dashboard.module.css";
 
 export const metadata = { title: "Overview | FORMA Admin" };
 export const instant = false;
 
 export default async function DashboardPage() {
-  const { stats, recentProducts, permissionError } = await getAdminOverviewData();
+  const { stats, recentProducts, analytics, permissionError } =
+    await getAdminOverviewData();
+
+  const maxCollectionCount = Math.max(
+    1,
+    ...analytics.collectionBreakdown.map((item) => item.count),
+  );
 
   return (
     <section aria-labelledby="dashboard-title">
@@ -18,7 +30,7 @@ export default async function DashboardPage() {
             Overview
           </h1>
           <p className={ui.subtitle}>
-            Manage FORMA products, collections, categories, pricing, and availability.
+            Catalog performance, stock distribution, pricing tiers, and recent updates.
           </p>
         </div>
 
@@ -49,7 +61,7 @@ export default async function DashboardPage() {
         </article>
 
         <article className={ui.statCard}>
-          <p className={ui.statLabel}>Availability</p>
+          <p className={ui.statLabel}>In stock</p>
           <p className={ui.statValue}>{stats.inStockProducts}</p>
           <p className={ui.statMeta}>
             {stats.onRequestProducts} on request · {stats.soldOutProducts} sold out
@@ -57,17 +69,102 @@ export default async function DashboardPage() {
         </article>
 
         <article className={ui.statCard}>
-          <p className={ui.statLabel}>Collections</p>
-          <p className={ui.statValue}>{stats.totalCollections}</p>
-          <p className={ui.statMeta}>{stats.publishedCollections} published rooms</p>
+          <p className={ui.statLabel}>Catalog value</p>
+          <p className={ui.statValue} style={{ fontSize: "1.85rem" }}>
+            {formatEtb(analytics.totalCatalogValueEtb)}
+          </p>
+          <p className={ui.statMeta}>
+            Avg {formatEtb(analytics.averagePriceEtb)} per piece
+          </p>
         </article>
 
         <article className={ui.statCard}>
-          <p className={ui.statLabel}>Categories</p>
-          <p className={ui.statValue}>{stats.totalCategories}</p>
+          <p className={ui.statLabel}>Audience &amp; team</p>
+          <p className={ui.statValue}>{analytics.subscriberCount}</p>
           <p className={ui.statMeta}>
-            {stats.featuredProducts} featured · {stats.newArrivals} new arrivals
+            Newsletter {analytics.subscriberCount === 1 ? "subscriber" : "subscribers"} ·{" "}
+            {analytics.teamCount} {analytics.teamCount === 1 ? "admin" : "admins"}
           </p>
+        </article>
+      </div>
+
+      <div className={styles.chartsRowPrimary}>
+        <CategoryBarChart data={analytics.categoryBreakdown} />
+        <AvailabilityDonutChart
+          segments={analytics.availabilityBreakdown}
+          totalProducts={stats.totalProducts}
+        />
+      </div>
+
+      <div className={styles.chartsRowSecondary}>
+        <PriceDistributionChart
+          buckets={analytics.priceBuckets}
+          averagePriceEtb={analytics.averagePriceEtb}
+        />
+
+        <article className={styles.chartCard} aria-labelledby="collections-chart-title">
+          <div className={styles.chartHeader}>
+            <div>
+              <h2 className={styles.chartTitle} id="collections-chart-title">
+                Room collections &amp; snapshot
+              </h2>
+              <p className={styles.chartSubtitle}>
+                {stats.publishedCollections} published of {stats.totalCollections} collections
+              </p>
+            </div>
+            <Link className={styles.chartLink} href="/collections">
+              Edit rooms
+            </Link>
+          </div>
+
+          {analytics.collectionBreakdown.length === 0 ? (
+            <p className={styles.chartEmpty}>No collections created yet.</p>
+          ) : (
+            <div className={styles.collectionList}>
+              {analytics.collectionBreakdown.map((col) => {
+                const widthPct =
+                  col.count > 0 ? Math.max(8, (col.count / maxCollectionCount) * 100) : 0;
+                return (
+                  <div key={col.id} className={styles.collectionRow}>
+                    <div className={styles.collectionTop}>
+                      <span className={styles.collectionName}>
+                        {col.name}
+                        {!col.isPublished ? " (Hidden)" : ""}
+                      </span>
+                      <span className={styles.collectionCount}>
+                        {col.count} {col.count === 1 ? "piece" : "pieces"}
+                      </span>
+                    </div>
+                    <div className={styles.collectionTrack} aria-hidden="true">
+                      <div
+                        className={styles.collectionFill}
+                        style={{ width: `${widthPct}%` }}
+                      />
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+
+          <div className={styles.quickMetaGrid}>
+            <Link href="/subscribers" className={styles.quickMetaTile}>
+              <span className={styles.quickMetaLabel}>Subscribers</span>
+              <span className={styles.quickMetaValue}>{analytics.subscriberCount}</span>
+            </Link>
+            <Link href="/team" className={styles.quickMetaTile}>
+              <span className={styles.quickMetaLabel}>Admins</span>
+              <span className={styles.quickMetaValue}>{analytics.teamCount}</span>
+            </Link>
+            <Link href="/products" className={styles.quickMetaTile}>
+              <span className={styles.quickMetaLabel}>Featured</span>
+              <span className={styles.quickMetaValue}>{stats.featuredProducts}</span>
+            </Link>
+            <Link href="/products" className={styles.quickMetaTile}>
+              <span className={styles.quickMetaLabel}>New arrivals</span>
+              <span className={styles.quickMetaValue}>{stats.newArrivals}</span>
+            </Link>
+          </div>
         </article>
       </div>
 

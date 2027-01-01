@@ -1,61 +1,418 @@
-.eyebrow {
-  margin: 0 0 0.55rem;
-  color: var(--forma-color-forest-green);
-  font-family: var(--forma-font-ui);
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+.chartsRowPrimary {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 1.15rem;
+  margin-bottom: 1.15rem;
 }
 
-.title {
-  margin: 0;
-  color: var(--forma-color-charcoal);
-  font-family: var(--forma-font-editorial);
-  font-size: clamp(2.35rem, 4.5vw, 3.5rem);
-  font-weight: 400;
-  letter-spacing: -0.03em;
-  line-height: 1;
+.chartsRowSecondary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.15rem;
+  margin-bottom: 1.75rem;
 }
 
-.intro {
-  margin: 0.65rem 0 2.25rem;
-  color: var(--forma-text-secondary);
-  font-family: var(--forma-font-ui);
-  font-size: 0.94rem;
-}
-
-.panel {
-  max-width: 48rem;
-  padding: clamp(1.75rem, 4vw, 2.5rem);
+.chartCard {
+  display: flex;
+  flex-direction: column;
+  padding: 1.35rem 1.5rem;
   border: 1px solid color-mix(in srgb, var(--forma-border-subtle) 92%, transparent);
-  border-radius: 1rem;
+  border-radius: 0.9rem;
   background: #fbfaf7;
 }
 
-.panelLabel {
-  margin: 0 0 0.75rem;
-  color: var(--forma-color-forest-green);
-  font-family: var(--forma-font-ui);
-  font-size: 0.66rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+.chartHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.1rem;
 }
 
-.panelTitle {
+.chartTitle {
   margin: 0;
   color: var(--forma-color-charcoal);
   font-family: var(--forma-font-editorial);
-  font-size: clamp(1.5rem, 2.8vw, 2.15rem);
-  font-weight: 400;
+  font-size: 1.45rem;
+  font-weight: 500;
+  line-height: 1.1;
 }
 
-.panelText {
-  max-width: 36rem;
-  margin: 0.75rem 0 0;
+.chartSubtitle {
+  margin: 0.25rem 0 0;
   color: var(--forma-text-secondary);
   font-family: var(--forma-font-ui);
-  font-size: 0.88rem;
-  line-height: 1.7;
+  font-size: 0.76rem;
+}
+
+.chartLink {
+  color: var(--forma-color-forest-green);
+  font-family: var(--forma-font-ui);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.chartLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Horizontal bar chart (Categories) */
+.barList {
+  display: grid;
+  gap: 0.72rem;
+}
+
+.barRow {
+  display: grid;
+  grid-template-columns: minmax(6.75rem, 9rem) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.28rem 0.4rem;
+  margin-inline: -0.4rem;
+  border-radius: 0.45rem;
+  transition: background-color 140ms ease;
+}
+
+.barRow:hover {
+  background: color-mix(in srgb, var(--forma-color-sand) 32%, transparent);
+}
+
+.barLabel {
+  color: var(--forma-color-charcoal);
+  font-family: var(--forma-font-ui);
+  font-size: 0.8rem;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.barTrack {
+  position: relative;
+  height: 0.62rem;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--forma-color-sand) 55%, transparent);
+}
+
+.barFill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--forma-color-forest-green);
+  transition: width 320ms ease, background-color 160ms ease;
+}
+
+.barRow:hover .barFill {
+  background: #1f3326;
+}
+
+.barValue {
+  min-width: 2.8rem;
+  text-align: right;
+  color: var(--forma-text-secondary);
+  font-family: var(--forma-font-ui);
+  font-size: 0.76rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.barHoverNote {
+  margin: 0.85rem 0 0;
+  padding-top: 0.65rem;
+  border-top: 1px solid color-mix(in srgb, var(--forma-border-subtle) 70%, transparent);
+  color: var(--forma-text-secondary);
+  font-family: var(--forma-font-ui);
+  font-size: 0.74rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Donut / Pie chart (Availability) */
+.donutLayout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-block: auto;
+  padding-block: 0.35rem;
+}
+
+.donutWrap {
+  position: relative;
+  width: 10.5rem;
+  height: 10.5rem;
+  flex: 0 0 auto;
+}
+
+.donutSvg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.donutSegment {
+  cursor: pointer;
+  transition: stroke-width 180ms ease, opacity 180ms ease;
+}
+
+.donutCenter {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  pointer-events: none;
+}
+
+.donutCenterValue {
+  margin: 0;
+  color: var(--forma-color-charcoal);
+  font-family: var(--forma-font-editorial);
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 1;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.donutCenterLabel {
+  margin: 0.2rem 0 0;
+  color: var(--forma-text-secondary);
+  font-family: var(--forma-font-ui);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.legendList {
+  display: grid;
+  gap: 0.72rem;
+  min-width: 10.5rem;
+  flex: 1 1 10rem;
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.42rem 0.6rem;
+  border-radius: 0.5rem;
+  border: 1px solid transparent;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.legendItem:hover,
+.legendItemActive {
+  border-color: color-mix(in srgb, var(--forma-border-subtle) 90%, transparent);
+  background: var(--forma-color-white);
+}
+
+.legendLeft {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.legendDot {
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 999px;
+  flex: 0 0 auto;
+}
+
+.legendName {
+  color: var(--forma-color-charcoal);
+  font-family: var(--forma-font-ui);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.legendMeta {
+  color: var(--forma-text-secondary);
+  font-family: var(--forma-font-ui);
+  font-size: 0.76rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Vertical Column Chart (Price tiers) */
+.columnChart {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: end;
+  gap: 1rem;
+  height: 11.75rem;
+  padding: 1.5rem 0.5rem 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--forma-border-subtle) 90%, transparent);
+  margin-top: auto;
+}
+
+.columnSlot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+  gap: 0.45rem;
+}
+
+.columnCount {
+  color: var(--forma-color-charcoal);
+  font-family: var(--forma-font-ui);
+  font-size: 0.76rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.columnBar {
+  width: min(100%, 3.1rem);
+  min-height: 0.35rem;
+  border-radius: 0.45rem 0.45rem 0 0;
+  background: linear-gradient(180deg, #3c5946 0%, #2b4233 100%);
+  transition: height 320ms ease, filter 160ms ease;
+}
+
+.columnSlot:hover .columnBar {
+  filter: brightness(1.12);
+}
+
+.columnLabels {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  padding: 0.55rem 0.5rem 0;
+}
+
+.columnLabel {
+  text-align: center;
+  color: var(--forma-text-secondary);
+  font-family: var(--forma-font-ui);
+  font-size: 0.72rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* Collections & Workspace Snapshot */
+.collectionList {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.collectionRow {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.collectionTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.collectionName {
+  color: var(--forma-color-charcoal);
+  font-family: var(--forma-font-ui);
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.collectionCount {
+  color: var(--forma-text-secondary);
+  font-family: var(--forma-font-ui);
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.collectionTrack {
+  height: 0.5rem;
+  border-radius: 999px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--forma-color-sand) 55%, transparent);
+}
+
+.collectionFill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--forma-color-olive, #85866b);
+}
+
+.quickMetaGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin-top: 1.2rem;
+  padding-top: 1rem;
+  border-top: 1px solid color-mix(in srgb, var(--forma-border-subtle) 75%, transparent);
+}
+
+.quickMetaTile {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid color-mix(in srgb, var(--forma-border-subtle) 85%, transparent);
+  border-radius: 0.6rem;
+  background: var(--forma-color-white);
+  text-decoration: none;
+  transition: border-color 150ms ease;
+}
+
+.quickMetaTile:hover {
+  border-color: var(--forma-color-forest-green);
+}
+
+.quickMetaLabel {
+  color: var(--forma-text-secondary);
+  font-family: var(--forma-font-ui);
+  font-size: 0.67rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.quickMetaValue {
+  color: var(--forma-color-charcoal);
+  font-family: var(--forma-font-editorial);
+  font-size: 1.4rem;
+  font-weight: 500;
+  line-height: 1.1;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.chartEmpty {
+  margin: auto 0;
+  padding: 1.5rem 0;
+  color: var(--forma-text-secondary);
+  font-family: var(--forma-font-ui);
+  font-size: 0.84rem;
+  text-align: center;
+}
+
+@media (max-width: 1080px) {
+  .chartsRowPrimary,
+  .chartsRowSecondary {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .barRow {
+    grid-template-columns: minmax(5.5rem, 6.75rem) minmax(0, 1fr) auto;
+    gap: 0.5rem;
+  }
+
+  .quickMetaGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

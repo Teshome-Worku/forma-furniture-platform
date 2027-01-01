@@ -30,6 +30,17 @@ export async function getAdminIdentity() {
   };
 }
 
+export async function getAdminMfaStatus() {
+  const supabase = await createClient();
+  const { data: aal } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+  const requiresMfa = aal?.nextLevel === "aal2" && aal?.currentLevel !== "aal2";
+  return {
+    currentLevel: aal?.currentLevel ?? null,
+    nextLevel: aal?.nextLevel ?? null,
+    requiresMfa,
+  };
+}
+
 export async function requireAdmin() {
   const supabase = await createClient();
   const { data: { user }, error } = await supabase.auth.getUser();
@@ -41,6 +52,12 @@ export async function requireAdmin() {
     .eq("user_id", user.id)
     .maybeSingle();
   if (membershipError || !membership) redirect("/unauthorized");
+
+  const { data: aal } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+  if (aal?.nextLevel === "aal2" && aal?.currentLevel !== "aal2") {
+    redirect("/sign-in/verify-mfa");
+  }
+
   const meta = (user.user_metadata ?? {}) as Record<string, unknown>;
   const fullName = typeof meta.full_name === "string" ? meta.full_name : "";
   const avatarUrl = typeof meta.avatar_url === "string" ? meta.avatar_url : null;

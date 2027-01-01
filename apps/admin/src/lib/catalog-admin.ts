@@ -209,16 +209,61 @@ export async function getAdminProductById(
   };
 }
 
+export type CategoryBreakdownItem = {
+  id: string;
+  name: string;
+  count: number;
+  totalValueEtb: number;
+};
+
+export type AvailabilitySegment = {
+  label: AvailabilityStatus;
+  count: number;
+  color: string;
+};
+
+export type PriceBucket = {
+  label: string;
+  count: number;
+};
+
+export type CollectionBreakdownItem = {
+  id: string;
+  name: string;
+  count: number;
+  isPublished: boolean;
+};
+
+export type AdminOverviewAnalytics = {
+  categoryBreakdown: CategoryBreakdownItem[];
+  availabilityBreakdown: AvailabilitySegment[];
+  priceBuckets: PriceBucket[];
+  collectionBreakdown: CollectionBreakdownItem[];
+  averagePriceEtb: number;
+  totalCatalogValueEtb: number;
+  subscriberCount: number;
+  teamCount: number;
+};
+
 export async function getAdminOverviewData(): Promise<{
   stats: AdminOverviewStats;
   recentProducts: AdminProductSummary[];
+  analytics: AdminOverviewAnalytics;
   permissionError: string | null;
 }> {
-  const [productsRes, categoriesRes, collectionsRes] = await Promise.all([
-    getAdminProducts(),
-    getAdminCategories(),
-    getAdminCollections(),
-  ]);
+  await requireAdmin();
+  const sb = createAdminServiceClient();
+
+  const [productsRes, categoriesRes, collectionsRes, subsRes, teamRes] =
+    await Promise.all([
+      getAdminProducts(),
+      getAdminCategories(),
+      getAdminCollections(),
+      sb
+        .from("newsletter_subscribers")
+        .select("id", { count: "exact", head: true }),
+      sb.from("admin_users").select("user_id", { count: "exact", head: true }),
+    ]);
 
   const permissionError =
     productsRes.permissionError ||
@@ -226,25 +271,112 @@ export async function getAdminOverviewData(): Promise<{
     collectionsRes.permissionError;
 
   const products = productsRes.data;
+  const categories = categoriesRes.data;
   const collections = collectionsRes.data;
+
+  const inStockProducts = products.filter((p) => p.availability === "In Stock").length;
+  const onRequestProducts = products.filter((p) => p.availability === "On Request").length;
+  const soldOutProducts = products.filter((p) => p.availability === "Sold Out").length;
 
   const stats: AdminOverviewStats = {
     totalProducts: products.length,
     publishedProducts: products.filter((p) => p.isPublished).length,
     hiddenProducts: products.filter((p) => !p.isPublished).length,
-    inStockProducts: products.filter((p) => p.availability === "In Stock").length,
-    onRequestProducts: products.filter((p) => p.availability === "On Request").length,
-    soldOutProducts: products.filter((p) => p.availability === "Sold Out").length,
+    inStockProducts,
+    onRequestProducts,
+    soldOutProducts,
     featuredProducts: products.filter((p) => p.featured).length,
     newArrivals: products.filter((p) => p.newArrival).length,
-    totalCategories: categoriesRes.data.length,
+    totalCategories: categories.length,
     totalCollections: collections.length,
     publishedCollections: collections.filter((c) => c.isPublished).length,
   };
+
+  // Category breakdown (product count & combined value)
+  const categoryStats = new Map<string, CategoryBreakdownItem>();
+  for (const cat of categories) {
+    categoryStats.set(cat.id, {
+      id: cat.id,
+      name: cat.name,
+      count: 0,
+      totalValueEtb: 0,
+    });
+  }
+  for (const product of products) {
+    const existing = categoryStats.get(product.categoryId);
+    if (existing) {
+      existing.count += 1;
+      existing.totalValueEtb += product.priceEtb;
+    } else {
+      categoryStats.set(product.categoryId, {
+        id: product.categoryId,
+        name: product.categoryName,
+        count: 1,
+        totalValueEtb: product.priceEtb,
+      });
+    }
+  }
+  const categoryBreakdown = Array.from(categoryStats.values()).sort(
+    (a, b) => b.count - a.count || a.name.localeCompare(b.name),
+  );
+
+  // Availability donut segments
+  const availabilityBreakdown: AvailabilitySegment[] = [
+    { label: "In Stock", count: inStockProducts, color: "#2b4233" },
+    { label: "On Request", count: onRequestProducts, color: "#b87558" },
+    { label: "Sold Out", count: soldOutProducts, color: "#c9bfb0" },
+  ];
+
+  // Price distribution buckets (ETB)
+  const priceBuckets: PriceBucket[] = [
+    {
+      label: "< 30k",
+      count: products.filter((p) => p.priceEtb < 30000).length,
+    },
+    {
+      label: "30k–60k",
+      count: products.filter((p) => p.priceEtb >= 30000 && p.priceEtb < 60000).length,
+    },
+    {
+      label: "60k–100k",
+      count: products.filter((p) => p.priceEtb >= 60000 && p.priceEtb < 100000).length,
+    },
+    {
+      label: "100k+",
+      count: products.filter((p) => p.priceEtb >= 100000).length,
+    },
+  ];
+
+  const collectionBreakdown: CollectionBreakdownItem[] = [...collections]
+    .map((c) => ({
+      id: c.id,
+      name: c.name,
+      count: c.productCount,
+      isPublished: c.isPublished,
+    }))
+    .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+
+  const totalCatalogValueEtb = products.reduce((sum, p) => sum + p.priceEtb, 0);
+  const averagePriceEtb =
+    products.length > 0 ? Math.round(totalCatalogValueEtb / products.length) : 0;
 
   const recentProducts = [...products]
     .sort((a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime())
     .slice(0, 6);
 
-  return { stats, recentProducts, permissionError };
+  return {
+    stats,
+    recentProducts,
+    analytics: {
+      categoryBreakdown,
+      availabilityBreakdown,
+      priceBuckets,
+      collectionBreakdown,
+      averagePriceEtb,
+      totalCatalogValueEtb,
+      subscriberCount: subsRes.error ? 0 : subsRes.count ?? 0,
+      teamCount: teamRes.error ? 0 : teamRes.count ?? 0,
+    },
+    permissionError,
+  };
 }

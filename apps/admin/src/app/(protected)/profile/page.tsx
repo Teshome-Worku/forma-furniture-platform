@@ -77,7 +77,7 @@ export default async function ProfilePage() {
           </h1>
           <p className={ui.subtitle}>
             Manage your profile picture, contact details, role title, email,
-            password, and active sessions.
+            password, two-factor authentication, and active sessions.
           </p>
         </div>
       </header>

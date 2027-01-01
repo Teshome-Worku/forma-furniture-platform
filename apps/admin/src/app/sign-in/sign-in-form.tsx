@@ -21,6 +21,7 @@ export function SignInForm() {
         name="email"
         type="email"
         autoComplete="username"
+        placeholder="admin@forma.com"
         value={email}
         onChange={(event) => setEmail(event.target.value)}
         required
@@ -36,6 +37,7 @@ export function SignInForm() {
           name="password"
           type={showPassword ? "text" : "password"}
           autoComplete="current-password"
+          placeholder="Enter your password"
           value={password}
           onChange={(event) => setPassword(event.target.value)}
           required
@@ -43,7 +45,12 @@ export function SignInForm() {
         <button
           type="button"
           className={styles.togglePassword}
-          onClick={() => setShowPassword((prev) => !prev)}
+          onMouseDown={(event) => event.preventDefault()}
+          onClick={(event) => {
+            event.preventDefault();
+            event.stopPropagation();
+            setShowPassword((prev) => !prev);
+          }}
           aria-label={showPassword ? "Hide password" : "Show password"}
           aria-pressed={showPassword}
         >

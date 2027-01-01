@@ -72,7 +72,13 @@ function NavIcon({ name }: { name: (typeof NAV_ITEMS)[number]["icon"] }) {
   }
 }
 
-export function AdminSidebarNav({ onNavigate }: { onNavigate?: () => void }) {
+export function AdminSidebarNav({
+  onNavigate,
+  collapsed = false,
+}: {
+  onNavigate?: () => void;
+  collapsed?: boolean;
+}) {
   const pathname = usePathname();
 
   return (
@@ -84,13 +90,17 @@ export function AdminSidebarNav({ onNavigate }: { onNavigate?: () => void }) {
         return (
           <Link
             key={item.href}
-            className={`${styles.navLink} ${isActive ? styles.navLinkActive : ""}`}
+            className={`${styles.navLink} ${isActive ? styles.navLinkActive : ""} ${collapsed ? styles.navLinkCollapsed : ""}`}
             href={item.href}
             aria-current={isActive ? "page" : undefined}
+            aria-label={collapsed ? item.label : undefined}
+            title={collapsed ? item.label : undefined}
             onClick={onNavigate}
           >
             <NavIcon name={item.icon} />
-            <span>{item.label}</span>
+            <span className={collapsed ? styles.navTextHidden : undefined}>
+              {item.label}
+            </span>
           </Link>
         );
       })}

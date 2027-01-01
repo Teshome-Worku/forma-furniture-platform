@@ -1,11 +1,43 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import { FormaWordmark } from "@forma/ui";
 import { AdminProfileMenu } from "./admin-profile-menu";
 import { AdminSidebarNav } from "./admin-sidebar-nav";
 import styles from "./admin-shell.module.css";
+
+const SIDEBAR_STORAGE_KEY = "forma_admin_sidebar_collapsed";
+const sidebarListeners = new Set<() => void>();
+
+function subscribeSidebar(callback: () => void) {
+  sidebarListeners.add(callback);
+  const onStorage = (event: StorageEvent) => {
+    if (event.key === SIDEBAR_STORAGE_KEY) callback();
+  };
+  window.addEventListener("storage", onStorage);
+  return () => {
+    sidebarListeners.delete(callback);
+    window.removeEventListener("storage", onStorage);
+  };
+}
+
+function getSidebarSnapshot(): boolean {
+  try {
+    return window.localStorage.getItem(SIDEBAR_STORAGE_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+function setSidebarCollapsed(next: boolean) {
+  try {
+    window.localStorage.setItem(SIDEBAR_STORAGE_KEY, next ? "1" : "0");
+  } catch {
+    // Ignore storage quota/access errors
+  }
+  sidebarListeners.forEach((listener) => listener());
+}
 
 interface AdminShellProps {
   firstName: string;
@@ -25,6 +57,11 @@ export function AdminShell({
   children,
 }: AdminShellProps) {
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const collapsed = useSyncExternalStore(
+    subscribeSidebar,
+    getSidebarSnapshot,
+    () => false,
+  );
 
   // Close on Escape and prevent background scrolling when drawer is open
   useEffect(() => {
@@ -54,16 +91,22 @@ export function AdminShell({
       ) : null}
 
       <aside
-        className={`${styles.sidebar} ${drawerOpen ? styles.sidebarOpen : ""}`}
+        className={`${styles.sidebar} ${collapsed ? styles.sidebarCollapsed : ""} ${drawerOpen ? styles.sidebarOpen : ""}`}
         aria-label="Admin navigation"
       >
         <div className={styles.sidebarTop}>
           <Link
-            className={styles.brand}
+            className={`${styles.brand} ${collapsed ? styles.brandCollapsed : ""}`}
             href="/dashboard"
+            aria-label="FORMA Admin home"
             onClick={() => setDrawerOpen(false)}
           >
-            <FormaWordmark />
+            <span className={styles.brandFull}>
+              <FormaWordmark />
+            </span>
+            <span className={styles.brandMark} aria-hidden="true">
+              F
+            </span>
           </Link>
           <button
             type="button"
@@ -77,25 +120,50 @@ export function AdminShell({
           </button>
         </div>
 
-        <p className={styles.navLabel}>Workspace</p>
-        <AdminSidebarNav onNavigate={() => setDrawerOpen(false)} />
+        <p className={`${styles.navLabel} ${collapsed ? styles.navTextHidden : ""}`}>
+          Workspace
+        </p>
+        <AdminSidebarNav
+          collapsed={collapsed}
+          onNavigate={() => setDrawerOpen(false)}
+        />
 
-        <div className={styles.sidebarFooter}>
+        <div className={`${styles.sidebarFooter} ${collapsed ? styles.sidebarFooterCollapsed : ""}`}>
           <a
             className={styles.storefrontLink}
             href="http://localhost:3000"
             target="_blank"
             rel="noreferrer"
+            title="View storefront"
+            aria-label="View storefront"
           >
-            View storefront ↗
+            <span className={styles.footerLabel}>View storefront</span> ↗
           </a>
-          <p className={styles.sidebarFoot}>FORMA · ADMIN</p>
+          <p className={`${styles.sidebarFoot} ${collapsed ? styles.navTextHidden : ""}`}>
+            FORMA · ADMIN
+          </p>
         </div>
       </aside>
 
-      <div className={styles.mainColumn}>
+      <div
+        className={`${styles.mainColumn} ${collapsed ? styles.mainColumnCollapsed : ""}`}
+      >
         <header className={styles.header}>
           <div className={styles.headerLeft}>
+            <button
+              type="button"
+              className={styles.collapseButton}
+              onClick={() => setSidebarCollapsed(!collapsed)}
+              aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+              aria-pressed={collapsed}
+              title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+            >
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="16" rx="2" />
+                <path d="M9 4v16" />
+              </svg>
+            </button>
+
             <button
               type="button"
               className={styles.menuButton}

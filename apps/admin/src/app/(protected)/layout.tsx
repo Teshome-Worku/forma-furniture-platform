@@ -1,8 +1,8 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { FormaWordmark } from "@forma/ui";
-import { signOutAction } from "@/app/auth-actions";
 import { requireAdmin } from "@/lib/admin-auth";
+import { AdminProfileMenu } from "./admin-profile-menu";
 import { AdminSidebarNav } from "./admin-sidebar-nav";
 import styles from "./admin-shell.module.css";
 
@@ -10,6 +10,11 @@ export const instant = false;
 
 export default async function ProtectedAdminLayout({ children }: { children: ReactNode }) {
   const admin = await requireAdmin();
+  const firstName =
+    admin.fullName.trim().split(/\s+/)[0] ||
+    admin.email.split("@")[0] ||
+    "Admin";
+
   return (
     <div className={styles.shell}>
       <aside className={styles.sidebar} aria-label="Admin navigation">
@@ -32,63 +37,18 @@ export default async function ProtectedAdminLayout({ children }: { children: Rea
       </aside>
       <div className={styles.mainColumn}>
         <header className={styles.header}>
-          <Link
-            href="/profile"
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: "0.75rem",
-              textDecoration: "none",
-              color: "inherit",
-            }}
-          >
-            {admin.avatarUrl ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={admin.avatarUrl}
-                alt={admin.fullName || admin.email}
-                style={{
-                  width: "2.35rem",
-                  height: "2.35rem",
-                  borderRadius: "999px",
-                  objectFit: "cover",
-                  border: "1px solid var(--forma-border-subtle)",
-                }}
-              />
-            ) : (
-              <span
-                aria-hidden="true"
-                style={{
-                  display: "grid",
-                  width: "2.35rem",
-                  height: "2.35rem",
-                  placeItems: "center",
-                  borderRadius: "999px",
-                  background: "#dde8e1",
-                  color: "#2b4233",
-                  fontFamily: "var(--forma-font-editorial)",
-                  fontSize: "0.95rem",
-                  fontWeight: 600,
-                }}
-              >
-                {(admin.fullName.trim() || admin.email.split("@")[0] || "A")
-                  .slice(0, 2)
-                  .toUpperCase()}
-              </span>
-            )}
-            <div>
-              <p className={styles.headerLabel}>
-                {admin.fullName.trim() || "Admin workspace"}
-                {admin.jobTitle.trim() ? ` · ${admin.jobTitle.trim()}` : ""}
-              </p>
-              <p className={styles.email}>{admin.email}</p>
-            </div>
-          </Link>
-          <form action={signOutAction}>
-            <button className={styles.signOut} type="submit">
-              Sign out
-            </button>
-          </form>
+          <div className={styles.headerGreeting}>
+            <p className={styles.headerLabel}>Admin workspace</p>
+            <p className={styles.welcomeText}>
+              Welcome back, <span className={styles.welcomeName}>{firstName}</span>
+            </p>
+          </div>
+          <AdminProfileMenu
+            fullName={admin.fullName}
+            email={admin.email}
+            jobTitle={admin.jobTitle}
+            avatarUrl={admin.avatarUrl}
+          />
         </header>
         <main className={styles.content}>{children}</main>
       </div>

@@ -43,12 +43,12 @@ export async function generateMetadata({
 
   if (!product) {
     return {
-      title: "Product not found | FORMA",
+      title: "Product not found | ZED Furniture",
     };
   }
 
   return {
-    title: `${product.name} | FORMA`,
+    title: `${product.name} | ZED Furniture`,
     description: product.shortDescription,
   };
 }

@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { TrackOrderView } from "./track-order-view";
 
 export const metadata: Metadata = {
-  title: "Track Order | FORMA",
-  description: "Check the live status of your FORMA furniture order.",
+  title: "Track Order | ZED Furniture",
+  description: "Check the live status of your ZED Furniture order.",
 };
 
 export const instant = false;

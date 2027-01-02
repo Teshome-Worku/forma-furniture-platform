@@ -137,7 +137,7 @@ export function TrackOrderView({ initialOrderNumber = "" }: { initialOrderNumber
         <p className={styles.eyebrow}>Order status</p>
         <h1 className={styles.heading}>Track your order</h1>
         <p className={styles.subtitle}>
-          Enter your FORMA order number and the email address used at checkout
+          Enter your ZED Furniture order number and the email address used at checkout
           to check live fulfillment progress.
         </p>
       </header>

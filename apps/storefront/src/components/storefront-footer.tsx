@@ -27,7 +27,7 @@ const footerColumns: FooterColumn[] = [
     heading: "About",
     links: [
       { label: "Our Philosophy", href: "/about#philosophy" },
-      { label: "About FORMA", href: "/about" },
+      { label: "About ZED Furniture", href: "/about" },
       { label: "Contact", href: "/contact" },
     ],
   },
@@ -48,7 +48,7 @@ export function StorefrontFooter() {
       <div className={styles.inner}>
         <div className={styles.top}>
           <div className={styles.brand}>
-            <Link href="/" className={styles.wordmark} aria-label="FORMA home">
+            <Link href="/" className={styles.wordmark} aria-label="ZED Furniture home">
               <FormaWordmark />
             </Link>
             <p className={styles.brandDescription}>
@@ -85,7 +85,7 @@ export function StorefrontFooter() {
           <div className={styles.newsletter}>
             <h2 className={styles.newsletterHeading}>Stay in the know.</h2>
             <p className={styles.newsletterDescription}>
-              Discover new pieces, thoughtful spaces, and stories from FORMA.
+              Discover new pieces, thoughtful spaces, and stories from ZED Furniture.
             </p>
             <NewsletterForm />
           </div>
@@ -93,7 +93,7 @@ export function StorefrontFooter() {
 
         <div className={styles.bottom}>
           <p className={styles.copyright}>
-            &copy; <CopyrightYear /> FORMA. All rights reserved.
+            &copy; <CopyrightYear /> ZED Furniture. All rights reserved.
           </p>
           <p className={styles.statement}>Designed for considered living</p>
         </div>

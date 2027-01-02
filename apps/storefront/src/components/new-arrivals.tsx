@@ -40,7 +40,7 @@ export function NewArrivals({ products }: NewArrivalsProps) {
               New arrivals
             </h2>
             <p className={styles.description}>
-              The latest pieces added to the FORMA collection.
+              The latest pieces added to the ZED Furniture collection.
             </p>
           </div>
           <Link className={styles.viewAll} href="/shop">

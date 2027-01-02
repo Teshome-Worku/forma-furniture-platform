@@ -20,12 +20,12 @@ export async function generateMetadata({
 
   if (!collection) {
     return {
-      title: "Collection not found | FORMA",
+      title: "Collection not found | ZED Furniture",
     };
   }
 
   return {
-    title: `${collection.name} Collection | FORMA`,
+    title: `${collection.name} Collection | ZED Furniture`,
     description: collection.description,
   };
 }

@@ -2,7 +2,7 @@ import { getAdminCategories } from "@/lib/catalog-admin";
 import ui from "../admin-ui.module.css";
 import { CategoriesManager } from "./categories-manager";
 
-export const metadata = { title: "Categories | FORMA Admin" };
+export const metadata = { title: "Categories | ZED Furniture Admin" };
 export const instant = false;
 
 export default async function CategoriesPage() {

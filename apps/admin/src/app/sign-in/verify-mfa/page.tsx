@@ -4,7 +4,7 @@ import { getAdminIdentity, getAdminMfaStatus } from "@/lib/admin-auth";
 import styles from "../sign-in.module.css";
 import { VerifyMfaForm } from "./verify-mfa-form";
 
-export const metadata = { title: "Verify 2FA | FORMA Admin" };
+export const metadata = { title: "Verify 2FA | ZED Furniture Admin" };
 export const instant = false;
 
 export default async function VerifyMfaPage() {

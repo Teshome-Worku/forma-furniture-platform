@@ -91,7 +91,7 @@ export function SubscribersManager({ subscribers }: SubscribersManagerProps) {
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = `forma-newsletter-subscribers-${new Date()
+    link.download = `zed-furniture-subscribers-${new Date()
       .toISOString()
       .slice(0, 10)}.csv`;
     document.body.appendChild(link);

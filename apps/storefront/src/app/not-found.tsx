@@ -8,7 +8,7 @@ export default function StorefrontNotFound() {
       <h1 className={styles.heading}>This piece or space could not be found.</h1>
       <p className={styles.description}>
         The page you requested may have moved or is not part of the current
-        FORMA catalog.
+        ZED Furniture catalog.
       </p>
       <div className={styles.actions}>
         <Link className={styles.primaryAction} href="/shop">

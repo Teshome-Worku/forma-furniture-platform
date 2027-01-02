@@ -7,9 +7,9 @@ import styles from "./collections.module.css";
 export const instant = false;
 
 export const metadata: Metadata = {
-  title: "Collections | FORMA",
+  title: "Collections | ZED Furniture",
   description:
-    "Browse FORMA furniture collections by room and purpose: Living Room, Sofas & Seating, Dining, and Bedroom.",
+    "Browse ZED Furniture collections by room and purpose: Living Room, Sofas & Seating, Dining, and Bedroom.",
 };
 
 function ArrowRightIcon() {

@@ -6,9 +6,9 @@ import styles from "./shop.module.css";
 export const instant = false;
 
 export const metadata: Metadata = {
-  title: "Shop Furniture | FORMA",
+  title: "Shop Furniture | ZED Furniture",
   description:
-    "Browse FORMA furniture by category, material, finish, availability, and price.",
+    "Browse ZED Furniture by category, material, finish, availability, and price.",
 };
 
 type ShopPageProps = {

@@ -9,7 +9,7 @@ import { getStorefrontUrl, has3DModelSlug } from "@/lib/catalog-types";
 import ui from "../../admin-ui.module.css";
 import { ProductEditor } from "../product-editor";
 
-export const metadata = { title: "Edit Product | FORMA Admin" };
+export const metadata = { title: "Edit Product | ZED Furniture Admin" };
 export const instant = false;
 
 type EditProductPageProps = {

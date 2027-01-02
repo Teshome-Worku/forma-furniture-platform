@@ -58,7 +58,7 @@ export async function POST(request: Request) {
       return NextResponse.json({
         ok: true,
         alreadySubscribed: true,
-        message: "You're already subscribed to FORMA updates.",
+        message: "You're already subscribed to ZED Furniture updates.",
       });
     }
 
@@ -81,6 +81,6 @@ export async function POST(request: Request) {
 
   return NextResponse.json({
     ok: true,
-    message: "Thank you for subscribing to FORMA updates.",
+    message: "Thank you for subscribing to ZED Furniture updates.",
   });
 }

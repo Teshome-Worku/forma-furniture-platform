@@ -6,9 +6,9 @@ import styles from "./about.module.css";
 export const instant = false;
 
 export const metadata: Metadata = {
-  title: "About | FORMA",
+  title: "About | ZED Furniture",
   description:
-    "Discover FORMA's design philosophy, natural materials, and approach to thoughtful contemporary furniture.",
+    "Discover ZED Furniture's design philosophy, natural materials, and approach to thoughtful contemporary furniture.",
 };
 
 const PILLARS = [
@@ -68,12 +68,12 @@ export default function AboutPage() {
     <main id="main-content" tabIndex={-1} className={styles.page}>
       <section className={styles.hero} aria-labelledby="about-title">
         <div className={styles.heroCopy}>
-          <p className={styles.eyebrow}>About FORMA</p>
+          <p className={styles.eyebrow}>About ZED Furniture</p>
           <h1 className={styles.heading} id="about-title">
             Designed with intention. Made for living.
           </h1>
           <p className={styles.lead}>
-            FORMA brings together considered furniture forms, honest natural
+            ZED Furniture brings together considered furniture forms, honest natural
             materials, and an interactive digital showroom — helping you choose
             pieces that bring lasting calm and character to your space.
           </p>
@@ -169,7 +169,7 @@ export default function AboutPage() {
 
       <section className={styles.ctaSection} aria-labelledby="about-cta-title">
         <div className={styles.ctaBanner}>
-          <p className={styles.ctaEyebrow}>Experience FORMA</p>
+          <p className={styles.ctaEyebrow}>Experience ZED Furniture</p>
           <h2 className={styles.ctaHeading} id="about-cta-title">
             Make room for what feels like you.
           </h2>

@@ -2,7 +2,7 @@ import { getAdminCollections } from "@/lib/catalog-admin";
 import ui from "../admin-ui.module.css";
 import { CollectionsManager } from "./collections-manager";
 
-export const metadata = { title: "Collections | FORMA Admin" };
+export const metadata = { title: "Collections | ZED Furniture Admin" };
 export const instant = false;
 
 export default async function CollectionsPage() {

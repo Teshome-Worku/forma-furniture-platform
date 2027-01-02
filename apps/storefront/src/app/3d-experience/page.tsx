@@ -9,9 +9,9 @@ import styles from "./three-d-landing.module.css";
 export const instant = false;
 
 export const metadata: Metadata = {
-  title: "3D Experience Showroom | FORMA",
+  title: "3D Experience Showroom | ZED Furniture",
   description:
-    "Explore FORMA furniture pieces available for interactive 3D studio inspection.",
+    "Explore ZED Furniture pieces available for interactive 3D studio inspection.",
 };
 
 function ArrowRightIcon() {

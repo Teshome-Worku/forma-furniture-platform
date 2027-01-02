@@ -4,7 +4,7 @@ import ui from "../admin-ui.module.css";
 import type { InquiryStatus } from "./inquiries-actions";
 import { InquiriesManager, type AdminInquiry } from "./inquiries-manager";
 
-export const metadata = { title: "Inquiries | FORMA Admin" };
+export const metadata = { title: "Inquiries | ZED Furniture Admin" };
 export const instant = false;
 
 type Row = Record<string, unknown>;

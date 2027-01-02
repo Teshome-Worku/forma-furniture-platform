@@ -26,7 +26,7 @@ export function BrandStory() {
     >
       <div className={styles.inner}>
         <div className={styles.copy}>
-          <p className={styles.eyebrow}>The FORMA point of view</p>
+          <p className={styles.eyebrow}>The ZED Furniture point of view</p>
           <h2 className={styles.heading} id="brand-story-title">
             Pieces for the ways we live.
           </h2>

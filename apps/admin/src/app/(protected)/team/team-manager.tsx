@@ -436,7 +436,7 @@ export function TeamManager({ members, currentAdminId }: TeamManagerProps) {
         open={Boolean(revokeTarget)}
         title="Revoke administrator access?"
         itemName={revokeTarget?.fullName || revokeTarget?.email}
-        description="They will immediately lose access to the FORMA admin workspace. You can re-add them later if needed."
+        description="They will immediately lose access to the ZED Furniture admin workspace. You can re-add them later if needed."
         confirmLabel="Revoke access"
         pending={isPending}
         onCancel={() => setRevokeTarget(null)}

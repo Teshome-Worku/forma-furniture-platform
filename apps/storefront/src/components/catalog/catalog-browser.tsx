@@ -764,7 +764,7 @@ export function CatalogBrowser({
               </h2>
               <p className={styles.emptyText}>
                 Adjust or clear your active filters to explore the full range of
-                FORMA furniture and objects.
+                ZED Furniture and objects.
               </p>
               <button
                 type="button"

@@ -100,7 +100,7 @@ export function AdminShell({
           <Link
             className={`${styles.brand} ${collapsed ? styles.brandCollapsed : ""}`}
             href="/dashboard"
-            aria-label="FORMA Admin home"
+            aria-label="ZED Furniture Admin home"
             onClick={() => setDrawerOpen(false)}
           >
             <span className={styles.brandFull}>
@@ -142,7 +142,7 @@ export function AdminShell({
             <span className={styles.footerLabel}>View storefront</span> ↗
           </a>
           <p className={`${styles.sidebarFoot} ${collapsed ? styles.navTextHidden : ""}`}>
-            FORMA · ADMIN
+            ZED Furniture · ADMIN
           </p>
         </div>
 

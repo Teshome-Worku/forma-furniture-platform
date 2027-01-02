@@ -16,7 +16,7 @@ export function StorefrontHeader() {
   return (
     <header className={styles.header}>
       <div className={styles.headerInner}>
-        <Link href="/" className={styles.wordmark} aria-label="FORMA home">
+        <Link href="/" className={styles.wordmark} aria-label="ZED Furniture home">
           <FormaWordmark />
         </Link>
 

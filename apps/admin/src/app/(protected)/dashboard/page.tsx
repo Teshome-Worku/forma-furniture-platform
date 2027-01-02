@@ -9,7 +9,7 @@ import {
 } from "./dashboard-charts";
 import styles from "./dashboard.module.css";
 
-export const metadata = { title: "Overview | FORMA Admin" };
+export const metadata = { title: "Overview | ZED Furniture Admin" };
 export const instant = false;
 
 export default async function DashboardPage() {

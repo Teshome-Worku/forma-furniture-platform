@@ -3,7 +3,7 @@ import { getAdminCategories, getAdminProducts } from "@/lib/catalog-admin";
 import ui from "../admin-ui.module.css";
 import { ProductsManager } from "./products-manager";
 
-export const metadata = { title: "Products | FORMA Admin" };
+export const metadata = { title: "Products | ZED Furniture Admin" };
 export const instant = false;
 
 export default async function ProductsPage({

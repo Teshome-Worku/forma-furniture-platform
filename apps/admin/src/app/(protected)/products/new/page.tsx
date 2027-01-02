@@ -7,7 +7,7 @@ import {
 import ui from "../../admin-ui.module.css";
 import { ProductEditor } from "../product-editor";
 
-export const metadata = { title: "Add Product | FORMA Admin" };
+export const metadata = { title: "Add Product | ZED Furniture Admin" };
 export const instant = false;
 
 export default async function NewProductPage() {

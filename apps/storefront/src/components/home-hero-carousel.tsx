@@ -28,7 +28,7 @@ export function HomeHeroCarousel({ products }: HomeHeroCarouselProps) {
 
   if (products.length === 0) {
     return (
-      <section className={styles.hero} aria-label="FORMA furniture">
+      <section className={styles.hero} aria-label="ZED Furniture">
         <div className={styles.stage}>
           <h1 className={styles.headline} id="hero-title">
             <span>Form meets</span> living.
@@ -89,7 +89,7 @@ export function HomeHeroCarousel({ products }: HomeHeroCarouselProps) {
   return (
     <section
       className={styles.hero}
-      aria-label="Featured FORMA furniture"
+      aria-label="Featured ZED Furniture"
       aria-roledescription={products.length > 1 ? "carousel" : undefined}
       onKeyDown={products.length > 1 ? handleKeyDown : undefined}
       onTouchStart={products.length > 1 ? handleTouchStart : undefined}

@@ -3,7 +3,7 @@ import { createAdminServiceClient } from "@/lib/supabase/admin";
 import ui from "../admin-ui.module.css";
 import { TeamManager, type AdminTeamMember } from "./team-manager";
 
-export const metadata = { title: "Team | FORMA Admin" };
+export const metadata = { title: "Team | ZED Furniture Admin" };
 export const instant = false;
 
 export default async function TeamPage() {

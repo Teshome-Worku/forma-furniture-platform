@@ -27,7 +27,7 @@ export function SignInForm() {
         name="email"
         type="email"
         autoComplete="username"
-        placeholder="admin@forma.com"
+        placeholder="admin@zedfurniture.com"
         value={email}
         onChange={(event) => setEmail(event.target.value)}
         required

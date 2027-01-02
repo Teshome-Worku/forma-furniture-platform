@@ -428,7 +428,7 @@ export function InquiriesManager({ inquiries }: { inquiries: AdminInquiry[] }) {
               <a
                 className={modalStyles.confirmBtn}
                 style={{ textDecoration: "none" }}
-                href={`mailto:${viewInquiry.email}?subject=${encodeURIComponent(`Re: ${viewInquiry.topic} — FORMA`)}`}
+                href={`mailto:${viewInquiry.email}?subject=${encodeURIComponent(`Re: ${viewInquiry.topic} — ZED Furniture`)}`}
               >
                 Reply via email
               </a>

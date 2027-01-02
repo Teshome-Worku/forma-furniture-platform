@@ -17,8 +17,8 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "FORMA Admin",
-  description: "FORMA administration workspace.",
+  title: "ZED Furniture Admin",
+  description: "ZED Furniture administration workspace.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

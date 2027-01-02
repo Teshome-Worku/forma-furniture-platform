@@ -5,7 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import ui from "../admin-ui.module.css";
 import { ProfileManager } from "./profile-manager";
 
-export const metadata = { title: "Profile | FORMA Admin" };
+export const metadata = { title: "Profile | ZED Furniture Admin" };
 export const instant = false;
 
 function parseDeviceLabel(userAgent: string): string {

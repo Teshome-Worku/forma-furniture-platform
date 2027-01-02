@@ -22,15 +22,15 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "FORMA | Furniture and interiors",
-  description: "Furniture and interior visualization by FORMA.",
+  title: "ZED Furniture | Furniture and interiors",
+  description: "Furniture and interior visualization by ZED Furniture.",
 };
 
 async function StorefrontShell({ children }: { children: ReactNode }) {
   const products = await getProducts();
   return (
     <StorefrontStoreProvider products={products}>
-      <Suspense fallback={<header aria-label="FORMA site header" />}><StorefrontHeader /></Suspense>
+      <Suspense fallback={<header aria-label="ZED Furniture site header" />}><StorefrontHeader /></Suspense>
       {children}
       <StorefrontFooter />
     </StorefrontStoreProvider>
@@ -44,7 +44,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <a className="skip-link" href="#main-content">
           Skip to main content
         </a>
-        <Suspense fallback={<StorefrontStoreProvider products={[]}><Suspense fallback={<header aria-label="FORMA site header" />}><StorefrontHeader /></Suspense><main id="main-content" aria-busy="true" /><StorefrontFooter /></StorefrontStoreProvider>}>
+        <Suspense fallback={<StorefrontStoreProvider products={[]}><Suspense fallback={<header aria-label="ZED Furniture site header" />}><StorefrontHeader /></Suspense><main id="main-content" aria-busy="true" /><StorefrontFooter /></StorefrontStoreProvider>}>
           <StorefrontShell>{children}</StorefrontShell>
         </Suspense>
       </body>

@@ -3,9 +3,9 @@ import { ContactForm } from "./contact-form";
 import styles from "./contact.module.css";
 
 export const metadata: Metadata = {
-  title: "Contact | FORMA",
+  title: "Contact | ZED Furniture",
   description:
-    "Reach out to FORMA for custom furniture orders, finish samples, showroom inquiries, and trade projects.",
+    "Reach out to ZED Furniture for custom furniture orders, finish samples, showroom inquiries, and trade projects.",
 };
 
 export const instant = false;
@@ -15,7 +15,7 @@ export default function ContactPage() {
     <main id="main-content" tabIndex={-1} className={styles.page}>
       <header className={styles.header}>
         <p className={styles.eyebrow}>Get in touch</p>
-        <h1 className={styles.heading}>Contact FORMA</h1>
+        <h1 className={styles.heading}>Contact ZED Furniture</h1>
         <p className={styles.subtitle}>
           Questions about a piece, custom finishes, dimensions, or interior
           projects? Send us a message and our studio team will respond directly.

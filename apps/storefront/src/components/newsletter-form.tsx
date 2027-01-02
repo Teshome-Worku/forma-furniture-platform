@@ -56,7 +56,7 @@ export function NewsletterForm() {
       setEmail("");
       setFeedback({
         type: "success",
-        text: payload.message || "Thank you for subscribing to FORMA updates.",
+        text: payload.message || "Thank you for subscribing to ZED Furniture updates.",
       });
     } catch {
       setFeedback({

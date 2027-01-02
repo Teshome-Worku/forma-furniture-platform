@@ -110,7 +110,7 @@ export function WishlistView() {
         <section className={styles.emptyState} aria-label="Empty wishlist">
           <h2 className={styles.emptyHeading}>Your wishlist is empty.</h2>
           <p className={styles.emptyText}>
-            Save furniture and objects while exploring the FORMA catalog to
+            Save furniture and objects while exploring the ZED Furniture catalog to
             keep pieces together for your space.
           </p>
           <div className={styles.emptyActions}>

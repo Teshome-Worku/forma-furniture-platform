@@ -121,7 +121,7 @@ export function TwoFactorSection() {
 
       const { data, error } = await supabase.auth.mfa.enroll({
         factorType: "totp",
-        friendlyName: "FORMA Admin Authenticator",
+        friendlyName: "ZED Furniture Admin Authenticator",
       });
 
       if (error || !data?.totp) {

@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { BagView } from "./bag-view";
 
 export const metadata: Metadata = {
-  title: "Shopping Bag | FORMA",
-  description: "Review your selected FORMA furniture pieces.",
+  title: "Shopping Bag | ZED Furniture",
+  description: "Review your selected ZED Furniture pieces.",
 };
 
 export default function BagPage() {

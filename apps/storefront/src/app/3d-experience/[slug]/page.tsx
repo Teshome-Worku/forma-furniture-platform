@@ -22,12 +22,12 @@ export async function generateMetadata({
 
   if (!product || !isProductWith3D(product)) {
     return {
-      title: "3D View Unavailable | FORMA",
+      title: "3D View Unavailable | ZED Furniture",
     };
   }
 
   return {
-    title: `${product.name} · 3D Experience | FORMA`,
+    title: `${product.name} · 3D Experience | ZED Furniture`,
     description: product.shortDescription,
   };
 }

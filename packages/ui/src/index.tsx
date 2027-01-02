@@ -18,20 +18,15 @@ export function FormaMark(props: SVGProps<SVGSVGElement>) {
         stroke="currentColor"
         strokeWidth="1.8"
       />
-      {/* Architectural F / furniture joinery monogram */}
+      {/* Architectural Z joinery monogram */}
       <path
-        d="M11.5 27V11.2c0-1.2.95-2.2 2.2-2.2H25"
+        d="M10.5 11.2h15L10.5 24.8h15"
         stroke="currentColor"
-        strokeWidth="2.4"
+        strokeWidth="2.45"
         strokeLinecap="square"
+        strokeLinejoin="miter"
       />
-      <path
-        d="M11.5 18.2h10.2"
-        stroke="currentColor"
-        strokeWidth="2.4"
-        strokeLinecap="square"
-      />
-      <circle cx="24.2" cy="24.8" r="1.9" fill="currentColor" />
+      <circle cx="11.2" cy="19.2" r="1.55" fill="currentColor" opacity="0.7" />
     </svg>
   );
 }
@@ -43,11 +38,11 @@ export function FormaWordmark({
   return (
     <span
       {...props}
-      aria-label="Forma"
+      aria-label="ZED Furniture"
       style={{
         display: "inline-flex",
         alignItems: "center",
-        gap: "0.48em",
+        gap: "0.46em",
         lineHeight: 1,
         ...style,
       }}
@@ -60,7 +55,7 @@ export function FormaWordmark({
           transform: "translateY(-0.02em)",
         }}
       />
-      <span>FORMA</span>
+      <span>ZED</span>
     </span>
   );
 }

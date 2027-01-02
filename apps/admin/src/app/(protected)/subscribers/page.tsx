@@ -3,7 +3,7 @@ import { createAdminServiceClient } from "@/lib/supabase/admin";
 import ui from "../admin-ui.module.css";
 import { SubscribersManager, type AdminSubscriber } from "./subscribers-manager";
 
-export const metadata = { title: "Subscribers | FORMA Admin" };
+export const metadata = { title: "Subscribers | ZED Furniture Admin" };
 export const instant = false;
 
 export default async function SubscribersPage() {

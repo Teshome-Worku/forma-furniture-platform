@@ -9,6 +9,7 @@ import {
   updateProductAvailabilityAction,
 } from "@/app/(protected)/catalog-actions";
 import { ConfirmModal } from "@/components/confirm-modal";
+import { FeedbackBanner } from "@/components/feedback-banner";
 import {
   formatEtb,
   getStorefrontUrl,
@@ -87,12 +88,11 @@ export function ProductsManager({ products, categories }: ProductsManagerProps) 
   return (
     <div className={ui.card}>
       {feedback ? (
-        <div
-          className={feedback.type === "err" ? ui.alertBanner : ui.successBanner}
-          role={feedback.type === "err" ? "alert" : "status"}
-        >
-          {feedback.text}
-        </div>
+        <FeedbackBanner
+          type={feedback.type}
+          text={feedback.text}
+          onDismiss={() => setFeedback(null)}
+        />
       ) : null}
 
       <div className={ui.toolbar}>

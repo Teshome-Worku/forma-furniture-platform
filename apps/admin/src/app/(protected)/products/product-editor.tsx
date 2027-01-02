@@ -8,6 +8,7 @@ import {
   saveProductAction,
 } from "@/app/(protected)/catalog-actions";
 import { ConfirmModal } from "@/components/confirm-modal";
+import { FeedbackBanner } from "@/components/feedback-banner";
 import {
   resolveAdminImageUrl,
   slugify,
@@ -265,14 +266,18 @@ export function ProductEditor({
   return (
     <form className={ui.stack} onSubmit={handleSubmit}>
       {error ? (
-        <div className={ui.alertBanner} role="alert">
-          {error}
-        </div>
+        <FeedbackBanner
+          type="err"
+          text={error}
+          onDismiss={() => setError(null)}
+        />
       ) : null}
       {success ? (
-        <div className={ui.successBanner} role="status">
-          {success}
-        </div>
+        <FeedbackBanner
+          type="ok"
+          text={success}
+          onDismiss={() => setSuccess(null)}
+        />
       ) : null}
 
       <div className={ui.card}>

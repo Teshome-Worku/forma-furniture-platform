@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useMemo, useState, useTransition } from "react";
 import { ConfirmModal } from "@/components/confirm-modal";
+import { FeedbackBanner } from "@/components/feedback-banner";
 import modalStyles from "@/components/admin-modal.module.css";
 import { formatEtb } from "@/lib/catalog-types";
 import ui from "../admin-ui.module.css";
@@ -153,12 +154,11 @@ export function OrdersManager({ orders }: { orders: AdminOrder[] }) {
 
       <div className={ui.card}>
         {feedback ? (
-          <div
-            className={feedback.type === "err" ? ui.alertBanner : ui.successBanner}
-            role={feedback.type === "err" ? "alert" : "status"}
-          >
-            {feedback.text}
-          </div>
+          <FeedbackBanner
+            type={feedback.type}
+            text={feedback.text}
+            onDismiss={() => setFeedback(null)}
+          />
         ) : null}
 
         <div className={ui.toolbar}>

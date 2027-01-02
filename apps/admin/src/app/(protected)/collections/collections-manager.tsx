@@ -9,6 +9,7 @@ import {
 } from "@/app/(protected)/catalog-actions";
 import modalStyles from "@/components/admin-modal.module.css";
 import { ConfirmModal } from "@/components/confirm-modal";
+import { FeedbackBanner } from "@/components/feedback-banner";
 import {
   resolveAdminImageUrl,
   slugify,
@@ -91,12 +92,11 @@ export function CollectionsManager({ collections }: CollectionsManagerProps) {
   return (
     <div className={ui.stack}>
       {feedback ? (
-        <div
-          className={feedback.type === "err" ? ui.alertBanner : ui.successBanner}
-          role={feedback.type === "err" ? "alert" : "status"}
-        >
-          {feedback.text}
-        </div>
+        <FeedbackBanner
+          type={feedback.type}
+          text={feedback.text}
+          onDismiss={() => setFeedback(null)}
+        />
       ) : null}
 
       <div className={ui.card}>

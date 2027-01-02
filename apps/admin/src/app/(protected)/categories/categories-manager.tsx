@@ -8,6 +8,7 @@ import {
   updateCategoryAction,
 } from "@/app/(protected)/catalog-actions";
 import { ConfirmModal } from "@/components/confirm-modal";
+import { FeedbackBanner } from "@/components/feedback-banner";
 import type { AdminCategory } from "@/lib/catalog-types";
 import ui from "../admin-ui.module.css";
 
@@ -59,12 +60,11 @@ export function CategoriesManager({ categories }: CategoriesManagerProps) {
   return (
     <div className={ui.stack}>
       {feedback ? (
-        <div
-          className={feedback.type === "err" ? ui.alertBanner : ui.successBanner}
-          role={feedback.type === "err" ? "alert" : "status"}
-        >
-          {feedback.text}
-        </div>
+        <FeedbackBanner
+          type={feedback.type}
+          text={feedback.text}
+          onDismiss={() => setFeedback(null)}
+        />
       ) : null}
 
       <form className={ui.card} onSubmit={handleCreate}>

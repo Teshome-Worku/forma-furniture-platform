@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useMemo, useState, useTransition } from "react";
 import { ConfirmModal } from "@/components/confirm-modal";
+import { FeedbackBanner } from "@/components/feedback-banner";
 import ui from "../admin-ui.module.css";
 import { deleteSubscriberAction } from "./subscribers-actions";
 
@@ -124,12 +125,11 @@ export function SubscribersManager({ subscribers }: SubscribersManagerProps) {
   return (
     <div className={ui.stack}>
       {feedback ? (
-        <div
-          className={feedback.type === "err" ? ui.alertBanner : ui.successBanner}
-          role={feedback.type === "err" ? "alert" : "status"}
-        >
-          {feedback.text}
-        </div>
+        <FeedbackBanner
+          type={feedback.type}
+          text={feedback.text}
+          onDismiss={() => setFeedback(null)}
+        />
       ) : null}
 
       <div className={ui.card}>

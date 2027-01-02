@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useRef, useState, useTransition, type FormEvent } from "react";
 import { ConfirmModal } from "@/components/confirm-modal";
+import { FeedbackBanner } from "@/components/feedback-banner";
 import ui from "../admin-ui.module.css";
 import { TwoFactorSection } from "./two-factor-section";
 import {
@@ -297,14 +298,11 @@ export function ProfileManager({
     <div className={ui.stack}>
       <section className={ui.card} aria-label="Account summary">
         {avatarFeedback ? (
-          <div
-            className={
-              avatarFeedback.type === "err" ? ui.alertBanner : ui.successBanner
-            }
-            role={avatarFeedback.type === "err" ? "alert" : "status"}
-          >
-            {avatarFeedback.text}
-          </div>
+          <FeedbackBanner
+            type={avatarFeedback.type}
+            text={avatarFeedback.text}
+            onDismiss={() => setAvatarFeedback(null)}
+          />
         ) : null}
 
         <div
@@ -457,14 +455,11 @@ export function ProfileManager({
         </div>
 
         {nameFeedback ? (
-          <div
-            className={
-              nameFeedback.type === "err" ? ui.alertBanner : ui.successBanner
-            }
-            role={nameFeedback.type === "err" ? "alert" : "status"}
-          >
-            {nameFeedback.text}
-          </div>
+          <FeedbackBanner
+            type={nameFeedback.type}
+            text={nameFeedback.text}
+            onDismiss={() => setNameFeedback(null)}
+          />
         ) : null}
 
         <div className={ui.formGrid}>
@@ -556,14 +551,11 @@ export function ProfileManager({
         ) : null}
 
         {emailFeedback ? (
-          <div
-            className={
-              emailFeedback.type === "err" ? ui.alertBanner : ui.successBanner
-            }
-            role={emailFeedback.type === "err" ? "alert" : "status"}
-          >
-            {emailFeedback.text}
-          </div>
+          <FeedbackBanner
+            type={emailFeedback.type}
+            text={emailFeedback.text}
+            onDismiss={() => setEmailFeedback(null)}
+          />
         ) : null}
 
         <div className={ui.formGrid}>
@@ -623,14 +615,11 @@ export function ProfileManager({
         </div>
 
         {pwFeedback ? (
-          <div
-            className={
-              pwFeedback.type === "err" ? ui.alertBanner : ui.successBanner
-            }
-            role={pwFeedback.type === "err" ? "alert" : "status"}
-          >
-            {pwFeedback.text}
-          </div>
+          <FeedbackBanner
+            type={pwFeedback.type}
+            text={pwFeedback.text}
+            onDismiss={() => setPwFeedback(null)}
+          />
         ) : null}
 
         <div className={ui.formGrid}>
@@ -698,14 +687,11 @@ export function ProfileManager({
         </div>
 
         {sessionFeedback ? (
-          <div
-            className={
-              sessionFeedback.type === "err" ? ui.alertBanner : ui.successBanner
-            }
-            role={sessionFeedback.type === "err" ? "alert" : "status"}
-          >
-            {sessionFeedback.text}
-          </div>
+          <FeedbackBanner
+            type={sessionFeedback.type}
+            text={sessionFeedback.text}
+            onDismiss={() => setSessionFeedback(null)}
+          />
         ) : null}
 
         <div

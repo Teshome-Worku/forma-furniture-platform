@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState, useTransition, type FormEvent } from "react";
 import modalStyles from "@/components/admin-modal.module.css";
 import { ConfirmModal } from "@/components/confirm-modal";
+import { FeedbackBanner } from "@/components/feedback-banner";
 import ui from "../admin-ui.module.css";
 import { addAdminMemberAction, revokeAdminAccessAction } from "./team-actions";
 
@@ -133,12 +134,11 @@ export function TeamManager({ members, currentAdminId }: TeamManagerProps) {
   return (
     <div className={ui.stack}>
       {feedback ? (
-        <div
-          className={feedback.type === "err" ? ui.alertBanner : ui.successBanner}
-          role={feedback.type === "err" ? "alert" : "status"}
-        >
-          {feedback.text}
-        </div>
+        <FeedbackBanner
+          type={feedback.type}
+          text={feedback.text}
+          onDismiss={() => setFeedback(null)}
+        />
       ) : null}
 
       <div className={ui.card}>

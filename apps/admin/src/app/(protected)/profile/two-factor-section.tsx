@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import { ConfirmModal } from "@/components/confirm-modal";
+import { FeedbackBanner } from "@/components/feedback-banner";
 import { createClient } from "@/lib/supabase/client";
 import ui from "../admin-ui.module.css";
 
@@ -276,13 +277,12 @@ export function TwoFactorSection() {
       </div>
 
       {feedback ? (
-        <div
-          className={feedback.type === "ok" ? ui.successBanner : ui.alertBanner}
-          role={feedback.type === "ok" ? "status" : "alert"}
+        <FeedbackBanner
+          type={feedback.type}
+          text={feedback.text}
+          onDismiss={() => setFeedback(null)}
           style={{ marginTop: "0.85rem", marginBottom: "0.5rem" }}
-        >
-          {feedback.text}
-        </div>
+        />
       ) : null}
 
       {loading ? (

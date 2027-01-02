@@ -80,7 +80,24 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <a className="skip-link" href="#main-content">
           Skip to main content
         </a>
-        <Suspense fallback={<StorefrontStoreProvider products={[]}><Suspense fallback={<header aria-label="ZED Furniture site header" />}><StorefrontHeader /></Suspense><main id="main-content" aria-busy="true" /><StorefrontFooter /></StorefrontStoreProvider>}>
+        <Suspense
+          fallback={
+            <StorefrontStoreProvider products={[]}>
+              <Suspense fallback={<header aria-label="ZED Furniture site header" />}>
+                <StorefrontHeader />
+              </Suspense>
+              <main
+                id="main-content"
+                aria-busy="true"
+                style={{
+                  minHeight: "calc(100svh - var(--forma-header-height, 88px))",
+                  background: "var(--forma-color-warm-ivory, #F5F2EC)",
+                }}
+              />
+              <StorefrontFooter />
+            </StorefrontStoreProvider>
+          }
+        >
           <StorefrontShell>{children}</StorefrontShell>
         </Suspense>
       </body>

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
-import { FormaWordmark } from "@forma/ui";
+import { FormaMark, FormaWordmark } from "@forma/ui";
 import { getStorefrontUrl } from "@/lib/catalog-types";
 import { AdminNotifications } from "./admin-notifications";
 import { AdminProfileMenu } from "./admin-profile-menu";
@@ -107,7 +107,7 @@ export function AdminShell({
               <FormaWordmark />
             </span>
             <span className={styles.brandMark} aria-hidden="true">
-              F
+              <FormaMark style={{ width: "1.95rem", height: "1.95rem", display: "block" }} />
             </span>
           </Link>
           <button

@@ -21,9 +21,45 @@ const manrope = Manrope({
   display: "swap",
 });
 
+const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL || "https://zedfurniture.kenandev.tech"
+).replace(/\/$/, "");
+
 export const metadata: Metadata = {
-  title: "ZED Furniture | Furniture and interiors",
-  description: "Furniture and interior visualization by ZED Furniture.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "ZED Furniture | Contemporary Furniture & 3D Showroom",
+    template: "%s",
+  },
+  description:
+    "Contemporary furniture crafted in solid walnut, natural oak, and woven bouclé. Browse collections, inspect pieces in interactive 3D, request custom builds, and track orders.",
+  keywords: [
+    "ZED Furniture",
+    "contemporary furniture",
+    "Ethiopian furniture",
+    "Addis Ababa furniture",
+    "3D furniture showroom",
+    "walnut furniture",
+    "interior design",
+  ],
+  openGraph: {
+    type: "website",
+    siteName: "ZED Furniture",
+    title: "ZED Furniture | Contemporary Furniture & 3D Showroom",
+    description:
+      "Thoughtfully crafted furniture in solid walnut, natural oak, and woven bouclé — previewed in interactive 3D.",
+    url: SITE_URL,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "ZED Furniture | Contemporary Furniture & 3D Showroom",
+    description:
+      "Thoughtfully crafted furniture in solid walnut, natural oak, and woven bouclé — previewed in interactive 3D.",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 async function StorefrontShell({ children }: { children: ReactNode }) {

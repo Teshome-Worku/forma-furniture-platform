@@ -241,7 +241,8 @@ export function ProductEditor({
       if (!res.ok) {
         setError(res.error || "Unable to save product.");
       } else {
-        setSuccess(res.message || "Product saved.");
+        const savedFlag = initialProduct ? "updated" : "created";
+        router.push(`/products?saved=${savedFlag}`);
         router.refresh();
       }
     });
@@ -255,7 +256,7 @@ export function ProductEditor({
         setConfirmDeleteOpen(false);
         setError(res.error || "Unable to delete product.");
       } else {
-        router.push("/products");
+        router.push("/products?saved=deleted");
         router.refresh();
       }
     });

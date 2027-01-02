@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useMemo, useState, useTransition } from "react";
+import { useEffect, useMemo, useState, useTransition } from "react";
 import {
   deleteProductAction,
   toggleProductFieldAction,
@@ -24,19 +24,32 @@ import ui from "../admin-ui.module.css";
 type ProductsManagerProps = {
   products: AdminProductSummary[];
   categories: AdminCategory[];
+  initialMessage?: string | null;
 };
 
 const PAGE_SIZE = 10;
 
-export function ProductsManager({ products, categories }: ProductsManagerProps) {
+export function ProductsManager({
+  products,
+  categories,
+  initialMessage = null,
+}: ProductsManagerProps) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
   const [search, setSearch] = useState("");
   const [categoryFilter, setCategoryFilter] = useState("all");
   const [statusFilter, setStatusFilter] = useState("all");
   const [currentPage, setCurrentPage] = useState(1);
-  const [feedback, setFeedback] = useState<{ type: "ok" | "err"; text: string } | null>(null);
+  const [feedback, setFeedback] = useState<{ type: "ok" | "err"; text: string } | null>(
+    initialMessage ? { type: "ok", text: initialMessage } : null,
+  );
   const [deleteTarget, setDeleteTarget] = useState<AdminProductSummary | null>(null);
+
+  useEffect(() => {
+    if (initialMessage) {
+      window.history.replaceState(null, "", "/products");
+    }
+  }, [initialMessage]);
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();

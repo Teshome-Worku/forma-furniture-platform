@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { ToastMessage } from "@/components/toast-message";
 import styles from "./contact.module.css";
 
 const TOPICS = [
@@ -64,9 +65,11 @@ export function ContactForm() {
   return (
     <form className={styles.form} onSubmit={handleSubmit}>
       {success ? (
-        <div className={styles.success} role="status">
-          <strong>Message sent.</strong> {success}
-        </div>
+        <ToastMessage
+          type="ok"
+          text={success}
+          onDismiss={() => setSuccess(null)}
+        />
       ) : null}
 
       <div className={styles.fieldGrid}>
@@ -154,9 +157,11 @@ export function ContactForm() {
       </div>
 
       {error ? (
-        <p className={styles.error} role="alert">
-          {error}
-        </p>
+        <ToastMessage
+          type="err"
+          text={error}
+          onDismiss={() => setError(null)}
+        />
       ) : null}
 
       <button type="submit" className={styles.submitBtn} disabled={submitting}>

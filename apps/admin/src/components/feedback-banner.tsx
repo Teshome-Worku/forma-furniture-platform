@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, type CSSProperties } from "react";
+import styles from "./feedback-banner.module.css";
 
 type FeedbackBannerProps = {
   type: "ok" | "err";
@@ -29,49 +30,45 @@ export function FeedbackBanner({
 
   return (
     <div
+      key={`${type}:${text}`}
       role={isError ? "alert" : "status"}
       aria-live={isError ? "assertive" : "polite"}
-      style={{
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "space-between",
-        gap: "0.75rem",
-        marginBottom: "1rem",
-        padding: "0.78rem 1rem",
-        borderLeft: `3px solid ${isError ? "#b87558" : "#2b4233"}`,
-        borderRadius: "0 0.55rem 0.55rem 0",
-        background: isError ? "rgb(184 117 88 / 12%)" : "#e9f0eb",
-        color: isError ? "#7d361f" : "#23372a",
-        fontFamily: "var(--forma-font-ui)",
-        fontSize: "0.85rem",
-        fontWeight: 500,
-        lineHeight: 1.45,
-        ...style,
-      }}
+      className={`${styles.toast} ${isError ? styles.toastErr : styles.toastOk}`}
+      style={style}
     >
-      <span style={{ minWidth: 0, flex: "1 1 auto" }}>{text}</span>
-      <button
-        type="button"
-        onClick={onDismiss}
-        aria-label="Dismiss message"
-        style={{
-          flex: "0 0 auto",
-          display: "grid",
-          width: "1.6rem",
-          height: "1.6rem",
-          placeItems: "center",
-          border: 0,
-          borderRadius: "0.35rem",
-          background: "transparent",
-          color: "inherit",
-          opacity: 0.72,
-          fontSize: "1.1rem",
-          lineHeight: 1,
-          cursor: "pointer",
-        }}
-      >
-        ×
-      </button>
+      <div className={styles.inner}>
+        <span
+          className={`${styles.icon} ${isError ? styles.iconErr : styles.iconOk}`}
+          aria-hidden="true"
+        >
+          {isError ? (
+            <svg viewBox="0 0 16 16" fill="none">
+              <path d="M8 4.2v4.6M8 11.8h.01" />
+            </svg>
+          ) : (
+            <svg viewBox="0 0 16 16" fill="none">
+              <path d="m3.5 8.2 3 3 6-6.2" />
+            </svg>
+          )}
+        </span>
+        <span className={styles.text}>{text}</span>
+        <button
+          type="button"
+          className={styles.closeBtn}
+          onClick={onDismiss}
+          aria-label="Dismiss notification"
+        >
+          ×
+        </button>
+      </div>
+      {duration > 0 ? (
+        <div className={styles.progressTrack} aria-hidden="true">
+          <div
+            className={`${styles.progressBar} ${isError ? styles.progressErr : styles.progressOk}`}
+            style={{ animationDuration: `${duration}ms` }}
+          />
+        </div>
+      ) : null}
     </div>
   );
 }

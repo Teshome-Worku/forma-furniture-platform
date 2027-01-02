@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { ToastMessage } from "./toast-message";
 import styles from "./storefront-footer.module.css";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -101,17 +102,11 @@ export function NewsletterForm() {
         </button>
       </div>
       {feedback ? (
-        <p
-          className={`${styles.newsletterFeedback} ${
-            feedback.type === "error"
-              ? styles.newsletterFeedbackError
-              : styles.newsletterFeedbackSuccess
-          }`}
-          role={feedback.type === "error" ? "alert" : "status"}
-          aria-live="polite"
-        >
-          {feedback.text}
-        </p>
+        <ToastMessage
+          type={feedback.type === "error" ? "err" : "ok"}
+          text={feedback.text}
+          onDismiss={() => setFeedback(null)}
+        />
       ) : null}
     </form>
   );

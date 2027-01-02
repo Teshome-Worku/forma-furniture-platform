@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
+import { ToastMessage } from "@/components/toast-message";
 import { formatCatalogPrice } from "@/data/products";
 import styles from "./track.module.css";
 
@@ -180,9 +181,11 @@ export function TrackOrderView({ initialOrderNumber = "" }: { initialOrderNumber
         </form>
 
         {error ? (
-          <p className={styles.error} role="alert">
-            {error}
-          </p>
+          <ToastMessage
+            type="err"
+            text={error}
+            onDismiss={() => setError(null)}
+          />
         ) : null}
       </section>
 

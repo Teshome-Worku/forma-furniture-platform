@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { useStorefrontStore } from "@/components/providers/storefront-store-provider";
+import { ToastMessage } from "@/components/toast-message";
 import { formatCatalogPrice } from "@/data/products";
 import styles from "./checkout.module.css";
 
@@ -284,9 +285,11 @@ export function CheckoutView() {
               </div>
 
               {error ? (
-                <p className={styles.error} role="alert">
-                  {error}
-                </p>
+                <ToastMessage
+                  type="err"
+                  text={error}
+                  onDismiss={() => setError(null)}
+                />
               ) : null}
 
               <button

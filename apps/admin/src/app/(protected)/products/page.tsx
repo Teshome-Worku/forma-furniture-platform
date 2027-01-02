@@ -6,11 +6,27 @@ import { ProductsManager } from "./products-manager";
 export const metadata = { title: "Products | FORMA Admin" };
 export const instant = false;
 
-export default async function ProductsPage() {
-  const [productsRes, categoriesRes] = await Promise.all([
+export default async function ProductsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ saved?: string | string[] }>;
+}) {
+  const [productsRes, categoriesRes, resolvedParams] = await Promise.all([
     getAdminProducts(),
     getAdminCategories(),
+    searchParams,
   ]);
+
+  const rawSaved = resolvedParams.saved;
+  const savedFlag = Array.isArray(rawSaved) ? rawSaved[0] : rawSaved;
+  const initialMessage =
+    savedFlag === "updated"
+      ? "Product changes saved successfully."
+      : savedFlag === "created"
+        ? "New product created successfully."
+        : savedFlag === "deleted"
+          ? "Product deleted successfully."
+          : null;
 
   const permissionError = productsRes.permissionError || categoriesRes.permissionError;
 
@@ -45,6 +61,7 @@ export default async function ProductsPage() {
       <ProductsManager
         products={productsRes.data}
         categories={categoriesRes.data}
+        initialMessage={initialMessage}
       />
     </section>
   );

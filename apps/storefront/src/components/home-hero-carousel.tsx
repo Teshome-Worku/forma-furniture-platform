@@ -31,19 +31,20 @@ export function HomeHeroCarousel({ products }: HomeHeroCarouselProps) {
       <section className={styles.hero} aria-label="ZED Furniture">
         <div className={styles.stage}>
           <h1 className={styles.headline} id="hero-title">
-            <span>Form meets</span> living.
+            <span>Meet ZED</span> Furniture.
           </h1>
           <div className={styles.intro}>
-            <p className={styles.eyebrow}>Furniture · Form · Living</p>
+            <p className={styles.eyebrow}>ZED Furniture · Addis Ababa</p>
             <p className={styles.introText}>
-              Furniture with considered form, made to find its place in everyday life.
+              Contemporary furniture crafted in solid walnut, natural oak, and
+              woven bouclé — built for modern living and previewed in 3D.
             </p>
             <div className={styles.actions}>
               <Link className={styles.primaryAction} href="/shop">
                 Shop collection
               </Link>
               <Link className={styles.secondaryAction} href="/3d-experience">
-                Explore 3D
+                Explore 3D showroom
                 <ArrowIcon />
               </Link>
             </div>
@@ -97,7 +98,7 @@ export function HomeHeroCarousel({ products }: HomeHeroCarouselProps) {
     >
       <div className={styles.stage}>
         <h1 className={styles.headline} id="hero-title">
-          <span>Form meets</span> living.
+          <span>Meet ZED</span> Furniture.
         </h1>
 
         <div className={styles.productStage} aria-live="polite" aria-atomic="true">
@@ -117,16 +118,17 @@ export function HomeHeroCarousel({ products }: HomeHeroCarouselProps) {
         </div>
 
         <div className={styles.intro}>
-          <p className={styles.eyebrow}>Furniture · Form · Living</p>
+          <p className={styles.eyebrow}>ZED Furniture · Addis Ababa</p>
           <p className={styles.introText}>
-            Furniture with considered form, made to find its place in everyday life.
+            Contemporary furniture crafted in solid walnut, natural oak, and
+            woven bouclé — built for modern living and previewed in 3D.
           </p>
           <div className={styles.actions}>
             <Link className={styles.primaryAction} href="/shop">
               Shop collection
             </Link>
             <Link className={styles.secondaryAction} href="/3d-experience">
-              Explore 3D
+              Explore 3D showroom
               <ArrowIcon />
             </Link>
           </div>

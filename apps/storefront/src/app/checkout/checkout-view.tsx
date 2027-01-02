@@ -112,11 +112,14 @@ export function CheckoutView() {
             scheduling and payment details.
           </p>
           <div className={styles.confirmActions}>
-            <Link className={styles.primaryBtn} href="/shop">
-              Continue shopping
+            <Link
+              className={styles.primaryBtn}
+              href={`/orders/track?order=${encodeURIComponent(confirmation.orderNumber)}`}
+            >
+              Track this order
             </Link>
-            <Link className={styles.secondaryBtn} href="/">
-              Return home
+            <Link className={styles.secondaryBtn} href="/shop">
+              Continue shopping
             </Link>
           </div>
         </section>

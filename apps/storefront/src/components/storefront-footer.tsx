@@ -34,6 +34,7 @@ const footerColumns: FooterColumn[] = [
   {
     heading: "Information",
     links: [
+      { label: "Track Order", href: "/orders/track" },
       { label: "Shipping & Delivery" },
       { label: "Returns" },
       { label: "Privacy Policy" },

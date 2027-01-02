@@ -42,20 +42,42 @@ export function FormaWordmark({
       style={{
         display: "inline-flex",
         alignItems: "center",
-        gap: "0.46em",
+        gap: "0.42em",
         lineHeight: 1,
         ...style,
       }}
     >
       <FormaMark
         style={{
-          width: "1.02em",
-          height: "1.02em",
+          width: "1.24em",
+          height: "1.24em",
           flex: "0 0 auto",
-          transform: "translateY(-0.02em)",
         }}
       />
-      <span>ZED</span>
+      <span
+        style={{
+          display: "inline-flex",
+          flexDirection: "column",
+          alignItems: "flex-start",
+          gap: "0.14em",
+        }}
+      >
+        <span style={{ lineHeight: 0.9 }}>ZED</span>
+        <span
+          style={{
+            fontFamily: "var(--forma-font-ui), var(--font-manrope), sans-serif",
+            fontSize: "0.28em",
+            fontWeight: 600,
+            letterSpacing: "0.32em",
+            textTransform: "uppercase",
+            opacity: 0.78,
+            lineHeight: 1,
+            paddingLeft: "0.08em",
+          }}
+        >
+          Furniture
+        </span>
+      </span>
     </span>
   );
 }

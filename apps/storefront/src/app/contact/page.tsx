@@ -23,14 +23,74 @@ export default function ContactPage() {
       </header>
 
       <div className={styles.layout}>
-        <aside className={styles.infoCard} aria-label="How we can help">
+        <aside className={styles.infoCard} aria-label="Showroom contact details">
           <div className={styles.infoBlock}>
-            <h2>Considered guidance</h2>
-            <p>
-              Whether you are selecting a single lounge chair or furnishing a
-              complete living space, we are glad to advise on proportions,
-              upholstery, and timber finishes.
-            </p>
+            <h2>Studio details</h2>
+            <dl className={styles.detailsList}>
+              <div className={styles.detailRow}>
+                <dt>Email</dt>
+                <dd>
+                  <a href="mailto:hello@zedfurniture.example">
+                    hello@zedfurniture.com
+                  </a>
+                </dd>
+              </div>
+              <div className={styles.detailRow}>
+                <dt>Phone</dt>
+                <dd>
+                  <a href="tel:+251911000000">+251 911 400 234</a>
+                </dd>
+              </div>
+              <div className={styles.detailRow}>
+                <dt>Location</dt>
+                <dd>Bole Sub-City, Addis Ababa, Ethiopia</dd>
+              </div>
+              <div className={styles.detailRow}>
+                <dt>Hours</dt>
+                <dd>Mon – Sat · 9:00 AM – 6:30 PM</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div className={styles.infoBlock}>
+            <h2>Follow us</h2>
+            <div className={styles.socialRow} aria-label="Social media links">
+              <a
+                href="#facebook"
+                className={styles.socialLink}
+                aria-label="Facebook"
+                title="Facebook"
+              >
+                {/* <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3Z" />
+                </svg> */}
+                <span>Facebook</span>
+              </a>
+              <a
+                href="#x"
+                className={styles.socialLink}
+                aria-label="X (placeholder)"
+                title="X"
+              >
+                {/* <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M4 4l16 16M20 4 4 20" />
+                </svg> */}
+                <span>Twitter</span>
+              </a>
+              <a
+                href="#linkedin"
+                className={styles.socialLink}
+                aria-label="LinkedIn"
+                title="LinkedIn"
+              >
+                {/* <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="3" />
+                  <path d="M8 11v5M8 8.5v.01M12 16v-5m0 2a2 2 0 0 1 4 0v3" />
+                </svg> */}
+                <span>LinkedIn</span>
+              </a>
+            </div>
+
           </div>
 
           <div className={styles.infoBlock}>
@@ -53,14 +113,6 @@ export default function ContactPage() {
                 Architect &amp; interior design trade requests
               </li>
             </ul>
-          </div>
-
-          <div className={styles.infoBlock}>
-            <h2>Response time</h2>
-            <p>
-              Inquiries sent through this form are saved directly to our studio
-              workspace for review and follow-up.
-            </p>
           </div>
         </aside>
 

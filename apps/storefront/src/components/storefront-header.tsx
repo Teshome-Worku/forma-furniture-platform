@@ -10,6 +10,7 @@ const navigation = [
   { label: "Collections", href: "/collections" },
   { label: "3D Experience", href: "/3d-experience" },
   { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export function StorefrontHeader() {

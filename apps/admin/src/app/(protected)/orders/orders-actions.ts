@@ -19,6 +19,14 @@ const ALLOWED_STATUSES: ReadonlySet<string> = new Set<OrderStatus>([
   "Cancelled",
 ]);
 
+const ALLOWED_TRANSITIONS: Record<OrderStatus, readonly OrderStatus[]> = {
+  Pending: ["Confirmed", "Cancelled"],
+  Confirmed: ["In Delivery", "Cancelled"],
+  "In Delivery": ["Completed", "Cancelled"],
+  Completed: [],
+  Cancelled: [],
+};
+
 export type OrderActionResult = {
   ok: boolean;
   error?: string;
@@ -35,6 +43,32 @@ export async function updateOrderStatusAction(
   }
 
   const sb = createAdminServiceClient();
+  const { data: existing, error: fetchError } = await sb
+    .from("orders")
+    .select("status")
+    .eq("id", orderId)
+    .maybeSingle();
+
+  if (fetchError || !existing) {
+    return { ok: false, error: "Order not found." };
+  }
+
+  const currentStatus = String(existing.status) as OrderStatus;
+  if (currentStatus === status) {
+    return { ok: true, message: `Order is already ${status}.` };
+  }
+
+  const allowedNext = ALLOWED_TRANSITIONS[currentStatus] ?? [];
+  if (!allowedNext.includes(status)) {
+    return {
+      ok: false,
+      error:
+        allowedNext.length === 0
+          ? `${currentStatus} orders are final and cannot be changed.`
+          : `Cannot change order status from ${currentStatus} to ${status}.`,
+    };
+  }
+
   const { error } = await sb
     .from("orders")
     .update({ status })

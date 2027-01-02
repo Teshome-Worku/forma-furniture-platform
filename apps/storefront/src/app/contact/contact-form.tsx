@@ -12,12 +12,24 @@ const TOPICS = [
   "Delivery & Support",
 ] as const;
 
-export function ContactForm() {
+type ContactFormProps = {
+  initialTopic?: string;
+  initialMessage?: string;
+};
+
+export function ContactForm({
+  initialTopic = "General Inquiry",
+  initialMessage = "",
+}: ContactFormProps) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
-  const [topic, setTopic] = useState<string>("General Inquiry");
-  const [message, setMessage] = useState("");
+  const [topic, setTopic] = useState<string>(
+    TOPICS.includes(initialTopic as (typeof TOPICS)[number])
+      ? initialTopic
+      : "General Inquiry",
+  );
+  const [message, setMessage] = useState(initialMessage);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);

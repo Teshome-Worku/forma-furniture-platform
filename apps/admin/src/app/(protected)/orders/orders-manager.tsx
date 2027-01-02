@@ -49,6 +49,14 @@ const STATUSES: OrderStatus[] = [
   "Cancelled",
 ];
 
+const NEXT_STATUS_OPTIONS: Record<OrderStatus, readonly OrderStatus[]> = {
+  Pending: ["Confirmed", "Cancelled"],
+  Confirmed: ["In Delivery", "Cancelled"],
+  "In Delivery": ["Completed", "Cancelled"],
+  Completed: [],
+  Cancelled: [],
+};
+
 function formatDate(value: string): string {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return "—";
@@ -261,29 +269,43 @@ export function OrdersManager({ orders }: { orders: AdminOrder[] }) {
                       <td className={ui.tabular}>{order.itemCount}</td>
                       <td className={ui.tabular}>{formatEtb(order.subtotalEtb)}</td>
                       <td>
-                        <select
-                          className={ui.select}
-                          style={{
-                            minHeight: "2rem",
-                            padding: "0.2rem 0.5rem",
-                            fontSize: "0.75rem",
-                          }}
-                          value={order.status}
-                          disabled={isPending}
-                          aria-label={`Status for order ${order.orderNumber}`}
-                          onChange={(e) =>
-                            handleStatusChange(
-                              order.id,
-                              e.target.value as OrderStatus,
-                            )
-                          }
-                        >
-                          {STATUSES.map((s) => (
-                            <option key={s} value={s}>
-                              {s}
-                            </option>
-                          ))}
-                        </select>
+                        {NEXT_STATUS_OPTIONS[order.status].length === 0 ? (
+                          <span
+                            className={`${ui.pill} ${
+                              order.status === "Completed"
+                                ? ui.pillGreen
+                                : ui.pillMuted
+                            }`}
+                            title={`${order.status} is a final status`}
+                          >
+                            {order.status}
+                          </span>
+                        ) : (
+                          <select
+                            className={ui.select}
+                            style={{
+                              minHeight: "2rem",
+                              padding: "0.2rem 0.5rem",
+                              fontSize: "0.75rem",
+                            }}
+                            value={order.status}
+                            disabled={isPending}
+                            aria-label={`Status for order ${order.orderNumber}`}
+                            onChange={(e) =>
+                              handleStatusChange(
+                                order.id,
+                                e.target.value as OrderStatus,
+                              )
+                            }
+                          >
+                            <option value={order.status}>{order.status}</option>
+                            {NEXT_STATUS_OPTIONS[order.status].map((next) => (
+                              <option key={next} value={next}>
+                                {next}
+                              </option>
+                            ))}
+                          </select>
+                        )}
                       </td>
                       <td style={{ whiteSpace: "nowrap", fontSize: "0.78rem" }}>
                         {formatDate(order.createdAt)}

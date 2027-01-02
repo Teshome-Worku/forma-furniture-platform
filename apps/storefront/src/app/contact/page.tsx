@@ -10,7 +10,42 @@ export const metadata: Metadata = {
 
 export const instant = false;
 
-export default function ContactPage() {
+type ContactPageProps = {
+  searchParams: Promise<{
+    topic?: string | string[];
+    product?: string | string[];
+    sku?: string | string[];
+    finish?: string | string[];
+  }>;
+};
+
+function firstParam(value: string | string[] | undefined): string {
+  return Array.isArray(value) ? (value[0] ?? "") : (value ?? "");
+}
+
+export default async function ContactPage({ searchParams }: ContactPageProps) {
+  const params = await searchParams;
+  const requestedTopic = firstParam(params.topic);
+  const productName = firstParam(params.product);
+  const sku = firstParam(params.sku);
+  const finish = firstParam(params.finish);
+
+  const initialMessage = productName
+    ? [
+        "Hi ZED Furniture team,",
+        "",
+        "I would like to request availability and lead time for:",
+        `- Piece: ${productName}`,
+        sku ? `- SKU: ${sku}` : null,
+        finish ? `- Preferred finish: ${finish}` : null,
+        "",
+        "Please share current pricing and estimated delivery timeline.",
+      ]
+        .filter((line) => line !== null)
+        .join("\n")
+    : "";
+
+  const initialTopic = requestedTopic || (productName ? "Custom Order" : "General Inquiry");
   return (
     <main id="main-content" tabIndex={-1} className={styles.page}>
       <header className={styles.header}>
@@ -124,7 +159,11 @@ export default function ContactPage() {
             Share as much detail as helpful—including product names or preferred
             finishes.
           </p>
-          <ContactForm />
+          <ContactForm
+            key={`${initialTopic}-${productName}-${finish}`}
+            initialTopic={initialTopic}
+            initialMessage={initialMessage}
+          />
         </section>
       </div>
     </main>

@@ -22,11 +22,17 @@ export function ProductPurchaseControls({
   const [selectedColor, setSelectedColor] = useState(product.color);
   const [quantity, setQuantity] = useState(1);
   const [bagFeedback, setBagFeedback] = useState<string | null>(null);
-  const [requestNoticeOpen, setRequestNoticeOpen] = useState(false);
 
   const isInStock = product.availability === "In Stock";
   const isSoldOut = product.availability === "Sold Out";
   const isOnRequest = product.availability === "On Request";
+
+  const requestAvailabilityHref = `/contact?${new URLSearchParams({
+    topic: "Custom Order",
+    product: product.name,
+    sku: product.sku,
+    finish: selectedColor,
+  }).toString()}`;
 
   function handleAddToBag() {
     const result = addToBag(product.id, selectedColor, quantity);
@@ -138,14 +144,18 @@ export function ProductPurchaseControls({
         {isOnRequest ? (
           <>
             <div className={styles.secondaryRow}>
-              <button
-                type="button"
+              <Link
+                href={requestAvailabilityHref}
                 className={styles.requestButton}
-                aria-expanded={requestNoticeOpen}
-                onClick={() => setRequestNoticeOpen((prev) => !prev)}
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  textDecoration: "none",
+                }}
               >
                 Request availability
-              </button>
+              </Link>
               <WishlistButton
                 productId={product.id}
                 productName={product.name}
@@ -153,30 +163,21 @@ export function ProductPurchaseControls({
               />
             </div>
             <p className={styles.statusNote}>
-              Crafted and sourced to order. Because this piece is available on
-              request, it is not added directly to the shopping bag.
+              Crafted and sourced to order with your selected{" "}
+              <strong>{selectedColor}</strong> finish. Click{" "}
+              <strong>Request availability</strong> to send a direct inquiry to
+              our showroom team for lead time and quote confirmation.
             </p>
-            {requestNoticeOpen ? (
-              <div
-                className={styles.requestDisclosure}
-                role="status"
-                aria-live="polite"
-              >
-                Direct showroom inquiry submission is not yet active in this
-                preview. You may save this piece to your wishlist while bespoke
-                ordering is being connected.
-              </div>
-            ) : null}
           </>
         ) : null}
       </div>
 
       <div className={styles.demoNotice}>
-        <p className={styles.demoTitle}>Demonstration catalog</p>
+        <p className={styles.demoTitle}>Ordering &amp; pricing note</p>
         <p className={styles.demoText}>
-          Bag and wishlist selections are saved locally in your browser.
-          Prices (ETB) are demonstration figures; checkout and payment are not
-          yet active.
+          Prices shown in ETB are demonstration figures. You can submit order
+          requests through checkout and availability inquiries directly — no
+          online payment is charged today.
         </p>
       </div>
     </div>

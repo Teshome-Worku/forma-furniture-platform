@@ -27,6 +27,18 @@ export function CheckoutView() {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [confirmation, setConfirmation] = useState<SubmittedOrder | null>(null);
+  const [copiedOrderNumber, setCopiedOrderNumber] = useState(false);
+
+  async function handleCopyOrderNumber() {
+    if (!confirmation) return;
+    try {
+      await navigator.clipboard.writeText(confirmation.orderNumber);
+      setCopiedOrderNumber(true);
+      window.setTimeout(() => setCopiedOrderNumber(false), 2000);
+    } catch {
+      // Clipboard API may be unavailable in restricted contexts
+    }
+  }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -97,7 +109,24 @@ export function CheckoutView() {
         <section className={styles.confirmationCard} aria-live="polite">
           <span className={styles.confirmBadge}>Order received</span>
           <h2 className={styles.sectionTitle}>Thank you for your order.</h2>
-          <p className={styles.orderCode}>{confirmation.orderNumber}</p>
+
+          <div className={styles.orderCodeRow}>
+            <p className={styles.orderCode}>{confirmation.orderNumber}</p>
+            <button
+              type="button"
+              className={styles.copyBtn}
+              onClick={handleCopyOrderNumber}
+              aria-label="Copy order number"
+            >
+              {copiedOrderNumber ? "Copied ✓" : "Copy"}
+            </button>
+          </div>
+
+          <p className={styles.trackHint}>
+            Save your order number — you&apos;ll need it along with your email
+            address to track your order status anytime.
+          </p>
+
           <p className={styles.sectionIntro} style={{ marginBottom: "0.85rem" }}>
             We&apos;ve recorded your request for{" "}
             <strong>

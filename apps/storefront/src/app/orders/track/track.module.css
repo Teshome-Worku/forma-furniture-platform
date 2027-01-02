@@ -153,6 +153,40 @@
   font-size: 0.82rem;
 }
 
+.statusActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.refreshBtn {
+  min-height: 2.05rem;
+  padding: 0.3rem 0.78rem;
+  border: 1px solid color-mix(in srgb, var(--forma-border-subtle) 95%, transparent);
+  border-radius: 999px;
+  background: var(--forma-color-white);
+  color: var(--forma-color-charcoal);
+  font-family: var(--forma-font-ui);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 150ms ease, color 150ms ease;
+}
+
+.refreshBtn:hover:not(:disabled) {
+  border-color: var(--forma-color-forest-green);
+  color: var(--forma-color-forest-green);
+}
+
+.refreshBtn:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
 .statusPill {
   display: inline-flex;
   align-items: center;

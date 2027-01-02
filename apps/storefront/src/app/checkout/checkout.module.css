@@ -314,13 +314,62 @@
   text-transform: uppercase;
 }
 
+.orderCodeRow {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  margin: 0.85rem 0 0.75rem;
+  padding: 0.55rem 0.75rem 0.55rem 1.05rem;
+  border: 1px solid color-mix(in srgb, var(--forma-color-forest-green) 28%, transparent);
+  border-radius: 0.6rem;
+  background: color-mix(in srgb, var(--forma-color-forest-green) 6%, #fff);
+  max-width: 100%;
+}
+
 .orderCode {
-  margin: 0.75rem 0 1.25rem;
+  margin: 0;
   color: var(--forma-color-forest-green);
   font-family: var(--forma-font-ui);
-  font-size: 1.15rem;
+  font-size: clamp(0.95rem, 3.6vw, 1.15rem);
   font-weight: 700;
   letter-spacing: 0.08em;
+  word-break: break-all;
+}
+
+.copyBtn {
+  min-height: 2rem;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid color-mix(in srgb, var(--forma-color-forest-green) 35%, transparent);
+  border-radius: 0.4rem;
+  background: var(--forma-color-white);
+  color: var(--forma-color-forest-green);
+  font-family: var(--forma-font-ui);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.copyBtn:hover {
+  background: var(--forma-color-forest-green);
+  color: var(--forma-color-white);
+}
+
+.trackHint {
+  margin: 0 auto 1.25rem;
+  max-width: 30rem;
+  color: var(--forma-color-charcoal);
+  font-family: var(--forma-font-ui);
+  font-size: 0.84rem;
+  line-height: 1.5;
+  padding: 0.65rem 0.9rem;
+  border-radius: 0.5rem;
+  background: color-mix(in srgb, var(--forma-color-sand) 35%, transparent);
 }
 
 .confirmActions {

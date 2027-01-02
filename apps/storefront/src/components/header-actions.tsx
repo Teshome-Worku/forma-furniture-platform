@@ -35,6 +35,15 @@ function HeartIcon({ filled = false }: { filled?: boolean }) {
   );
 }
 
+function TrackIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M12 2.75 4.25 7v10L12 21.25 19.75 17V7L12 2.75Z" />
+      <path d="M4.25 7 12 11.25 19.75 7M12 11.25v10" />
+    </svg>
+  );
+}
+
 function BagIcon() {
   return (
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -63,6 +72,7 @@ export function HeaderActions() {
   const shownBagCount = mounted && isHydrated ? bagItemCount : 0;
   const isWishlistActive = pathname === "/wishlist" || pathname.startsWith("/wishlist/");
   const isBagActive = pathname === "/bag" || pathname.startsWith("/bag/");
+  const isTrackActive = pathname === "/orders/track" || pathname.startsWith("/orders/");
 
   useEffect(() => {
     if (!searchOpen) return;
@@ -164,6 +174,16 @@ export function HeaderActions() {
           </form>
         </div>
       ) : null}
+
+      <Link
+        href="/orders/track"
+        className={`${styles.iconButton} ${isTrackActive ? styles.iconButtonActive : ""}`}
+        aria-current={isTrackActive ? "page" : undefined}
+        aria-label="Track order"
+        title="Track order"
+      >
+        <TrackIcon />
+      </Link>
 
       <Link
         href="/wishlist"

@@ -96,6 +96,15 @@ export function ProfileManager({
   const [fullName, setFullName] = useState(initialName);
   const [phone, setPhone] = useState(initialPhone);
   const [jobTitle, setJobTitle] = useState(initialJobTitle);
+  const [savedDetails, setSavedDetails] = useState({
+    fullName: initialName.trim(),
+    phone: initialPhone.trim(),
+    jobTitle: initialJobTitle.trim(),
+  });
+  const hasProfileChanges =
+    fullName.trim() !== savedDetails.fullName ||
+    phone.trim() !== savedDetails.phone ||
+    jobTitle.trim() !== savedDetails.jobTitle;
   const [nameFeedback, setNameFeedback] = useState<{
     type: "ok" | "err";
     text: string;
@@ -196,6 +205,7 @@ export function ProfileManager({
 
   function handleNameSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (!hasProfileChanges) return;
     setNameFeedback(null);
     startNameTransition(async () => {
       const res = await updateProfileDetailsAction({
@@ -206,6 +216,11 @@ export function ProfileManager({
       if (!res.ok) {
         setNameFeedback({ type: "err", text: res.error || "Update failed." });
       } else {
+        setSavedDetails({
+          fullName: fullName.trim(),
+          phone: phone.trim(),
+          jobTitle: jobTitle.trim(),
+        });
         setNameFeedback({ type: "ok", text: res.message || "Saved." });
         router.refresh();
       }
@@ -524,7 +539,12 @@ export function ProfileManager({
           <button
             type="submit"
             className={ui.primaryBtn}
-            disabled={isPendingName}
+            disabled={isPendingName || !hasProfileChanges}
+            style={
+              !hasProfileChanges
+                ? { opacity: 0.5, cursor: "not-allowed" }
+                : undefined
+            }
           >
             {isPendingName ? "Saving…" : "Save profile"}
           </button>

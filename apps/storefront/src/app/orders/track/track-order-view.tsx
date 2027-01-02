@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type FormEvent } from "react";
+import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { formatCatalogPrice } from "@/data/products";
 import styles from "./track.module.css";
 
@@ -51,40 +51,80 @@ export function TrackOrderView({ initialOrderNumber = "" }: { initialOrderNumber
   const [orderNumber, setOrderNumber] = useState(initialOrderNumber);
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
+  const [refreshing, setRefreshing] = useState(false);
+  const [lastCheckedAt, setLastCheckedAt] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [order, setOrder] = useState<TrackedOrder | null>(null);
 
+  const fetchOrderStatus = useCallback(
+    async (targetOrderNumber: string, targetEmail: string, isRefresh = false) => {
+      if (isRefresh) {
+        setRefreshing(true);
+      } else {
+        setLoading(true);
+        setOrder(null);
+      }
+      setError(null);
+
+      try {
+        const response = await fetch("/api/orders/track", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ orderNumber: targetOrderNumber, email: targetEmail }),
+        });
+
+        const payload = (await response.json().catch(() => ({}))) as {
+          ok?: boolean;
+          order?: TrackedOrder;
+          error?: string;
+        };
+
+        if (!response.ok || !payload.ok || !payload.order) {
+          if (!isRefresh) {
+            setError(payload.error || "No matching order found. Double-check your details.");
+          }
+          return;
+        }
+
+        setOrder(payload.order);
+        setLastCheckedAt(
+          new Date().toLocaleTimeString("en-US", {
+            hour: "2-digit",
+            minute: "2-digit",
+          }),
+        );
+      } catch {
+        if (!isRefresh) {
+          setError("Network error while looking up your order. Please try again.");
+        }
+      } finally {
+        if (isRefresh) {
+          setRefreshing(false);
+        } else {
+          setLoading(false);
+        }
+      }
+    },
+    [],
+  );
+
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setError(null);
-    setOrder(null);
-    setLoading(true);
-
-    try {
-      const response = await fetch("/api/orders/track", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ orderNumber, email }),
-      });
-
-      const payload = (await response.json().catch(() => ({}))) as {
-        ok?: boolean;
-        order?: TrackedOrder;
-        error?: string;
-      };
-
-      if (!response.ok || !payload.ok || !payload.order) {
-        setError(payload.error || "No matching order found. Double-check your details.");
-        return;
-      }
-
-      setOrder(payload.order);
-    } catch {
-      setError("Network error while looking up your order. Please try again.");
-    } finally {
-      setLoading(false);
-    }
+    await fetchOrderStatus(orderNumber, email, false);
   }
+
+  // Auto-refresh live status every 25 seconds while order is active and tab is visible
+  useEffect(() => {
+    if (!order || order.status === "Completed" || order.status === "Cancelled") {
+      return;
+    }
+    const timer = window.setInterval(() => {
+      if (document.visibilityState === "visible") {
+        void fetchOrderStatus(order.orderNumber, email, true);
+      }
+    }, 25_000);
+    return () => window.clearInterval(timer);
+  }, [order, email, fetchOrderStatus]);
 
   const activeStepIndex = order
     ? STEPS.findIndex((step) => step.key === order.status)
@@ -155,19 +195,30 @@ export function TrackOrderView({ initialOrderNumber = "" }: { initialOrderNumber
                 Placed {formatDate(order.createdAt)} · Delivery to{" "}
                 {order.deliveryCity} · {order.itemCount}{" "}
                 {order.itemCount === 1 ? "piece" : "pieces"}
+                {lastCheckedAt ? ` · Updated ${lastCheckedAt}` : ""}
               </p>
             </div>
-            <span
-              className={`${styles.statusPill} ${
-                order.status === "Cancelled"
-                  ? styles.pillCancelled
-                  : order.status === "Pending"
-                    ? styles.pillPending
-                    : styles.pillActive
-              }`}
-            >
-              {order.status}
-            </span>
+            <div className={styles.statusActions}>
+              <button
+                type="button"
+                className={styles.refreshBtn}
+                disabled={refreshing}
+                onClick={() => void fetchOrderStatus(order.orderNumber, email, true)}
+              >
+                {refreshing ? "Refreshing…" : "Refresh status"}
+              </button>
+              <span
+                className={`${styles.statusPill} ${
+                  order.status === "Cancelled"
+                    ? styles.pillCancelled
+                    : order.status === "Pending"
+                      ? styles.pillPending
+                      : styles.pillActive
+                }`}
+              >
+                {order.status}
+              </span>
+            </div>
           </div>
 
           {order.status === "Cancelled" ? (
